@@ -1,0 +1,108 @@
+\titledquestion{Multiple Choices}
+
+Each question has one or more correct options. Select all that apply. Each question is worth 2 points for selecting exactly the correct options, 1 point for selecting a nonempty proper subset of them, and 0 points otherwise.
+
+Write your answers in the table below.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+        \hline
+        (a) & (b) & (c) & (d) & (e) \\
+        \hline
+        AB  & AC  & D   & ABC & DGI \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\begin{parts}
+
+\part[2] Which of the following statements about topological sort is/are true?
+
+\begin{choices}
+
+\choice Topological sorting can be used to determine whether a directed graph contains a cycle.
+
+\choice A critical path in a DAG is a path from the source to the sink with the maximum total weights.
+
+\choice A DAG with all different weighted edges has one unique critical path.
+
+
+\choice A DAG has exactly one source and one sink.
+
+
+\end{choices}
+
+\part[2] Let $T$ be the minimum spanning tree of a connected, undirected graph $G$ with distinct positive edge weights. Consider each weight change independently. Select all statements that are true.
+\begin{choices}
+    \choice Squaring every edge weight preserves $T$ as a minimum spanning tree.
+    \choice Squaring also preserves the minimum spanning tree of every graph with distinct nonzero edge weights when negative weights are allowed.
+    \choice Adding the same constant to every edge weight preserves $T$ as a minimum spanning tree.
+    \choice Doubling only the smallest edge weight always preserves $T$ as a minimum spanning tree.
+\end{choices}
+
+\part[2] Which ordering is invalid for the DAG shown below?
+
+\begin{center}
+    \begin{tikzpicture}[vertex/.style={draw,circle,minimum size=6mm,inner sep=0pt},
+        edge/.style={->,>=latex}]
+        \foreach \name/\x/\y in {A/0/1.55,B/0/0,C/2.2/1.55,D/2.2/0,
+            E/4.4/1.55,F/4.4/0,G/6.6/1.55,H/6.6/0} {
+            \node[vertex] (\name) at (\x,\y) {\name};
+        }
+        \foreach \u/\v in {A/C,B/C,B/D,C/D,C/E,D/E,E/F,E/G,E/H,F/H,G/H} {
+            \draw[edge] (\u) -- (\v);
+        }
+    \end{tikzpicture}
+\end{center}
+\begin{oneparchoices}
+    \choice \texttt{ABCDEFGH}
+    \choice \texttt{ABCDEGFH}
+    \choice \texttt{BACDEFGH}
+    \choice \texttt{BACEDFGH}
+\end{oneparchoices}
+
+\newpage
+
+\part[2] Which of the following statements is/are true?
+
+    \begin{choices}
+
+        \choice Kruskal's algorithm is a greedy algorithm.
+        \choice For an undirected graph $G = (V, E)$ stored using an adjacency list, the time complexity of Kruskal's algorithm is $O(|E|\log|E|)$.
+        \choice For undirected graphs $G = (V, E)$, if $|E| = \Theta(|V|^2)$, Prim's algorithm has better time complexity than Kruskal's algorithm (assuming both algorithms use the best implementations for this case).
+        \choice The minimum spanning trees obtained by Kruskal's algorithm and Prim's algorithm must be identical.
+
+    \end{choices}
+
+\part[2] In the weighted graph $G$ below, select every listed edge that belongs to the MST of $G$. The bold edges indicate a spanning tree supplied with the graph.
+
+\begin{center}
+    \begin{tikzpicture}[vertex/.style={draw,circle,minimum size=6mm,inner sep=0pt},
+        weight/.style={fill=white,inner sep=1.8pt,font=\small}, ordinary/.style={semithick},
+        tree edge/.style={very thick}]
+        \foreach \name/\x/\y in {A/0/1.65,B/1.95/1.65,C/3.9/1.65,D/5.85/1.65,E/7.8/1.65,
+            F/0/0,G/1.95/0,H/3.9/0,I/5.85/0,J/7.8/0} {
+            \node[vertex] (\name) at (\x,\y) {\name};
+        }
+        \foreach \u/\v/\w in {A/B/140,D/E/170,A/F/90,B/G/150,C/H/130,H/I/110,D/H/160,D/J/60} {
+            \draw[ordinary] (\u) -- node[weight] {\w} (\v);
+        }
+        \foreach \u/\v/\w in {B/C/120,C/D/20,D/I/50,E/J/40,F/G/70,G/H/30,I/J/10,A/G/80,B/H/100} {
+            \draw[tree edge] (\u) -- node[weight] {\w} (\v);
+        }
+    \end{tikzpicture}
+\end{center}
+\begin{choices}
+    \choice $A$--$B$
+    \choice $B$--$C$
+    \choice $B$--$G$
+    \choice $B$--$H$
+    \choice $C$--$H$
+    \choice $D$--$H$
+    \choice $D$--$I$
+    \choice $D$--$J$
+    \choice $H$--$I$
+\end{choices}
+
+\end{parts}

@@ -1,0 +1,78 @@
+\titledquestion{Chess game}
+
+There is a two-player board game in which the board is represented by a directed graph with a starting point and an endpoint, as shown in the figure below.
+
+The \textbf{rules} of the game are as follows: Both players control the same game piece, which initially starts at the starting point(S) of the board. When it is a player’s turn, they must move the piece along a directed edge to an adjacent node. If a player moves the piece to the endpoint(T), that player wins. If, on a player’s turn, they are unable to make a move, they lose.
+
+Now you and your friend want to play this game. However, since you already know the game very well, you may be able to ensure a win by choosing to play first or second.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{fig/chess_board.png}
+    \label{fig:Topological_Sort}
+\end{figure}
+
+\begin{parts}
+
+\part[2] If it is now \textbf{your friend's turn} to move, at which node on the graph would the piece have to be placed for you to \textbf{win} the game? (Including situations where you won in the previous round)(Considering basic rules only)
+
+\begin{solution}
+
+    $3, 5, T$.
+
+    At $T$, I already won in the last round.
+
+    At $3$ or $5$, my friend has no edge to move, so my friend loses.
+\end{solution}
+
+\part[2] If it is now \textbf{your friend's turn} to move, at what point on the graph should the piece be placed for you to \textbf{lose} the game? You only need to consider this question solely on the basis of the conclusions from (a) and the basic rules. (Assume your friend always makes the best move.)
+
+\begin{solution}
+
+    $1, 4, 6$.
+
+    From $6$, my friend can move to $T$ and win directly.
+
+    From $1, 4$, or $6$, my friend can move to $3$ or $5$, so I will have no edge to move and lose.
+\end{solution}
+
+\part[2] So, if you and your friend are playing this game on this board, should you choose to move first or second to ensure victory? \underline{\hbox to 50mm{\hfil First\hfil}}(First, Second, or Cannot ensure victory)
+
+\newpage
+\part[4] Please briefly design an algorithm that, for any given \textbf{DAG} board, determines whether you should choose to play first or second to guaranty a win, or if a win cannot be guaranteed.
+
+For the algorithms, structures, and data processing we have studied, you can provide a brief summary without giving specific implementation methods. However, you must clearly articulate the logic of your algorithm. (Pseudo-code or a verbal description are both acceptable.)
+
+\begin{solution}
+    
+    Because the board is a finite DAG with no cycle, the game must end in finite steps and there is no draw.
+
+    So ``cannot guarantee a win'' never happens.
+
+    Let $win[u] = 1$ mean the player who moves now at node $u$ can win, and $win[u] = 0$ mean this player will lose.
+
+    \begin{enumerate}
+        \item Run topological sort on the DAG to get an ordering $v_1, v_2, \dots, v_n$.
+
+        \item Process the nodes in reverse order, for $i = n$ down to $1$, let $u = v_i$:
+        \begin{enumerate}
+            \item If $u = T$, set $win[T] = 0$, because the previous player already moved to $T$ and won.
+
+            \item If $u \neq T$:
+
+            If there is an edge $(u, v) \in E$ with $win[v] = 0$, set $win[u] = 1$.
+
+            Otherwise, set $win[u] = 0$.
+
+            (Notice that if $(u, T) \in E$, since $win[T] = 0$, we get $win[u] = 1$. If $u$ has no outgoing edge, we get $win[u] = 0$.)
+        \end{enumerate}
+
+        \item Check $win[S]$:
+
+        If $win[S] = 1$, choose to play first.
+
+        If $win[S] = 0$, choose to play second.
+    \end{enumerate}
+\end{solution}
+
+\end{parts}

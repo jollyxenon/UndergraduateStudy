@@ -1,0 +1,49 @@
+\titledquestion{Topological Sort}[6]
+
+Design an algorithm that accepts a directed acyclic graph $G=(V,E)$ and returns whether $G$ has exactly one topological ordering. Provide pseudocode and analyze its running time.
+
+\begin{solution}
+
+    Assume $G$ is stored with adjacency list $adj$,
+    and we use Kahn's algorithm.
+
+    Since $G$ is a DAG,
+    it has a unique topological ordering
+    if and only if $|Q| = 1$ in every step.
+
+    (If $|Q| > 1$ at some step,
+    we can pop different vertices from $Q$ first
+    and get at least two different orderings.)
+
+    \begin{algorithmic}[1]
+        \State $in[v] \gets 0$ for all $v \in V$
+        \For{$u \in V$, $v \in adj[u]$}
+            \State $in[v] \gets in[v] + 1$
+        \EndFor
+        \State $Q \gets \{v \in V \mid in[v] = 0\}$
+        \While{$Q \neq \emptyset$}
+            \If{$|Q| > 1$}
+                \State \Return false
+            \EndIf
+            \State $u \gets Q.pop()$
+            \For{$v \in adj[u]$}
+                \State $in[v] \gets in[v] - 1$
+                \If{$in[v] = 0$}
+                    \State $Q.push(v)$
+                \EndIf
+            \EndFor
+        \EndWhile
+        \State \Return true
+    \end{algorithmic}
+
+    Time complexity:
+
+    Initializing $in$ and $Q$ takes $O(|V| + |E|)$ time.
+
+    In the while loop,
+    each vertex $u \in V$ is popped at most once,
+    and each edge $(u, v) \in E$ is visited at most once,
+    which also takes $O(|V| + |E|)$ time.
+
+    So the total running time is $O(|V| + |E|)$.
+\end{solution}

@@ -1,0 +1,83 @@
+\titledquestion{Minimum Spanning Tree}
+
+\begin{parts}
+\part[3] On the graph below, run Prim's algorithm from $A$ and run Kruskal's algorithm. For each run, give the selected edges in the order they enter the MST. Break ties alphabetically by edge label, with $AB$ before $AC$.
+
+\begin{center}
+    \begin{tikzpicture}[vertex/.style={draw,circle,minimum size=6mm,inner sep=0pt},
+        weight/.style={fill=white,inner sep=1.2pt,font=\small}]
+        \node[vertex] (A) at (0,1.7) {A};
+        \node[vertex] (B) at (2.1,0.35) {B};
+        \node[vertex] (C) at (4.9,1.1) {C};
+        \node[vertex] (D) at (7.0,0.35) {D};
+        \node[vertex] (E) at (5.6,-1.1) {E};
+        \node[vertex] (F) at (2.8,-1.8) {F};
+        \node[vertex] (G) at (0,-0.4) {G};
+        \foreach \u/\v/\w in {A/B/6,A/C/12,B/C/3,B/E/4,B/F/7,B/G/4,C/D/9,C/E/5,E/F/2} {
+            \draw (\u) -- node[weight] {\w} (\v);
+        }
+    \end{tikzpicture}
+\end{center}
+
+\begin{solution}
+
+    Prim: $AB, BC, BE, EF, BG, CD$
+    
+    Kruskal: $EF, BC, BE, BG, AB, CD$
+
+\end{solution}
+
+\part[6] Assume $G$ is a connected, undirected graph with distinct edge weights. Mark each claim true or false and briefly justify your answer. A counterexample is sufficient for a false claim.
+
+\begin{enumerate}[(i)]
+    \item For any cut in $G$, increasing the weight of its lightest crossing edge by $1$ changes the weight of the MST.
+    \item For any vertices $A$ and $B$ of $G$, the path between them in the MST is a shortest $A$--$B$ path in $G$.
+    \item For any cut in $G$, its maximum-weight crossing edge belongs to the maximum-weight spanning tree.
+\end{enumerate}
+
+\begin{solution}
+    \begin{enumerate}[(i)]
+        \item
+        
+        True.
+
+        Let $T$ be the MST of $G$, and $e$ be the lightest crossing edge of the cut.
+
+        Because all edge weights are distinct, $T$ is unique.
+        
+        By the cut property, $e \in T$.
+
+        Let $w'$ be the new weights and $T'$ be the new MST.
+
+        If $e \in T'$, then $w'(T') = w(T') + 1 \ge w(T) + 1 > w(T)$.
+
+        If $e \notin T'$, then $T' \neq T$, so $w'(T') = w(T') > w(T)$.
+
+        In both cases, $w'(T') > w(T)$, so the weight of MST always changes.
+
+        \item
+        
+        False.
+
+        Counterexample: $V = \{A, B, C\}$, with $w(AC) = 2$, $w(BC) = 3$, $w(AB) = 4$.
+
+        The MST is $\{AC, BC\}$, so the path between $A$ and $B$ in MST is $A - C - B$ with weight $2 + 3 = 5$.
+
+        However, the direct edge $AB$ has weight $4 < 5$, so the path in MST is not a shortest path.
+
+        \item
+        
+        True.
+
+        Let $w'(e) = -w(e)$ for every edge $e \in E$.
+
+        Then the maximum-weight spanning tree under $w$ is the MST under $w'$.
+
+        Also, the maximum-weight crossing edge $e$ under $w$ is the lightest crossing edge under $w'$.
+
+        By the cut property on $(G, w')$, $e$ must belong to the MST under $w'$.
+
+        So $e$ belongs to the maximum-weight spanning tree of $G$.
+    \end{enumerate}
+\end{solution}
+\end{parts}
