@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{verbatim}
+
+\geometry{a4paper, margin=1in}
+
+\title{CS282 Machine Learning: Homework 3 Solutions}
+\author{Jianxuan Yao}
+\date{2026-11-23}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problem 1}
+
+\subsection*{(i)}
+
+Fisher's method projects $x \in \mathbb{R}^d$ onto a 1D line $y = w^\top x$.
+
+It chooses $w \neq 0$ to maximize $J(w) = \frac{w^\top S_B w}{w^\top S_W w}$, which makes the projected class means far apart while keeping the within-class variance sum small.
+
+When $S_W$ is positive definite and $\mu_1 \neq \mu_0$, an optimal direction is
+
+$$
+w^* = S_W^{-1}(\mu_1 - \mu_0).
+$$
+
+Note that $(w^*)^\top \mu_1 - (w^*)^\top \mu_0 = (\mu_1 - \mu_0)^\top S_W^{-1}(\mu_1 - \mu_0) > 0$.
+
+For a new point $x$ and a separately chosen threshold $t \in \mathbb{R}$, compute $y = (w^*)^\top x$. Classify $x$ into $C_1$ if $y \ge t$, and into $C_0$ if $y < t$.
+
+\subsection*{(ii)}
+
+Let $u = (0, \dots, 0, 1, \dots, 1)^\top \in \mathbb{R}^{2M}$, where the first $M$ entries are $0$ and the last $M$ entries are $1$.
+
+Since $\epsilon_1, \dots, \epsilon_{2M}$ are i.i.d. $\mathcal{N}(0, \sigma^2)$ and $\rho \neq 0$ is fixed:
+
+$$
+\mu_0 = \mathbb{E}[X \mid C_0] = 0_{2M}, \quad \mu_1 = \mathbb{E}[X \mid C_1] = \rho u, \quad \mu_1 - \mu_0 = \rho u.
+$$
+
+Adding a constant vector does not change covariance, so
+
+$$
+\Sigma_0 = \sigma^2 I_{2M}, \quad \Sigma_1 = \sigma^2 I_{2M}, \quad S_W = \Sigma_0 + \Sigma_1 = 2\sigma^2 I_{2M}.
+$$
+
+Since $\sigma > 0$, $S_W$ is positive definite and
+
+$$
+w^* = S_W^{-1}(\mu_1 - \mu_0) = \frac{\rho}{2\sigma^2} u.
+$$
+
+Since $\rho \neq 0$, the optimal Fisher axis is $\operatorname{span}\{u\}$.
+
+\subsection*{(iii)}
+
+Let $\epsilon = (\epsilon_1, \dots, \epsilon_{2M})^\top$ and keep $u = (0_M^\top, 1_M^\top)^\top$. Then $X \mid C_1 = \epsilon + R u$.
+
+Class $C_0$ is unchanged: $\mu_0 = 0_{2M}$ and $\Sigma_0 = \sigma^2 I_{2M}$.
+
+Since $R$ is independent of $\epsilon$, for class $C_1$:
+
+$$
+\mu_1 = \mathbb{E}[\epsilon + R u] = m u,
+$$
+
+$$
+\Sigma_1 = \operatorname{Cov}(\epsilon) + \operatorname{Var}(R) u u^\top = \sigma^2 I_{2M} + \tau^2 u u^\top.
+$$
+
+Hence $\mu_1 - \mu_0 = m u$ and
+
+$$
+S_W = \Sigma_0 + \Sigma_1 = 2\sigma^2 I_{2M} + \tau^2 u u^\top.
+$$
+
+Since $\sigma > 0$ and $\tau^2 \ge 0$, $S_W$ is positive definite. Also $u^\top u = M$, so
+
+$$
+S_W u = 2\sigma^2 u + \tau^2 u (u^\top u) = (2\sigma^2 + M\tau^2) u \implies S_W^{-1} u = \frac{1}{2\sigma^2 + M\tau^2} u.
+$$
+
+\begin{enumerate}
+    \item Case $m \neq 0$:
+    $$
+    w^* = S_W^{-1}(\mu_1 - \mu_0) = \frac{m}{2\sigma^2 + M\tau^2} u.
+    $$
+    Since $m \neq 0$ and $2\sigma^2 + M\tau^2 > 0$, the unique optimal Fisher axis is still $\operatorname{span}\{u\}$. It does not change.
+
+    \item Case $m = 0$:
+    $$
+    \mu_1 - \mu_0 = 0 \implies S_B = 0 \implies J(w) = \frac{w^\top S_B w}{w^\top S_W w} = 0 \quad \text{for all } w \neq 0.
+    $$
+    Yes, it changes. Every axis $\operatorname{span}\{w\}$ ($w \neq 0$) gives the same maximum $J(w) = 0$, so $\operatorname{span}\{u\}$ is no longer the unique optimal Fisher axis.
+\end{enumerate}
+
+\newpage
+
+\section*{Problem 2}
+
+\subsection*{(i)}
+
+Sample mean:
+
+$$
+\bar{x} = \frac{1}{3}(x_1 + x_2 + x_3) = \begin{pmatrix} 0 \\ 0 \end{pmatrix}.
+$$
+
+Sample covariance matrix (with $1/N = 1/3$):
+
+$$
+S = \frac{1}{3}\sum_{i=1}^3 (x_i - \bar{x})(x_i - \bar{x})^\top
+= \frac{1}{3}\left[
+\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}
++ \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix}
++ \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}
+\right]
+= \begin{pmatrix} 2/3 & 2/3 \\ 2/3 & 2/3 \end{pmatrix}.
+$$
+
+Eigenvalues solve $\det(S - \lambda I) = (2/3 - \lambda)^2 - (2/3)^2 = \lambda(\lambda - 4/3) = 0$, so $\lambda_1 = 4/3$ and $\lambda_2 = 0$.
+
+For $\lambda_1 = 4/3$, $(S - \frac{4}{3}I)u = 0$ gives $u_{1,1} = u_{1,2}$. Normalizing to unit length gives the first principal component:
+
+$$
+u_1 = \begin{pmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{pmatrix}.
+$$
+
+\subsection*{(ii)}
+
+Projecting $x_i - \bar{x} = x_i$ onto $u_1$:
+
+\begin{enumerate}
+    \item $c_1 = u_1^\top x_1 = -\frac{2}{\sqrt{2}} = -\sqrt{2}$
+    \item $c_2 = u_1^\top x_2 = 0$
+    \item $c_3 = u_1^\top x_3 = \frac{2}{\sqrt{2}} = \sqrt{2}$
+\end{enumerate}
+
+The mean of the 1D coordinates is $\bar{c} = \frac{1}{3}(-\sqrt{2} + 0 + \sqrt{2}) = 0$.
+
+The variance (with $1/N = 1/3$) is
+
+$$
+\operatorname{Var}(c) = \frac{1}{3}\sum_{i=1}^3 (c_i - \bar{c})^2 = \frac{1}{3}(2 + 0 + 2) = \frac{4}{3}.
+$$
+
+\subsection*{(iii)}
+
+Reconstruct $\widehat{x}_i = \bar{x} + c_i u_1$:
+
+\begin{enumerate}
+    \item $\widehat{x}_1 = \begin{pmatrix} 0 \\ 0 \end{pmatrix} + (-\sqrt{2})\begin{pmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{pmatrix} = \begin{pmatrix} -1 \\ -1 \end{pmatrix}$
+    \item $\widehat{x}_2 = \begin{pmatrix} 0 \\ 0 \end{pmatrix} + 0 \cdot \begin{pmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \end{pmatrix}$
+    \item $\widehat{x}_3 = \begin{pmatrix} 0 \\ 0 \end{pmatrix} + \sqrt{2}\begin{pmatrix} 1/\sqrt{2} \\ 1/\sqrt{2} \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$
+\end{enumerate}
+
+Mean squared reconstruction error:
+
+$$
+\frac{1}{3}\sum_{i=1}^3 \|x_i - \widehat{x}_i\|_2^2 = \frac{1}{3}(0 + 0 + 0) = 0.
+$$
+
+\subsection*{(iv)}
+
+Write any $v \in \operatorname{span}\{u\}$ as $v = \alpha u$ ($\alpha \in \mathbb{R}$). Since $\|u\|_2 = 1$:
+
+$$
+\|z - \alpha u\|_2^2 = \|z\|_2^2 - 2\alpha(u^\top z) + \alpha^2 = \|z\|_2^2 - (u^\top z)^2 + (\alpha - u^\top z)^2.
+$$
+
+This is minimized when $\alpha = u^\top z$, so $f_u(z) = (u^\top z)u$ and
+
+$$
+\|z - f_u(z)\|_2^2 = \|z\|_2^2 - (u^\top z)^2.
+$$
+
+Summing over $i = 1, \dots, N$:
+
+$$
+\sum_{i=1}^N \|z_i - f_u(z_i)\|_2^2 = \sum_{i=1}^N \|z_i\|_2^2 - \sum_{i=1}^N (u^\top z_i)^2.
+$$
+
+Since the dataset has zero mean ($\bar{z} = 0$), the projected coordinates $u^\top z_i$ also have zero mean. Let $S = \frac{1}{N}\sum_{i=1}^N z_i z_i^\top$ be the sample covariance matrix. Then the projected variance is
+
+$$
+\frac{1}{N}\sum_{i=1}^N (u^\top z_i)^2 = u^\top S u,
+\quad\text{so}\quad
+\sum_{i=1}^N \|z_i - f_u(z_i)\|_2^2 = \sum_{i=1}^N \|z_i\|_2^2 - N(u^\top S u).
+$$
+
+The first term $\sum_{i=1}^N \|z_i\|_2^2$ does not depend on $u$ (it is constant $Nd$ under $1/N$ unit coordinate variance).
+
+Therefore, minimizing $\sum_{i=1}^N \|z_i - f_u(z_i)\|_2^2$ over $\|u\|_2 = 1$ is equivalent to maximizing $u^\top S u$ over $\|u\|_2 = 1$. Thus a minimizer is a first principal component of the dataset.
+
+Connection: total variance equals projected variance plus mean squared reconstruction error. So minimizing reconstruction error is the same as maximizing projected variance.
+
+\newpage
+
+\section*{Problem 3}
+
+\subsection*{(i)}
+
+There are $|S| = 6$ examples: $2$ with $+$ and $4$ with $-$.
+
+Class proportions: $p_+ = \frac{2}{6} = \frac{1}{3}$ and $p_- = \frac{4}{6} = \frac{2}{3}$.
+
+$$
+H(S) = -\frac{1}{3}\log_2\frac{1}{3} - \frac{2}{3}\log_2\frac{2}{3} = \log_2 3 - \frac{2}{3} \approx 0.9183.
+$$
+
+\subsection*{(ii)}
+
+Splitting $S$ on $X_1$:
+
+\begin{enumerate}
+    \item $X_1 = \text{T}$ (examples 1, 2, 3): $|S_{\text{T}}| = 3$, with $2$ $+$ and $1$ $-$.
+    $$
+    H(S_{\text{T}}) = -\frac{2}{3}\log_2\frac{2}{3} - \frac{1}{3}\log_2\frac{1}{3} \approx 0.9183, \quad \frac{|S_{\text{T}}|}{|S|}H(S_{\text{T}}) = \frac{3}{6}H(S_{\text{T}}) \approx 0.4591.
+    $$
+
+    \item $X_1 = \text{F}$ (examples 4, 5, 6): $|S_{\text{F}}| = 3$, with $0$ $+$ and $3$ $-$.
+    $$
+    H(S_{\text{F}}) = -0\log_2 0 - 1\log_2 1 = 0.0000, \quad \frac{|S_{\text{F}}|}{|S|}H(S_{\text{F}}) = \frac{3}{6}(0) = 0.0000.
+    $$
+\end{enumerate}
+
+Information gain:
+
+$$
+\operatorname{Gain}(S, X_1) = H(S) - \left(\frac{3}{6}H(S_{\text{T}}) + \frac{3}{6}H(S_{\text{F}})\right) = \frac{1}{2}\left(\log_2 3 - \frac{2}{3}\right) \approx 0.4591.
+$$
+
+\subsection*{(iii)}
+
+For the food dataset ($|S| = 10$), there are $5$ Yes (examples 4, 5, 7, 8, 9) and $5$ No (examples 1, 2, 3, 6, 10), so $p_{\text{Yes}} = p_{\text{No}} = \frac{1}{2}$ and
+
+$$
+H(S) = -\frac{1}{2}\log_2\frac{1}{2} - \frac{1}{2}\log_2\frac{1}{2} = 1.0000.
+$$
+
+\begin{enumerate}
+    \item \textbf{Temperature}:
+    \begin{enumerate}
+        \item Hot (examples 1, 5, 6, 7, 10): $5$ examples ($2$ Yes, $3$ No), $H(S_{\text{Hot}}) = -\frac{2}{5}\log_2\frac{2}{5} - \frac{3}{5}\log_2\frac{3}{5} \approx 0.9710$.
+        \item Cold (examples 2, 3, 4, 8, 9): $5$ examples ($3$ Yes, $2$ No), $H(S_{\text{Cold}}) = -\frac{3}{5}\log_2\frac{3}{5} - \frac{2}{5}\log_2\frac{2}{5} \approx 0.9710$.
+    \end{enumerate}
+    $$
+    \operatorname{Gain}(S, \text{Temperature}) = 1 - \left(\frac{5}{10}H(S_{\text{Hot}}) + \frac{5}{10}H(S_{\text{Cold}})\right) \approx 0.0290.
+    $$
+
+    \item \textbf{Taste}:
+    \begin{enumerate}
+        \item Salty (examples 1, 6, 10): $3$ examples ($0$ Yes, $3$ No), $H(S_{\text{Salty}}) = 0.0000$.
+        \item Sweet (examples 2, 3, 8, 9): $4$ examples ($2$ Yes, $2$ No), $H(S_{\text{Sweet}}) = 1.0000$.
+        \item Sour (examples 4, 5, 7): $3$ examples ($3$ Yes, $0$ No), $H(S_{\text{Sour}}) = 0.0000$.
+    \end{enumerate}
+    $$
+    \operatorname{Gain}(S, \text{Taste}) = 1 - \left(\frac{3}{10}(0) + \frac{4}{10}(1) + \frac{3}{10}(0)\right) = 0.6000.
+    $$
+
+    \item \textbf{Size}:
+    \begin{enumerate}
+        \item Small (examples 1, 4, 5, 8, 9): $5$ examples ($4$ Yes, $1$ No), $H(S_{\text{Small}}) = -\frac{4}{5}\log_2\frac{4}{5} - \frac{1}{5}\log_2\frac{1}{5} \approx 0.7219$.
+        \item Large (examples 2, 3, 6, 7, 10): $5$ examples ($1$ Yes, $4$ No), $H(S_{\text{Large}}) = -\frac{1}{5}\log_2\frac{1}{5} - \frac{4}{5}\log_2\frac{4}{5} \approx 0.7219$.
+    \end{enumerate}
+    $$
+    \operatorname{Gain}(S, \text{Size}) = 1 - \left(\frac{5}{10}H(S_{\text{Small}}) + \frac{5}{10}H(S_{\text{Large}})\right) \approx 0.2781.
+    $$
+\end{enumerate}
+
+\subsection*{(iv)}
+
+\begin{enumerate}
+    \item Root node: \textbf{Taste} has the largest gain ($0.6000 > 0.2781 > 0.0290$), so we split on Taste.
+    \item Branch $\text{Taste} = \text{Salty}$ (examples 1, 6, 10): $0$ Yes and $3$ No ($H = 0.0000$). Pure leaf: \textbf{No}.
+    \item Branch $\text{Taste} = \text{Sour}$ (examples 4, 5, 7): $3$ Yes and $0$ No ($H = 0.0000$). Pure leaf: \textbf{Yes}.
+    \item Branch $\text{Taste} = \text{Sweet}$ (examples 2, 3, 8, 9): $2$ Yes and $2$ No, so $H(S_{\text{Sweet}}) = 1.0000$ (not pure). Remaining attributes are Temperature and Size:
+    \begin{enumerate}
+        \item Temperature: all $4$ examples are Cold ($2$ Yes, $2$ No), so $H = 1.0000$:
+        $$
+        \operatorname{Gain}(S_{\text{Sweet}}, \text{Temperature}) = 1 - \frac{4}{4}(1) = 0.0000.
+        $$
+        \item Size: Large has examples 2, 3 ($0$ Yes, $2$ No, $H = 0.0000$); Small has examples 8, 9 ($2$ Yes, $0$ No, $H = 0.0000$):
+        $$
+        \operatorname{Gain}(S_{\text{Sweet}}, \text{Size}) = 1 - \left(\frac{2}{4}(0) + \frac{2}{4}(0)\right) = 1.0000.
+        $$
+    \end{enumerate}
+    Since $1.0000 > 0.0000$, we split this node on \textbf{Size}:
+    \begin{enumerate}
+        \item $\text{Size} = \text{Large}$: pure leaf \textbf{No}.
+        \item $\text{Size} = \text{Small}$: pure leaf \textbf{Yes}.
+    \end{enumerate}
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.72\linewidth]{figures/q3_tree.pdf}
+\end{center}
+
+\newpage
+
+\section*{Problem 4}
+
+\subsection*{(i)}
+
+Implemented \texttt{compute\_distances\_two\_loops} in \texttt{k\_nearest\_neighbor.py}.
+
+The distance matrix has shape $(500, 5000)$.
+
+\begin{center}
+    \includegraphics[width=0.95\linewidth]{figures/q4_heatmap.png}
+\end{center}
+
+\subsection*{(ii)}
+
+\begin{enumerate}
+    \item \textbf{Bright row:} This test image has large distances to almost all training images. Since we use raw pixels, this happens when the test image is very bright or very dark, or has a strange solid background color.
+    \item \textbf{Bright column:} This training image has large distances to almost all test images. For the same reason, it happens when that training image has very extreme brightness or background color.
+\end{enumerate}
+
+\subsection*{(iii)}
+
+Implemented \texttt{predict\_labels} in \texttt{k\_nearest\_neighbor.py}.
+
+\begin{enumerate}
+    \item $k = 1$ test accuracy: $0.2740$
+    \item $k = 5$ test accuracy: $0.2780$
+\end{enumerate}
+
+\subsection*{(iv)}
+
+Transformations \textbf{1, 2, 3, and 5} necessarily preserve neighbor rankings and predictions. Transformation \textbf{4} does not.
+
+Let $d_1(x, z) = \sum_r |x_r - z_r|$ be the original L1 distance.
+
+\begin{enumerate}
+    \item \textbf{Yes.} $|(x_r - \mu) - (z_r - \mu)| = |x_r - z_r|$, so every L1 distance stays the same.
+    \item \textbf{Yes.} $|(x_r - \mu_r) - (z_r - \mu_r)| = |x_r - z_r|$, so every L1 distance stays the same.
+    \item \textbf{Yes.} $\sum_r |(x_r - \mu)/\sigma - (z_r - \mu)/\sigma| = \frac{1}{\sigma} d_1(x, z)$. Since $\sigma > 0$ is the same positive constant for all pairs, distance rankings and ties do not change.
+    \item \textbf{No.} The transformed distance is $\sum_r |x_r - z_r| / \sigma_r$. Different coordinates get different weights $1/\sigma_r$, which can change neighbor order. For example, in 2D with $\sigma_1 = 1, \sigma_2 = 2$, test $x = (0, 0)$, $z_1 = (2, 0)$, and $z_2 = (0, 3)$, we have $d_1(x, z_1) = 2 < 3 = d_1(x, z_2)$ before scaling, but $2/1 = 2 > 1.5 = 3/2$ after scaling.
+    \item \textbf{Yes.} Lossless 90-degree clockwise rotation applies the same coordinate permutation $\pi$ to every image, so $\sum_r |x_{\pi(r)} - z_{\pi(r)}| = \sum_r |x_r - z_r|$ and all L1 distances stay the same.
+\end{enumerate}
+
+\subsection*{(v)}
+
+Implemented \texttt{compute\_distances\_one\_loop} and \texttt{compute\_distances\_no\_loops}.
+
+Frobenius-norm differences from \texttt{compute\_distances\_two\_loops}:
+
+\begin{enumerate}
+    \item One-loop Frobenius difference: $0.0$
+    \item No-loop Frobenius difference: $0.0$
+\end{enumerate}
+
+Measured timings on the same $(500, 3072)$ test and $(5000, 3072)$ training inputs:
+
+\begin{enumerate}
+    \item \texttt{compute\_distances\_two\_loops}: $11.6375$ seconds ($11.637537$ s)
+    \item \texttt{compute\_distances\_one\_loop}: $23.2637$ seconds ($23.263679$ s)
+    \item \texttt{compute\_distances\_no\_loops}: $0.0779$ seconds ($0.077922$ s)
+\end{enumerate}
+
+\subsection*{(vi)}
+
+Five-fold validation accuracies (folds 1 to 5), mean, and population SD (\texttt{ddof=0}):
+
+\begin{enumerate}
+    \item $k = 1$: folds $[0.2630, 0.2570, 0.2640, 0.2780, 0.2660]$, mean $= 0.2656$, SD $= 0.0069$
+    \item $k = 3$: folds $[0.2390, 0.2490, 0.2400, 0.2660, 0.2540]$, mean $= 0.2496$, SD $= 0.0099$
+    \item $k = 5$: folds $[0.2480, 0.2660, 0.2800, 0.2920, 0.2800]$, mean $= 0.2732$, SD $= 0.0151$
+    \item $k = 8$: folds $[0.2620, 0.2820, 0.2730, 0.2900, 0.2730]$, mean $= 0.2760$, SD $= 0.0094$
+    \item $k = 10$: folds $[0.2650, 0.2960, 0.2760, 0.2840, 0.2800]$, mean $= 0.2802$, SD $= 0.0101$
+    \item $k = 12$: folds $[0.2600, 0.2950, 0.2790, 0.2830, 0.2800]$, mean $= 0.2794$, SD $= 0.0113$
+    \item $k = 15$: folds $[0.2520, 0.2890, 0.2780, 0.2820, 0.2740]$, mean $= 0.2750$, SD $= 0.0125$
+    \item $k = 20$: folds $[0.2700, 0.2790, 0.2790, 0.2820, 0.2850]$, mean $= 0.2790$, SD $= 0.0050$
+    \item $k = 50$: folds $[0.2710, 0.2880, 0.2780, 0.2690, 0.2660]$, mean $= 0.2744$, SD $= 0.0079$
+    \item $k = 100$: folds $[0.2560, 0.2700, 0.2630, 0.2560, 0.2630]$, mean $= 0.2616$, SD $= 0.0052$
+\end{enumerate}
+
+\begin{center}
+    \includegraphics[width=0.78\linewidth]{figures/q4_cv.png}
+\end{center}
+
+Selected $k$ from CV: $k = 10$ (highest mean CV accuracy $0.2802$).
+
+Final test accuracy (trained on all $5000$ training examples with $k = 10$): $0.2820$.
+
+\subsection*{(vii)}
+
+Statements \textbf{2 and 4} hold.
+
+\begin{enumerate}
+    \item \textbf{Does not hold.} The kNN boundary is piecewise linear, not one single linear boundary.
+    \item \textbf{Holds.} Training inputs are distinct and each training point can pick itself at distance $0$. So 1NN has $0$ training error, while 5NN has training error $\ge 0$.
+    \item \textbf{Does not hold.} 1NN can overfit noise, so 5NN can have lower test error than 1NN (here $k = 5$ beats $k = 1$ on the test set).
+    \item \textbf{Holds.} With fixed feature count $d$, we compute distances to all $n$ training points, so the work is $O(nd)$ and grows with $n$.
+    \item \textbf{Not selected}, since statements 2 and 4 hold.
+\end{enumerate}
+
+\newpage
+
+\subsection*{Code}
+
+\texttt{q4\_knn/cs282/classifiers/k\_nearest\_neighbor.py}:
+
+\begingroup
+\footnotesize
+\verbatiminput{q4_knn/cs282/classifiers/k_nearest_neighbor.py}
+\endgroup
+
+Cross-validation and final $k$ selection in \texttt{q4\_knn/knn.ipynb}:
+
+\begingroup
+\footnotesize
+\begin{verbatim}
+num_folds = 5
+k_choices = [1, 3, 5, 8, 10, 12, 15, 20, 50, 100]
+
+X_train_folds = np.array_split(X_train, num_folds)
+y_train_folds = np.array_split(y_train, num_folds)
+
+k_to_accuracies = {k: [] for k in k_choices}
+for fold in range(num_folds):
+    X_val_fold = X_train_folds[fold]
+    y_val_fold = y_train_folds[fold]
+    X_tr_fold = np.concatenate([X_train_folds[j] for j in range(num_folds) if j != fold])
+    y_tr_fold = np.concatenate([y_train_folds[j] for j in range(num_folds) if j != fold])
+    cv_clf = KNearestNeighbor()
+    cv_clf.train(X_tr_fold, y_tr_fold)
+    fold_dists = cv_clf.compute_distances_no_loops(X_val_fold)
+    for k in k_choices:
+        y_val_pred = cv_clf.predict_labels(fold_dists, k=k)
+        k_to_accuracies[k].append(float(np.mean(y_val_pred == y_val_fold)))
+
+best_k = min(k_choices, key=lambda k: (-sum(round(a * 1000) for a in k_to_accuracies[k]), k))
+classifier = KNearestNeighbor()
+classifier.train(X_train, y_train)
+y_test_pred = classifier.predict(X_test, k=best_k)
+\end{verbatim}
+\endgroup
+
+\end{document}
