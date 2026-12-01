@@ -1,0 +1,780 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+
+\setlength{\parindent}{0pt}
+\newcommand{\solution}{\par\medskip
+    \textcolor{blue}{\textbf{Solution:}}\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+    {\Large\bfseries SI152 --- Fall 2026 --- Homework 5}\\[0.6em]
+    \textbf{Due: 2026/11/22, 23:59}
+\end{center}
+
+\section*{Problem 1 (Extreme Points and Standard Form)}
+
+\begin{enumerate}
+    \item Let $\mathbf{A}\in\mathbb{R}^{m\times n}$ and
+    $\mathbf{b}\in\mathbb{R}^m$. Consider the feasible regions
+    \[
+        S_1=
+        \left\{
+            \mathbf{x}\in\mathbb{R}^n:
+            \mathbf{A}\mathbf{x}\leq\mathbf{b},\
+            \mathbf{x}\geq\mathbf{0}
+        \right\}
+    \]
+    and
+    \[
+        S_2=
+        \left\{
+            (\mathbf{x},\mathbf{y})\in
+            \mathbb{R}^n\times\mathbb{R}^m:
+            \mathbf{A}\mathbf{x}+\mathbf{y}=\mathbf{b},\
+            \mathbf{x}\geq\mathbf{0},\
+            \mathbf{y}\geq\mathbf{0}
+        \right\}.
+    \]
+    Prove that there is a one-to-one correspondence between the
+    extreme points of $S_1$ and the extreme points of $S_2$.
+    \textbf{(10 points)}
+
+    \item Consider the polyhedron
+    \[
+        P=
+        \left\{
+            \mathbf{x}\in\mathbb{R}^2:
+            0\leq x_1\leq 1
+        \right\}.
+    \]
+    \begin{enumerate}
+        \item Does $P$ have any extreme points? Justify your answer.
+        \textbf{(5 points)}
+
+        \item Write $P$ in standard form using equality constraints
+        and nonnegative variables only. If necessary, represent $x_2$
+        as the difference of two nonnegative variables.
+        \textbf{(5 points)}
+
+        \item Does the resulting standard-form feasible region have
+        extreme points? If so, find one and justify your answer.
+        \textbf{(5 points)}
+    \end{enumerate}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $z^\star \in S$ is a extreme point is equivalent to
+    $\not \exists z_1 \neq z_2 \in S$ and $\lambda \in (0, 1)$ such that
+    
+    $$
+    z^\star = \lambda z_1 + (1 - \lambda) z_2.
+    $$
+
+    Now construct a mapping $f: S_1 \to S_2$ such that $f(x) = (x, b - Ax)^\top$.
+    Trivially it's a bijection. Now we show that $f$ maps extreme points to extreme points.
+
+    When $x^\star \in S_1$ is an extreme point, let $y^\star = b - Ax^\star$.
+    Assume there exist $(x_1, y_1)^\top$ and $(x_2, y_2)^\top$ in $S_2$
+    and $\lambda \in (0, 1)$ such that
+    $(x^\star, y^\star) = \lambda(x_1, y_1) + (1 - \lambda)(x_2, y_2)$.
+
+    So $x^\star = \lambda x_1 + (1 - \lambda)x_2$. $x^\star$ is an extreme point of $S_1$,
+    so $x^\star = x_1 = x_2$.
+
+    Then $y_1 = b - A x_1 = b - A x^\star = y^\star$, $y_2 = b - A x_2 = b - A x^\star = y^\star$.
+
+    So $(x^\star, y^\star) = (x_1, y_1) = (x_2, y_2)$, which means $(x^\star, y^\star)$ is an extreme point of $S_2$.
+
+    Assume $f(x^\star) = (x^\star, y^\star)$ is an extreme point of $S_2$.
+    Let $x_1, x_2 \in S_1$ and $\lambda \in (0, 1)$ such that
+    $x^\star = \lambda x_1 + (1 - \lambda) x_2$.
+
+    $$
+    f(x^\star) = (x^\star, b - Ax^\star)
+    = \lambda(x_1, b - Ax_1) + (1 - \lambda)(x_2, b - Ax_2)
+    = \lambda f(x_1) + (1 - \lambda) f(x_2).
+    $$
+
+    So $x_1 = x_2 = x^\star$, which means $x^\star$ is an extreme point of $S_1$.
+
+    As a result, $f$ is a one-to-one correspondence between the extreme points of $S_1$ and the extreme points of $S_2$.
+
+    \item[2. ]
+    
+    \begin{enumerate}
+        \item[(a)]
+        
+        $P$ do not have any extreme points.
+        
+        For any $x \in P$, construct $x^{(1)} = (x_1, x_2 + 1)$ and $x^{(2)} = (x_1, x_2 - 1)$.
+        Then $x^{(1)}, x^{(2)} \in P$ and $x = \frac{1}{2} x^{(1)} + \frac{1}{2} x^{(2)}$.
+        So $x$ is not an extreme point of $P$.
+
+        \item[(b)]
+        
+        Let $x_2 = x_2^+ - x_2^-$ where $x_2^+, x_2^- \geq 0$.
+
+        Import $s \ge 0$, so $x_1 + s = 1$.
+
+        Then the standard form is
+
+        $$
+        P_\mathrm{std} = \left\{(x_1, x_2^+, x_2^-, s) \in \mathbb{R}^4: x_1 + s = 1, x_1, x_2^+, x_2^-, s \geq 0\right\}.
+        $$
+
+        \item[(c)]
+        
+        Yes.
+
+        One extreme point is $x^\star = (1, 0, 0, 0)^\top$.
+
+        Assume $\exists u = (u_1, u_2^+, u_2^-, u_s)^T \in P_{\text{std}}$,
+        $v = (v_1, v_2^+, v_2^-, v_s)^T \in P_{\text{std}}$ 
+        and $\lambda \in (0, 1)$ such that
+
+        $$
+        x^\star = \lambda u + (1 - \lambda) v
+        $$
+
+        So
+
+        $$
+        \lambda u_2^+ + (1 - \lambda)v_2^+ = 0 \implies u_2^+ = v_2^+ = 0
+        $$
+
+        $$
+        \lambda u_2^- + (1 - \lambda)v_2^- = 0 \implies u_2^- = v_2^- = 0
+        $$
+
+        $$
+        \lambda u_s + (1 - \lambda)v_s = 0 \implies u_s = v_s = 0
+        $$
+
+        $u, v \in P_{\text{std}}$, so $u_1 + u_s = 1$ and $v_1 + v_s = 1$. Therefore, $u_1 = 1$, $v_1 = 1$.
+
+        $u = v = x^\star$, so $x^\star$ is an extreme point of $P_{\text{std}}$.
+    \end{enumerate}
+\end{enumerate}
+
+
+
+\newpage
+
+
+\section*{Problem 2 (The Simplex Method)}
+
+Consider the linear programming problem
+\[
+\begin{aligned}
+    \max_{\mathbf{x}\in\mathbb{R}^2}\quad
+        & 3x_1+2x_2\\
+    \text{s.t.}\quad
+        & x_1+x_2\leq 4,\\
+        & 2x_1+x_2\leq 5,\\
+        & x_1\leq 2,\\
+        & x_1,x_2\geq 0.
+\end{aligned}
+\]
+Complete the following tasks manually, without using
+optimization software or code.
+
+\begin{enumerate}
+    \item Convert the problem into the standard form in Lecture 8,
+    slide 28.
+    \textbf{(5 points)}
+
+    \item Form the initial simplex tableau and identify the initial
+    basic feasible solution.
+    \textbf{(5 points)}
+
+    \item Perform the simplex iterations manually until an optimal
+    solution is reached. Show all intermediate simplex tableaux
+    and pivot operations.
+    \textbf{(10 points)}
+
+    \item Report the optimal solution and the optimal objective value
+    of the original problem. Explain the optimality condition based on
+    the final simplex tableau.
+    \textbf{(5 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $$
+    \begin{aligned}
+        \min_{\mathbf{x}\in\mathbb{R}^2}\quad
+            & -3 x_1 - 2 x_2\\
+        \text{s.t.}\quad
+            &\begin{pmatrix}
+                1 & 1 & 1 & 0 & 0\\
+                2 & 1 & 0 & 1 & 0\\
+                1 & 0 & 0 & 0 & 1
+            \end{pmatrix}
+            \mathbf{x}
+            =
+            \begin{pmatrix}
+                4\\
+                5\\
+                2
+            \end{pmatrix},\\
+            &\mathbf{x} \geq \mathbf{0},
+    \end{aligned}
+    $$
+
+    \item[2. ]
+    
+    \
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ \\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$ \\
+    \hline
+    $0$ & $x_3$ & $1$ & $1$ & $1$ & $0$ & $0$ & $4$ \\
+    $0$ & $x_4$ & $2$ & $1$ & $0$ & $1$ & $0$ & $5$ \\
+    $0$ & $x_5$ & $1$ & $0$ & $0$ & $0$ & $1$ & $2$ \\
+    \hline
+    & $r_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $-f_0 = 0$ \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[3. ]
+    
+    \
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ & \\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$ & $\theta$\\
+    \hline
+    $0$ & $x_3$ & $1$ & $1$ & $1$ & $0$ & $0$ & $4$ & $4$\\
+    $0$ & $x_4$ & $2$ & $1$ & $0$ & $1$ & $0$ & $5$ & $\frac{5}{2}$\\
+    $0$ & $x_5$ & [$1$] & $0$ & $0$ & $0$ & $1$ & $2$ & $2$\\
+    \hline
+    & $r_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $-f_0 = 0$ & \\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ \\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$\\
+    \hline
+    $0$ & $x_3$ & $0$ & $1$ & $1$ & $0$ & $-1$ & $2$ \\
+    $0$ & $x_4$ & $0$ & $1$ & $0$ & $1$ & $-2$ & $1$ \\
+    $-3$ & $x_1$ & $1$ & $0$ & $0$ & $0$ & $1$ & $2$ \\
+    \hline
+    & $r_j$ & $0$ & $-2$ & $0$ & $0$ & $3$ & $-f_0 = 6$\\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ &\\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$ & $\theta$\\
+    \hline
+    $0$ & $x_3$ & $0$ & $1$ & $1$ & $0$ & $-1$ & $2$ & $2$\\
+    $0$ & $x_4$ & $0$ & [$1$] & $0$ & $1$ & $-2$ & $1$ & $1$\\
+    $-3$ & $x_1$ & $1$ & $0$ & $0$ & $0$ & $1$ & $2$ & Do not participate\\
+    \hline
+    & $r_j$ & $0$ & $-2$ & $0$ & $0$ & $3$ & $-f_0 = 6$ &\\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ \\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$\\
+    \hline
+    $0$ & $x_3$ & $0$ & $0$ & $1$ & $-1$ & $1$ & $1$ \\
+    $-2$ & $x_2$ & $0$ & $1$ & $0$ & $1$ & $-2$ & $1$ \\
+    $-3$ & $x_1$ & $1$ & $0$ & $0$ & $0$ & $1$ & $2$ \\
+    \hline
+    & $r_j$ & $0$ & $0$ & $0$ & $2$ & $-1$ & $-f_0 = 8$\\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ &\\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$ & $\theta$\\
+    \hline
+    $0$ & $x_3$ & $0$ & $0$ & $1$ & $-1$ & [$1$] & $1$ & $1$\\
+    $-2$ & $x_2$ & $0$ & $1$ & $0$ & $1$ & $-2$ & $1$ & Do not participate\\
+    $-3$ & $x_1$ & $1$ & $0$ & $0$ & $0$ & $1$ & $2$ & $2$\\
+    \hline
+    & $r_j$ & $0$ & $0$ & $0$ & $2$ & $-1$ & $-f_0 = 8$ &\\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \begin{center}
+    \begin{tabular}{|c|c|ccccc|c|}
+    \hline
+    & $c_j$ & $-3$ & $-2$ & $0$ & $0$ & $0$ & $0$ \\
+    \hline
+    $c_B$ & & $x_1$ & $x_2$ & $x_3$ & $x_4$ & $x_5$ & $\bar{b}$\\
+    \hline
+    $0$ & $x_5$ & $0$ & $0$ & $1$ & $-1$ & $1$ & $1$ \\
+    $-2$ & $x_2$ & $0$ & $1$ & $2$ & $-1$ & $0$ & $3$ \\
+    $-3$ & $x_1$ & $1$ & $0$ & $-1$ & $1$ & $0$ & $1$ \\
+    \hline
+    & $r_j$ & $0$ & $0$ & $1$ & $1$ & $0$ & $-f_0 = 9$\\
+    \hline
+    \end{tabular}
+    \end{center}
+
+    \item[4. ]
+    
+    $$
+    x_1^\star = 1, x_2^\star = 3, x_3^\star = 0, x_4^\star = 0, x_5^\star = 1
+    $$
+
+    $$
+    f_0^\star = -9
+    $$
+
+    $$
+    \max -3 x_1 - 2 x_2 = 9
+    $$
+
+    In the final tableau, all the reduced costs $r_j$ are nonnegative,
+    which means that there is no direction in which we can move to improve the objective function,
+    indicating that the current basic feasible solution is optimal.
+\end{enumerate}
+
+
+
+\newpage
+
+
+\section*{Problem 3 (Duality of Linear Programming)}
+
+Let $\mathbf{A}\in\mathbb{R}^{m\times n}$,
+$\mathbf{b}\in\mathbb{R}^m$, and
+$\mathbf{c}\in\mathbb{R}^n$. Consider
+\[
+\begin{aligned}[t]
+    (P)\qquad
+    \min_{\mathbf{x}\in\mathbb{R}^n}\quad
+        & \mathbf{c}^{\top}\mathbf{x}\\
+    \text{s.t.}\quad
+        & \mathbf{A}\mathbf{x}=\mathbf{b},\\
+        & \mathbf{x}\geq\mathbf{0},
+\end{aligned}
+\qquad \qquad
+\begin{aligned}[t]
+    (D)\qquad
+    \max_{\mathbf{y}\in\mathbb{R}^m}\quad
+        & \mathbf{b}^{\top}\mathbf{y}\\
+    \text{s.t.}\quad
+        & \mathbf{A}^{\top}\mathbf{y}\leq\mathbf{c}.
+\end{aligned}
+\]
+Here, $\mathbf{y}$ is unrestricted in sign.
+
+\begin{enumerate}
+    \item Derive the dual of $(P)$ and show that it is $(D)$.
+    \textbf{(5 points)}
+
+    \item Derive the dual of $(D)$ and show that it is $(P)$.
+    \textbf{(10 points)}
+
+    \item Prove that
+    $\mathbf{b}^{\top}\mathbf{y}\leq\mathbf{c}^{\top}\mathbf{x}$
+    for every feasible $\mathbf{x}$ of $(P)$ and feasible
+    $\mathbf{y}$ of $(D)$.
+    \textbf{(5 points)}
+
+    \item Define
+    \[
+        L(\mathbf{x},\mathbf{y})
+        =\mathbf{c}^{\top}\mathbf{x}
+        +\mathbf{y}^{\top}(\mathbf{b}-\mathbf{A}\mathbf{x}).
+    \]
+    Let $\mathbf{x}^{\star}$ and $\mathbf{y}^{\star}$ be optimal
+    solutions of $(P)$ and $(D)$. Prove the saddle-point property
+    \[
+        L(\mathbf{x}^{\star},\mathbf{y})
+        \leq L(\mathbf{x}^{\star},\mathbf{y}^{\star})
+        \leq L(\mathbf{x},\mathbf{y}^{\star}),
+        \qquad
+        \forall\,\mathbf{x}\geq\mathbf{0},\
+        \mathbf{y}\in\mathbb{R}^m.
+    \]
+    You may use the strong duality theorem.
+    \textbf{(5 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $$
+    L(x, y, \lambda) = c^\top x + y^\top (b - Ax) + \lambda^\top (-x)
+    $$
+
+    $$
+    g(y, \lambda) = \min_x L(x, y, \lambda) = \min_x (c - A^\top y - \lambda)^\top x + b^\top y
+    $$
+
+    $$
+    g(y, \lambda)
+    =
+    \begin{cases}
+    b^\top y &, c - A^\top y - \lambda = 0 \\
+    -\infty &, \text{otherwise}
+    \end{cases}
+    $$
+
+    Do not take the otherwise case, so the dual problem is
+
+    $$
+    \begin{aligned}
+    \max_{y, \lambda} \quad & b^\top y \\
+    \text{s.t.} \quad & A^\top y + \lambda = c \\
+    & \lambda \geq 0
+    \end{aligned}
+    $$
+
+    which is equivalent to
+
+    $$
+    \begin{aligned}
+    \max_{y, \lambda} \quad & b^\top y \\
+    \text{s.t.} \quad & A^\top y \le c
+    \end{aligned}
+    $$
+
+    \item[2. ]
+
+    $$
+    \begin{aligned}
+    \min_{y, \lambda} \quad & -b^\top y \\
+    \text{s.t.} \quad & A^\top y - c \le 0
+    \end{aligned}
+    $$
+
+    $$
+    L'(y, x) = - b^\top y + x^\top (A^\top y - c)
+    $$
+
+    $$
+    g'(x)
+    = \min_{y} L'(y, x)
+    = \min_{y} (-b^\top y + x^\top (A^\top y - c))
+    = \min_{y} (-b + A x)^\top y - c^\top x
+    $$
+
+    $$
+    g'(x)
+    =
+    \begin{cases}
+    -c^\top x &, A x = b \\
+    -\infty &, \text{otherwise}
+    \end{cases}
+    $$
+
+    Do not take the otherwise case, so the dual problem is
+
+    $$
+    \begin{aligned}
+    \max_{x} \quad & -c^\top x \\
+    \text{s.t.} \quad & A x = b \\
+    & x \ge 0
+    \end{aligned}
+    $$
+
+    which is equivalent to
+
+    $$
+    \begin{aligned}
+    \min_{x} \quad & c^\top x \\
+    \text{s.t.} \quad & A x = b \\
+    & x \ge 0
+    \end{aligned}
+    $$
+
+    \item[3. ]
+
+    $$
+    Ax = b, \quad x \ge 0
+    $$
+
+    $$
+    A^\top y \le c \implies c - A^\top y \ge 0
+    $$
+
+    $$
+    x^\top (c - A^\top y) \ge 0 \implies c^\top x - y^\top A x \ge 0
+    $$
+
+    $$
+    c^\top x \ge b^\top y
+    $$
+
+    \item[4. ]
+    
+    $$
+    Ax^\star = b, \quad x^\star \ge 0
+    $$
+
+    $$
+    A^\top y^\star \le c
+    $$
+
+    According to the strong duality theorem, we have
+
+    $$
+    c^\top x^\star = b^\top y^\star
+    $$
+
+    $$
+    L(x^\star, y^\star)
+    = c^\top x^\star + (y^\star)^\top (b - Ax^\star)
+    = c^\top x^\star
+    $$
+
+    $$
+    L(x^\star, y)
+    = c^\top x^\star + y^\top (b - Ax^\star)
+    = c^\top x^\star
+    = L(x^\star, y^\star).
+    $$
+
+    $$
+    L(x, y^\star)
+    = c^\top x + (y^\star)^\top (b - Ax)
+    = (c - A^\top y^\star)^\top x + (y^\star)^\top b
+    \ge b^\top y^\star
+    = c^\top x^\star
+    = L(x^\star, y^\star).
+    $$
+
+    Therefore, we have
+
+    $$
+    L(x^\star, y) \le L(x^\star, y^\star) \le L(x, y^\star), \quad \forall x \ge 0, y \in \mathbb{R}^m
+    $$
+\end{enumerate}
+
+
+
+\newpage
+
+
+\section*{Problem 4 (The Phase I Problem)}
+
+Consider the Phase I problem
+\[
+\begin{aligned}
+    \min_{\mathbf{x},\mathbf{y}}\quad
+        & \mathbf{1}^{\top}\mathbf{y}\\
+    \text{s.t.}\quad
+        & \mathbf{A}\mathbf{x}+\mathbf{y}=\mathbf{b},\\
+        & \mathbf{x}\geq\mathbf{0},\quad
+          \mathbf{y}\geq\mathbf{0},
+\end{aligned}
+\]
+where $\mathbf{A}\in\mathbb{R}^{m\times n}$,
+$\mathbf{b}\in\mathbb{R}^m$ with
+$\mathbf{b}\geq\mathbf{0}$, and
+$\mathbf{y}\in\mathbb{R}^m$ is the vector of artificial
+variables. Here, $\mathbf{1}\in\mathbb{R}^m$ denotes the
+vector of all ones.
+
+\begin{enumerate}
+    \item Prove that the system
+    $\mathbf{A}\mathbf{x}=\mathbf{b}$, $\mathbf{x}\geq\mathbf{0}$
+    is feasible if and only if the Phase I optimal value is zero.
+    \textbf{(5 points)}
+
+    \item Derive the dual of the Phase I problem. 
+    Is the dual always feasible? Justify your answer.
+    \textbf{(10 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $\exists x^\star \ge 0$ such that $Ax^\star = b$.
+
+    $\frac{d (1^\top y)}{dy} = 1$, and consider $y \ge 0$, the minimum value of $1^\top y$ is $0$.
+    Now we only need to prove that $y = 0$ is achievable.
+    Indeed, the Phase I problem can take $x = x^\star$ and $y = 0$, so the optimal value is $0$.
+
+    The optimal value of the Phase I problem is $0$, and considering the constraint $y \ge 0$, we have $y = 0$.
+
+    So $Ax = b$ and $x \ge 0$, which means the system is feasible.
+
+    \item[2. ]
+    
+    $$
+    \begin{aligned}
+        \min_{\mathbf{x}, \mathbf{y}}
+        \quad &
+        \mathbf{0}^\top \mathbf{x} + \mathbf{1}^\top \mathbf{y} \\
+        \text{s.t.}
+        \quad & \mathbf{Ax} + \mathbf{Iy} = \mathbf{b}, \\
+        & \mathbf{x} \ge \mathbf{0}
+        , \quad
+        \mathbf{y} \ge \mathbf{0}.
+    \end{aligned}
+    $$
+
+    Let $z = (\mathbf{x}, \mathbf{y})^\top$ and $M = \begin{pmatrix} \mathbf{A} & \mathbf{I} \end{pmatrix}$.
+
+    Then the Phase I problem can be rewritten as
+
+    $$
+    \begin{aligned}
+        \min_{z}
+        \quad &
+        (\mathbf{0}, \mathbf{1}) z \\
+        \text{s.t.}
+        \quad & M z = b, \\
+        & -z \le 0.
+    \end{aligned}
+    $$
+
+    $$
+    L(z, \mu, \lambda) = (\mathbf{0}, \mathbf{1}) z + \mu^\top (M z - b) + \lambda^\top (-z)
+    $$
+
+    $$
+    g(\mu, \lambda)
+    = \min_z L(z, \mu, \lambda)
+    = \min_z ((\mathbf{0}, \mathbf{1})^\top + M^\top \mu - \lambda)^\top z - b^\top \mu
+    $$
+
+    $$
+    g(\mu, \lambda)
+    =
+    \begin{cases}
+    -b^\top \mu &, (\mathbf{0}, \mathbf{1})^\top + M^\top \mu - \lambda = 0 \\
+    -\infty &, \text{otherwise}
+    \end{cases}
+    $$
+
+    $$
+    \begin{aligned}
+        \max_{\mu, \lambda} \quad & -b^\top \mu \\
+        \text{s.t.}
+        \quad &
+        M^\top \mu - \lambda = -(\mathbf{0}, \mathbf{1})^\top \\
+        & \lambda \ge 0
+    \end{aligned} 
+    $$
+
+    $$
+    \begin{aligned}
+        \max_{\mu} \quad & -b^\top \mu \\
+        \text{s.t.}
+        \quad &
+        A^\top \mu \ge 0 \\
+        & \mu \ge -1
+    \end{aligned} 
+    $$
+
+    Let $\mu = 0$, then $A^\top \mu = 0 \ge 0$ and $\mu = 0 \ge -1$,
+    so the dual is always feasible.
+\end{enumerate}
+
+
+
+\newpage
+
+
+\section*{Problem 5 (Infeasibility and Unboundedness)}
+
+Consider the primal-dual pair
+\[
+\begin{aligned}[t]
+    (P)\qquad
+    \min_{\mathbf{x}\in\mathbb{R}^n}\quad
+        & \mathbf{c}^{\top}\mathbf{x}\\
+    \text{s.t.}\quad
+        & \mathbf{A}\mathbf{x}=\mathbf{b},\\
+        & \mathbf{x}\geq\mathbf{0},
+\end{aligned}
+\qquad \qquad
+\begin{aligned}[t]
+    (D)\qquad
+    \max_{\mathbf{y}\in\mathbb{R}^m}\quad
+        & \mathbf{b}^{\top}\mathbf{y}\\
+    \text{s.t.}\quad
+        & \mathbf{A}^{\top}\mathbf{y}\leq\mathbf{c}.
+\end{aligned}
+\]
+Here, $\mathbf{y}$ is unrestricted in sign.
+
+\begin{enumerate}
+    \item Construct explicit $\mathbf{A}$, $\mathbf{b}$, and $\mathbf{c}$ such that both $(P)$ and $(D)$ are infeasible, and verify their infeasibility.
+    \textbf{(5 points)}
+
+    \item Prove that if $(P)$ is unbounded below, then $(D)$ is infeasible. Does the converse hold? Justify your answer.
+    \textbf{(5 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $$
+    \mathbf{A} = \begin{pmatrix} 1 & -1 \\ 0 & 0 \end{pmatrix}
+    , \quad
+    \mathbf{b} = \begin{pmatrix} 0 \\ 1 \end{pmatrix}
+    , \quad
+    \mathbf{c} = \begin{pmatrix} -1 \\ -1 \end{pmatrix}
+    $$
+
+    For $(P)$, the constraints are $x_1 - x_2 = 0$ and $0 = 1$, which is infeasible.
+
+    For $(D)$, the constraints are $y_1 \le -1$ and $-y_1 \le -1$, which is infeasible.
+
+    \item[2. ]
+    
+    Prove:
+
+    Assume $(D)$ is feasible, then $\exists y$ such that $A^\top y \le c$.
+
+    For any feasible $x$ of $(P)$, we have $Ax = b$ and $x \ge 0$.
+
+    So we have $(c - A^\top y)^\top x \ge 0$.
+
+    Then $c^\top x \ge y^\top Ax = y^\top b$, which means $(P)$ is bounded below by $y^\top b$.
+
+    The converse does not hold.
+    The example in part (1) shows that $(D)$ can be infeasible while $(P)$ is not unbounded below.
+\end{enumerate}
+\end{document}
