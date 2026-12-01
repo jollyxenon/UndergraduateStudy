@@ -1,0 +1,231 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,geometry,booktabs,array,fancyhdr,caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{left=2.2cm,right=2.2cm,top=2.3cm,bottom=2.2cm,headheight=16pt}
+\linespread{1.04}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.16}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\ctexset{
+  section={format=\large\bfseries,number=\chinese{section},aftername=、,beforeskip=1.8ex,afterskip=1.0ex},
+  subsection={format=\normalsize\bfseries,beforeskip=1.3ex,afterskip=0.7ex}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 普通物理 I 实验——数据处理}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pgfplotsset{labplot/.style={
+  width=0.96\linewidth,height=5.1cm,
+  axis line style={black},tick style={black},
+  tick label style={font=\footnotesize},label style={font=\small},
+  grid=major,grid style={gray!22},
+}}
+\input{results.tex}
+
+\begin{document}
+\begin{center}
+{\zihao{4}\bfseries 落球法测液体的粘滞系数}\\[6pt]
+姓名：姚鉴轩\qquad 学号：2025521024
+\end{center}
+
+\section{小球直径 $d$ 的测量}
+螺旋测微器零差为 $0.000\,\mathrm{mm}$，在不同方向测量小球直径共 5 次，结果见表 1。
+\begin{center}\small
+\captionof{table}{小球直径测量数据（单位：$10^{-3}\,\mathrm m$）}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+次数 & 1 & 2 & 3 & 4 & 5\\\midrule
+$d/(10^{-3}\,\mathrm m)$ & 1.000 & 1.000 & 1.005 & 1.000 & 1.005\\\bottomrule
+\end{tabular}
+\end{center}
+计算算术平均值、样本标准差与平均值标准偏差：
+\[
+\begin{aligned}
+\bar d&=\frac{1}{n}\sum_{i=1}^n d_i=\DMeanMM\,\mathrm{mm},\qquad
+s_d=\sqrt{\frac{\sum_{i=1}^n(d_i-\bar d)^2}{n-1}}=\DSdMM\,\mathrm{mm},\\
+\sigma_{\bar d}&=\frac{s_d}{\sqrt n}=\DSemMM\,\mathrm{mm}.
+\end{aligned}
+\]
+由肖维涅准则，$n=5$ 时系数取 $c=1.65$，判别范围为 $\bar d\pm1.65s_d=[\DLoMM,\ \DHiMM]\,\mathrm{mm}$，5 次读数均在判别范围内，全部保留。
+
+取置信概率 $P=0.95$，$n=5$ 时 $t_{0.95}=2.78$，螺旋测微器仪器误差为 $0.004\,\mathrm{mm}$，则
+\[
+\begin{aligned}
+\Delta_{A,d}&=t_{0.95}\sigma_{\bar d}=\DDeltaAMM\,\mathrm{mm},\qquad
+\Delta_{B,d}=0.95\times0.004=\DDeltaBMM\,\mathrm{mm},\\
+U_d&=\sqrt{\Delta_{A,d}^2+\Delta_{B,d}^2}=\DUMM\,\mathrm{mm}.
+\end{aligned}
+\]
+因此小球直径为
+\[
+d=\DFinalMM\times10^{-3}\,\mathrm m,
+\]
+相对不确定度为 \DRelU。
+
+\section{下落速度 $v_0$ 与液体黏度 $\eta$ 的测定}
+\subsection{下落时间测量与粗差判别}
+取小球匀速下落路程 $L=5\times10^{-2}\,\mathrm m$（样品管每格刻度为 $1\,\mathrm{cm}$），在 $20.0\sim30.0\,^\circ\mathrm C$ 的 6 个温度下分别测量 5 次下落时间 $t$。对各组原始数据按肖维涅准则（$n=5$，$c=1.65$）进行判别，结果如表 2 所示。
+\begin{center}\small
+\captionof{table}{不同温度下小球下落时间测量数据与粗差判别（时间单位：s）}
+\begin{tabular}{@{}crrrrrcl@{}}
+\toprule
+$T/^\circ\mathrm C$ & 1 & 2 & 3 & 4 & 5 & 判别范围/s & 处理\\\midrule
+\RawTimeRows
+\bottomrule
+\end{tabular}
+\end{center}
+$T=20.0\,^\circ\mathrm C$ 组原始均值为 $\TTwentyRawMean\,\mathrm s$，标准差为 $\TTwentyRawSD\,\mathrm s$，第 4 次读数 $18.13\,\mathrm s$ 超出判别上限 $\TTwentyHi\,\mathrm s$，予以剔除并在表 2 中以星号标记，保留其余 4 次数据；其余 5 个温度组读数全部保留。
+
+\subsection{下落时间与终端速度的不确定度}
+取置信概率 $P=0.95$，秒表仪器误差为 $0.01\,\mathrm s$，则 $\Delta_{B,t}=0.95\times0.01=0.0095\,\mathrm s$；$n=5$ 时 $t_{0.95}=2.78$，$n=4$ 时 $t_{0.95}=3.18$。时间合成不确定度及匀速下落速度 $v_0=L/\bar t$ 的不确定度为
+\[
+U_t=\sqrt{(t_{0.95}s_{\bar t})^2+\Delta_{B,t}^2},\qquad
+v_0=\frac{L}{\bar t},\qquad
+U_{v_0}=\frac{L}{\bar t^2}U_t=v_0\frac{U_t}{\bar t}.
+\]
+以 $T=22.0\,^\circ\mathrm C$ 组为例：
+\[
+\begin{aligned}
+\bar t&=\frac{14.01+13.90+13.99+13.66+13.27}{5}=\TTwentyTwoMean\,\mathrm s,\qquad
+s_t=\TTwentyTwoSD\,\mathrm s,\qquad s_{\bar t}=\TTwentyTwoSem\,\mathrm s,\\
+U_t&=\sqrt{(2.78\times\TTwentyTwoSem)^2+0.0095^2}=\TTwentyTwoU\,\mathrm s,\qquad
+\bar t=\TTwentyTwoFinal\,\mathrm s,\\
+v_0&=\frac{5\times10^{-2}}{\TTwentyTwoMean}=\VTwentyTwoMM\times10^{-3}\,\mathrm{m\,s^{-1}},\\
+U_{v_0}&=\VTwentyTwoMM\times10^{-3}\times\frac{\TTwentyTwoU}{\TTwentyTwoMean}=\VTwentyTwoUMM\times10^{-3}\,\mathrm{m\,s^{-1}},
+\end{aligned}
+\]
+即 $v_0=\VTwentyTwoFinalMM\times10^{-3}\,\mathrm{m\,s^{-1}}$。各组统计与速度计算结果汇总于表 3。
+\begin{center}\small
+\captionof{table}{各温度下下落时间统计量与终端速度（时间单位：s，$v_0,U_{v_0}$ 单位：$10^{-3}\,\mathrm{m\,s^{-1}}$）}
+\begin{tabular}{@{}ccrrrrrrrr@{}}
+\toprule
+$T/^\circ\mathrm C$ & $n$ & $\bar t$ & $s_t$ & $s_{\bar t}$ & $t_{0.95}$ & $\Delta_{A,t}$ & $U_t$ & $v_0$ & $U_{v_0}$\\\midrule
+\StatTimeRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{黏滞系数计算与雷诺数检验}
+小球密度 $\rho=7.8\times10^3\,\mathrm{kg\,m^{-3}}$，蓖麻油密度 $\rho_0=0.95\times10^3\,\mathrm{kg\,m^{-3}}$，样品管内径 $D=2.0\times10^{-2}\,\mathrm m$，重力加速度 $g=9.794\,\mathrm{m\,s^{-2}}$。计入有限管径的管壁修正系数 $(1+2.4\bar d/D)=\WallFactor$，黏滞系数与雷诺数分别为
+\[
+\eta=\frac{(\rho-\rho_0)g\bar d^2}{18v_0(1+2.4\bar d/D)}
+=\frac{(\rho-\rho_0)g\bar d^2\bar t}{18L(1+2.4\bar d/D)},\qquad
+\mathrm{Re}=\frac{v_0\bar d\rho_0}{\eta}.
+\]
+对完整表达式中的 $\bar d$ 与 $\bar t$ 求偏导，得到黏滞系数的相对不确定度：
+\[
+\frac{U_\eta}{\eta}=\sqrt{\left(\frac{2+2.4\bar d/D}{1+2.4\bar d/D}\cdot\frac{U_d}{\bar d}\right)^2+\left(\frac{U_t}{\bar t}\right)^2},
+\]
+其中直径灵敏系数 $\dfrac{2+2.4\bar d/D}{1+2.4\bar d/D}=\AlphaD$。以 $T=22.0\,^\circ\mathrm C$ 为例代入数据：
+\[
+\begin{aligned}
+\eta&=\frac{(7.8-0.95)\times10^3\times9.794\times(1.002\times10^{-3})^2\times\TTwentyTwoMean}{18\times5\times10^{-2}\times\WallFactor}
+=\EtaTwentyTwo\,\mathrm{Pa\cdot s},\\
+U_\eta&=\EtaTwentyTwo\sqrt{\left(\AlphaD\times\frac{\DUMM}{\DMeanMM}\right)^2+\left(\frac{\TTwentyTwoU}{\TTwentyTwoMean}\right)^2}
+=\EtaTwentyTwoU\,\mathrm{Pa\cdot s},\\
+\mathrm{Re}&=\frac{\VTwentyTwoMM\times10^{-3}\times1.002\times10^{-3}\times0.95\times10^3}{\EtaTwentyTwo}=\ReTwentyTwo,
+\end{aligned}
+\]
+故 $22.0\,^\circ\mathrm C$ 时 $\eta=\EtaTwentyTwoFinal\,\mathrm{Pa\cdot s}$。各温度下的计算结果汇总于表 4。
+\begin{center}\small
+\captionof{table}{不同温度下蓖麻油的黏滞系数与雷诺数}
+\begin{tabular}{@{}crrcrrr@{}}
+\toprule
+$T/^\circ\mathrm C$ & $\eta/(\mathrm{Pa\cdot s})$ & $U_\eta/(\mathrm{Pa\cdot s})$ & $(\eta\pm U_\eta)/(\mathrm{Pa\cdot s})$ & $U_\eta/\eta$ & $\mathrm{Re}$ & $\ln(\eta/\mathrm{Pa\cdot s})$\\\midrule
+\ViscosityRows
+\bottomrule
+\end{tabular}
+\end{center}
+表 4 显示，在 $20.0\sim30.0\,^\circ\mathrm C$ 内雷诺数 $\mathrm{Re}=0.0032\sim0.0098$，均远小于 $0.1$（最高温 $30.0\,^\circ\mathrm C$ 时一级惯性修正项 $\frac{3}{16}\mathrm{Re}\approx0.18\%$，远小于测量不确定度），满足管壁修正斯托克斯公式的适用条件，无需再作雷诺数修正。
+
+\subsection{黏滞系数随温度的变化关系}
+在实验温区内，液体黏度随温度升高近似呈指数下降 $\eta(T)=\eta_0\mathrm e^{bT}$，取对数得线性关系 $\ln(\eta/\mathrm{Pa\cdot s})=a+bT$。分别绘制 $\eta$–$T$ 关系曲线与 $\ln(\eta/\mathrm{Pa\cdot s})$–$T$ 最小二乘线性拟合图，如图 1 所示。
+\begin{center}
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labplot,
+    xlabel={$T\;/\;^\circ\mathrm C$},
+    ylabel={$\eta\;/\;(\mathrm{Pa\cdot s})$},
+    xmin=19.2, xmax=30.8,
+    ymin=0.50, ymax=1.10,
+    xtick={20,22,24,26,28,30},
+    ytick={0.5,0.6,0.7,0.8,0.9,1.0,1.1},
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},
+  ]
+    \addplot[
+      only marks, mark=*, mark size=1.7pt, black,
+      error bars/.cd, y dir=both, y explicit
+    ] coordinates {\EtaPlotCoords};
+    \addplot[black, thick, domain=19.6:30.4, samples=60] {exp(\FitA + \FitB*x)};
+    \node[anchor=south west, font=\footnotesize, align=left, fill=white, inner sep=1.8pt] at (axis cs:19.6,0.535)
+      {$\hat\eta=\mathrm e^{\FitA\FitB T}$};
+  \end{axis}
+\end{tikzpicture}
+{\footnotesize (a) $\eta$–$T$ 关系曲线}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}
+\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labplot,
+    xlabel={$T\;/\;^\circ\mathrm C$},
+    ylabel={$\ln(\eta/\mathrm{Pa\cdot s})$},
+    xmin=19.2, xmax=30.8,
+    ymin=-0.66, ymax=0.18,
+    xtick={20,22,24,26,28,30},
+    ytick={-0.6,-0.4,-0.2,0.0},
+    yticklabel style={/pgf/number format/fixed,/pgf/number format/fixed zerofill,/pgf/number format/precision=1},
+  ]
+    \addplot[
+      only marks, mark=o, mark size=1.8pt, black,
+      error bars/.cd, y dir=both, y explicit
+    ] coordinates {\LnEtaPlotCoords};
+    \addplot[black, thick, domain=19.6:30.4, samples=2] {\FitA + \FitB*x};
+    \node[anchor=north east, font=\scriptsize, align=left, fill=white, inner sep=1.5pt] at (axis cs:30.5,0.155)
+      {$\ln(\eta/\mathrm{Pa\cdot s})=\FitA\FitB T$\\$R^2=\FitRTwo,\ s_e=\FitSeLn$};
+  \end{axis}
+\end{tikzpicture}
+{\footnotesize (b) $\ln(\eta/\mathrm{Pa\cdot s})$–$T$ 线性拟合}
+\end{minipage}
+\captionof{figure}{蓖麻油黏滞系数与温度的关系（误差棒表示 $P=0.95$ 下的不确定度 $U_\eta$ 与 $U_{\ln\eta}$）}
+\end{center}
+
+最小二乘线性回归求得斜率 $b=\FitB\,{}^\circ\mathrm C^{-1}$（标准差 $s_b=\FitBSD\,{}^\circ\mathrm C^{-1}$），截距 $a=\FitA$（标准差 $s_a=\FitASD$），对数残差标准差 $s_e=\FitSeLn$，决定系数 $R^2=\FitRTwo$（相关系数 $r=\FitR$）。拟合点数 $m=6$，自由度 $\nu=m-2=4$，取 $t_{0.95}=2.78$。共用小球直径 $\bar d$ 在 $\ln\eta$ 中表现为与温度无关的加性常数，不影响斜率 $b$，故 $U_b=t_{0.95}s_b=\FitBU\,{}^\circ\mathrm C^{-1}$；截距不确定度计入直径项后为 $U_a=\sqrt{(t_{0.95}s_a)^2+(\AlphaD U_d/\bar d)^2}=\FitAU$，即
+\[
+b=\FitBFinal\,{}^\circ\mathrm C^{-1},\qquad a=\FitAFinal.
+\]
+将 $\hat\eta(T)=\mathrm e^{a+bT}\,\mathrm{Pa\cdot s}$ 代回原始黏度尺度检验，6 个温度点的最大绝对残差为 $\MaxAbsResEta\,\mathrm{Pa\cdot s}$，均小于各点对应的测量不确定度 $U_\eta$。在 $20.0\sim30.0\,^\circ\mathrm C$ 范围内，温度每升高 $1\,^\circ\mathrm C$，蓖麻油黏度约下降 $1-\mathrm e^{b}=\DecayPerC$。
+
+\section{实验结论}
+用落球法测得小球直径为 $d=\DFinalMM\times10^{-3}\,\mathrm m$，在置信概率 $P=0.95$ 下测得 $20.0\sim30.0\,^\circ\mathrm C$ 各温度下蓖麻油的黏滞系数分别为：
+\[
+\begin{aligned}
+\eta(20.0\,^\circ\mathrm C)&=\EtaFinalTwenty\,\mathrm{Pa\cdot s}\;(\EtaFinalTwentyRel),&\quad
+\eta(22.0\,^\circ\mathrm C)&=\EtaFinalTwentyTwo\,\mathrm{Pa\cdot s}\;(\EtaFinalTwentyTwoRel),\\
+\eta(24.0\,^\circ\mathrm C)&=\EtaFinalTwentyFour\,\mathrm{Pa\cdot s}\;(\EtaFinalTwentyFourRel),&\quad
+\eta(26.0\,^\circ\mathrm C)&=\EtaFinalTwentySix\,\mathrm{Pa\cdot s}\;(\EtaFinalTwentySixRel),\\
+\eta(28.0\,^\circ\mathrm C)&=\EtaFinalTwentyEight\,\mathrm{Pa\cdot s}\;(\EtaFinalTwentyEightRel),&\quad
+\eta(30.0\,^\circ\mathrm C)&=\EtaFinalThirty\,\mathrm{Pa\cdot s}\;(\EtaFinalThirtyRel).
+\end{aligned}
+\]
+各温度下雷诺数均小于 $0.01$，满足层流斯托克斯定律及管壁修正公式适用条件。在 $20.0\sim30.0\,^\circ\mathrm C$ 温区内，蓖麻油黏滞系数随温度升高近似呈指数减小，满足 $\ln(\eta/\mathrm{Pa\cdot s})=\FitAFinal-\bigl(0.0581\pm0.0055\bigr)\,T/^\circ\mathrm C$，温度每升高 $1\,^\circ\mathrm C$ 黏滞系数约减小 \DecayPerC。
+
+\section{误差分析}
+1. 在全部 6 个温度下，下落时间的 A 类不确定度占黏滞系数合成方差的 $89\%\sim98\%$，是随机误差的主要来源。样品管内径为 $2.0\,\mathrm{cm}$ 且刻线位于管外壁，观察小球越过起止刻线时视线不水平会引入视差，同时按下停表的反应延迟存在波动。若起点按键偏早或终点按键偏晚使测得时间 $t$ 偏长，算得的黏滞系数偏大；反之偏小。测量时应保持视线与刻度线平视，或改用前后对齐的环形刻线及光电门自动计时。
+
+2. 温控仪通过循环水浴对样品管外层加热，蓖麻油黏度较大、自然对流缓慢，水浴显示达到平衡时管内油温可能尚未完全均匀。由于温度每变化 $1\,^\circ\mathrm C$ 黏度变化约 $5.6\%$，在升温序列测量中，若管内实际油温低于设定温度，小球下落偏慢、测得黏滞系数偏大。每次水浴稳定后应继续等待数分钟，待油温充分平衡后再投球。
+
+3. 管壁修正公式以小球沿圆管轴线竖直下落为前提。若样品管未调铅直或投球偏离中心圆孔，小球靠近管壁下落时受到的附加粘滞阻力增大，导致下落时间偏长、测得的黏滞系数偏大；若取球磁铁放置距离样品管下端过近，磁力吸引金属球加速下落，则会使时间偏短、黏滞系数偏小。实验前应调节底座螺钉使油管铅直，从中心圆孔轻放小球，并将磁铁置于远离测量区的位置。
+
+\section{思考题}
+\noindent\textbf{题目：如何判断小球达到匀速直线运动状态？}
+
+\medskip\noindent\textbf{答：}
+（1）实验分段计时检验：样品管外壁标有间距为 $1\,\mathrm{cm}$ 的均匀刻度线。可在样品管中上部的测量区连续选取两段或多段相等的路程（例如相邻两段 $5.0\,\mathrm{cm}$ 区间），利用停表的分段计时功能（或侧面固定相机录像逐帧读数）分别测量小球通过各段等长路程的时间 $t_1,t_2,\dots$。若在实验测量误差范围内各段时间相等，且从侧面相互垂直的方向观察小球轨迹沿管轴线竖直无偏摆，即可判断小球已达到匀速直线运动状态。
+
+（2）弛豫过程理论核验：小球在液体中由静止下落时，速度按 $v(t)=v_0(1-\mathrm e^{-t/\tau})$ 趋近终端速度 $v_0$，特征弛豫时间为 $\tau=\dfrac{\rho d^2}{18\eta(1+2.4d/D)}$。取本实验黏度最小的 $30.0\,^\circ\mathrm C$ 组参数计算得 $\tau\approx\TauThirtyMS\,\mathrm{ms}$，经过 $5\tau\approx\FiveTauThirtyMS\,\mathrm{ms}$ 后小球速度已达 $0.993v_0$，此加速阶段下落距离小于 $v_0\cdot5\tau\approx\AccelDistThirtyMM\,\mathrm{mm}$。因此小球穿过液面扰动区进入样品管中上部起始刻线前，已充分达到匀速运动状态。
+\end{document}
