@@ -1,0 +1,77 @@
+% calculate.py 自动生成；请修改 data.json 后重新运行。
+\newcommand{\IncTableRows}{砝码质量 $m/(10^{-3}\,\mathrm{kg})$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 \\
+弹簧长度 $y_+/(10^{-3}\,\mathrm m)$ & 275.30 & 281.00 & 287.10 & 292.30 & 298.00 & 303.30 & 309.90 & 316.00 & 320.60 & 326.32 \\
+外力 $F/(10^{-3}\,\mathrm N)$ & 0.000 & 9.794 & 19.588 & 29.382 & 39.176 & 48.970 & 58.764 & 68.558 & 78.352 & 88.146 \\
+伸长量 $\Delta y_+/(10^{-3}\,\mathrm m)$ & 0.00 & 5.70 & 11.80 & 17.00 & 22.70 & 28.00 & 34.60 & 40.70 & 45.30 & 51.02 \\}
+\newcommand{\DecTableRows}{砝码质量 $m/(10^{-3}\,\mathrm{kg})$ & 9 & 8 & 7 & 6 & 5 & 4 & 3 & 2 & 1 & 0 \\
+弹簧长度 $y_-/(10^{-3}\,\mathrm m)$ & 326.32 & 321.00 & 315.00 & 310.00 & 303.88 & 298.00 & 292.20 & 287.20 & 281.50 & 275.70 \\
+外力 $F/(10^{-3}\,\mathrm N)$ & 88.146 & 78.352 & 68.558 & 58.764 & 48.970 & 39.176 & 29.382 & 19.588 & 9.794 & 0.000 \\
+伸长量 $\Delta y_-/(10^{-3}\,\mathrm m)$ & 50.62 & 45.30 & 39.30 & 34.30 & 28.18 & 22.30 & 16.50 & 11.50 & 5.80 & 0.00 \\}
+\newcommand{\PeriodTableRows}{测量次数 $i$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+$10T_i/\mathrm s$ & 7.569 & 7.913$^{*}$ & 7.550 & 7.652 & 7.570 & 7.567 & 7.576 & 7.558 & 7.558 & 7.928$^{*}$ \\
+$T_i/\mathrm s$ & 0.7569 & 0.7913$^{*}$ & 0.7550 & 0.7652 & 0.7570 & 0.7567 & 0.7576 & 0.7558 & 0.7558 & 0.7928$^{*}$ \\}
+\newcommand{\IncPlotCoords}{(0.00,0.000) (5.70,9.794) (11.80,19.588) (17.00,29.382) (22.70,39.176) (28.00,48.970) (34.60,58.764) (40.70,68.558) (45.30,78.352) (51.02,88.146)}
+\newcommand{\DecPlotCoords}{(0.00,0.000) (5.80,9.794) (11.50,19.588) (16.50,29.382) (22.30,39.176) (28.18,48.970) (34.30,58.764) (39.30,68.558) (45.30,78.352) (50.62,88.146)}
+\newcommand{\YZeroInc}{275.30}
+\newcommand{\YZeroDec}{275.70}
+\newcommand{\VernierDeltaB}{0.019}
+\newcommand{\KInc}{1.7201}
+\newcommand{\KIncSD}{0.01383}
+\newcommand{\KIncU}{0.0319}
+\newcommand{\KIncFinal}{(1.720\pm 0.032)}
+\newcommand{\AInc}{-0.1036}
+\newcommand{\AIncAbs}{0.1036}
+\newcommand{\AIncSD}{0.4210}
+\newcommand{\SEInc}{0.715}
+\newcommand{\RTwoInc}{0.9995}
+\newcommand{\RInc}{0.9997}
+\newcommand{\KDec}{1.7366}
+\newcommand{\KDecSD}{0.00940}
+\newcommand{\KDecU}{0.0217}
+\newcommand{\KDecFinal}{(1.737\pm 0.022)}
+\newcommand{\ADec}{-0.0010}
+\newcommand{\ADecAbs}{0.0010}
+\newcommand{\ADecSD}{0.2829}
+\newcommand{\SEDec}{0.481}
+\newcommand{\RTwoDec}{0.9998}
+\newcommand{\RDec}{0.9999}
+\newcommand{\KStat}{1.7284}
+\newcommand{\KStatSD}{0.0084}
+\newcommand{\KStatU}{0.0193}
+\newcommand{\KStatFinal}{(1.728\pm 0.019)}
+\newcommand{\KStatRelU}{1.12\%}
+\newcommand{\MassM}{22.53}
+\newcommand{\MassMZero}{14.25}
+\newcommand{\MassUM}{0.0095}
+\newcommand{\MassFinalM}{(22.53\pm 0.01)}
+\newcommand{\MassFinalMZero}{(14.25\pm 0.01)}
+\newcommand{\MassEff}{27.28}
+\newcommand{\MassEffU}{0.0100}
+\newcommand{\MassEffFinal}{(27.28\pm 0.01)}
+\newcommand{\RawTenTMean}{7.6441}
+\newcommand{\RawTenTSD}{0.1485}
+\newcommand{\RawTenTLower}{7.3531}
+\newcommand{\RawTenTUpper}{7.9351}
+\newcommand{\TenTMean}{7.5750}
+\newcommand{\TenTSD}{0.03220}
+\newcommand{\TenTSEM}{0.01138}
+\newcommand{\TenTDeltaA}{0.02687}
+\newcommand{\TenTDeltaB}{0.00095}
+\newcommand{\TenTU}{0.02688}
+\newcommand{\TenTFinal}{(7.575\pm 0.027)}
+\newcommand{\KeptTenTLower}{7.5151}
+\newcommand{\KeptTenTUpper}{7.6349}
+\newcommand{\TMean}{0.75750}
+\newcommand{\TSD}{0.00322}
+\newcommand{\TSEM}{0.00114}
+\newcommand{\TU}{0.00269}
+\newcommand{\TFinal}{(0.7575\pm 0.0027)}
+\newcommand{\KDyn}{1.8769}
+\newcommand{\KDynU}{0.0133}
+\newcommand{\KDynFinal}{(1.877\pm 0.013)}
+\newcommand{\KDynRelU}{0.71\%}
+\newcommand{\KDiff}{+0.1485}
+\newcommand{\KDiffU}{0.0235}
+\newcommand{\KDiffFinal}{(+0.149\pm 0.023)}
+\newcommand{\KRelDiff}{+8.59\%}

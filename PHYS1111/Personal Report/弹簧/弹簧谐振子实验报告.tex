@@ -1,0 +1,208 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,geometry,booktabs,array,fancyhdr,caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{left=2.2cm,right=2.2cm,top=2.3cm,bottom=2.2cm,headheight=16pt}
+\linespread{1.03}
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\ctexset{
+  section={format=\large\bfseries,number=\chinese{section},aftername=、,beforeskip=1.8ex,afterskip=1.0ex},
+  subsection={format=\normalsize\bfseries,beforeskip=1.3ex,afterskip=0.7ex}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 普通物理 I 实验——数据处理}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pgfplotsset{labplot/.style={
+  width=0.485\linewidth,height=4.7cm,
+  axis line style={black},tick style={black},
+  tick label style={font=\footnotesize},label style={font=\small},
+  grid=major,grid style={gray!22},
+}}
+\input{results.tex}
+
+\begin{document}
+\begin{center}
+{\zihao{4}\bfseries 弹簧谐振子的研究}\\[6pt]
+姓名：姚鉴轩\qquad 学号：2025521024
+\end{center}
+
+\section{用新型焦利秤测定弹簧劲度系数}
+\subsection{实验数据与伸长量计算}
+上海地区重力加速度 $g=9.794\,\mathrm{N\,kg^{-1}}$。焦利秤游标尺最小分度为 $0.02\,\mathrm{mm}$，置信概率取 $95\%$，单次位置读数的不确定度为 $U_y=0.95\times0.02=\VernierDeltaB\,\mathrm{mm}$。依次向砝码托盘放入及取下 $9$ 个 $1\,\mathrm g$ 砝码，调整至指针、镜面标线与指针像“三线合一”后读出弹簧长度。砝码外力 $F=mg$；加砝码与减砝码时的无载基准读数分别为 $y_{+,0}=\YZeroInc\times10^{-3}\,\mathrm m$ 与 $y_{-,0}=\YZeroDec\times10^{-3}\,\mathrm m$，对应伸长量 $\Delta y_+=y_+-y_{+,0}$、$\Delta y_-=y_--y_{-,0}$，测量与换算结果如表 1、表 2 所示。
+
+\begin{center}\small\setlength{\tabcolsep}{3.0pt}
+\captionof{table}{新型焦利秤加砝码测量数据与伸长量}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\IncTableRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small\setlength{\tabcolsep}{3.0pt}
+\captionof{table}{新型焦利秤减砝码测量数据与伸长量}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\DecTableRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{最小二乘线性拟合与劲度系数计算}
+由胡克定律 $F=K\Delta y$，分别对加砝码和减砝码的 $m=10$ 组数据作带截距的最小二乘线性拟合 $F=K_+\Delta y_++a_+$ 与 $F=K_-\Delta y_-+a_-$，拟合直线如图 1 所示。
+
+\begin{center}
+\begin{tikzpicture}
+  \begin{axis}[
+    labplot,
+    xlabel={$\Delta y_+/(10^{-3}\,\mathrm m)$},
+    ylabel={$F/(10^{-3}\,\mathrm N)$},
+    xmin=-2, xmax=55,
+    ymin=-5, ymax=108,
+    xtick={0,10,20,30,40,50},
+    ytick={0,20,40,60,80,100},
+  ]
+    \addplot[only marks, mark=*, mark size=1.7pt, black] coordinates {\IncPlotCoords};
+    \addplot[black, thick, domain=0:52, samples=2] {\KInc*x + (\AInc)};
+    \node[anchor=north west, font=\scriptsize, align=left, fill=white, inner sep=1.8pt] at (axis cs:1.5,104)
+      {（a）加砝码\\$F=\KInc\Delta y_+-\AIncAbs$\\$R^2=\RTwoInc$};
+  \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+  \begin{axis}[
+    labplot,
+    xlabel={$\Delta y_-/(10^{-3}\,\mathrm m)$},
+    ylabel={$F/(10^{-3}\,\mathrm N)$},
+    xmin=-2, xmax=55,
+    ymin=-5, ymax=108,
+    xtick={0,10,20,30,40,50},
+    ytick={0,20,40,60,80,100},
+  ]
+    \addplot[only marks, mark=o, mark size=1.8pt, black] coordinates {\DecPlotCoords};
+    \addplot[black, thick, dashed, domain=0:52, samples=2] {\KDec*x + (\ADec)};
+    \node[anchor=north west, font=\scriptsize, align=left, fill=white, inner sep=1.8pt] at (axis cs:1.5,104)
+      {（b）减砝码\\$F=\KDec\Delta y_--\ADecAbs$\\$R^2=\RTwoDec$};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{焦利秤加砝码与减砝码过程的 $F$–$\Delta y$ 最小二乘线性拟合}
+\end{center}
+
+线性回归求得：加砝码过程斜率 $K_+=\KInc\,\mathrm{N\,m^{-1}}$（标准差 $s_{K_+}=\KIncSD\,\mathrm{N\,m^{-1}}$），截距 $a_+=\AInc\times10^{-3}\,\mathrm N$（标准差 $s_{a_+}=\AIncSD\times10^{-3}\,\mathrm N$），残差标准差 $s_{e,+}=\SEInc\times10^{-3}\,\mathrm N$，决定系数 $R^2=\RTwoInc$（相关系数 $r=\RInc$）；减砝码过程斜率 $K_-=\KDec\,\mathrm{N\,m^{-1}}$（标准差 $s_{K_-}=\KDecSD\,\mathrm{N\,m^{-1}}$），截距 $a_-=\ADec\times10^{-3}\,\mathrm N$（标准差 $s_{a_-}=\ADecSD\times10^{-3}\,\mathrm N$），残差标准差 $s_{e,-}=\SEDec\times10^{-3}\,\mathrm N$，决定系数 $R^2=\RTwoDec$（相关系数 $r=\RDec$）。两条回归直线的截距均在各自一倍标准差内包含零点，表明在实验载荷范围内弹簧伸长量与外力呈良好的正比线性关系。
+
+每组拟合点数 $m=10$，自由度 $\nu=m-2=8$，置信概率取 $95\%$ 时 $t_{0.95}=2.31$。加、减砝码斜率的不确定度及静态法平均劲度系数 $K_1$ 分别为
+\[
+\begin{aligned}
+U_{K_+}&=t_{0.95}s_{K_+}=2.31\times\KIncSD=\KIncU\,\mathrm{N\,m^{-1}},\\
+U_{K_-}&=t_{0.95}s_{K_-}=2.31\times\KDecSD=\KDecU\,\mathrm{N\,m^{-1}},\\
+K_1&=\frac{1}{2}(K_++K_-)=\frac{1}{2}(\KInc+\KDec)=\KStat\,\mathrm{N\,m^{-1}},\\
+U_{K_1}&=\frac{1}{2}\sqrt{U_{K_+}^2+U_{K_-}^2}=\frac{1}{2}\sqrt{\KIncU^2+\KDecU^2}=\KStatU\,\mathrm{N\,m^{-1}},
+\end{aligned}
+\]
+即 $K_+=\KIncFinal\,\mathrm{N\,m^{-1}}$，$K_-=\KDecFinal\,\mathrm{N\,m^{-1}}$，焦利秤静态伸长法测得弹簧劲度系数为 $K_1=\KStatFinal\,\mathrm{N\,m^{-1}}$，相对不确定度为 \KStatRelU。
+
+\section{测量弹簧简谐振动周期测定劲度系数}
+\subsection{质量与振动周期测量数据及异常值处理}
+用电子天平单次称得悬挂砝码（含底部小磁钢）质量 $M=\MassM\,\mathrm g$，弹簧质量 $M_0=\MassMZero\,\mathrm g$。置信概率取 $95\%$，电子天平仪器误差为 $0.01\,\mathrm g$，则 $U_M=U_{M_0}=0.95\times0.01=\MassUM\,\mathrm g$，即 $M=\MassFinalM\,\mathrm g$，$M_0=\MassFinalMZero\,\mathrm g$。弹簧有效质量系数取 $P=1/3$，振动体系总有效质量及其不确定度为
+\[
+M_{\mathrm{eff}}=M+\frac{1}{3}M_0=22.53+\frac{1}{3}\times14.25=\MassEff\,\mathrm g,\qquad
+U_{M_{\mathrm{eff}}}=\sqrt{U_M^2+\left(\frac{1}{3}U_{M_0}\right)^2}=\MassEffU\,\mathrm g,
+\]
+即 $M_{\mathrm{eff}}=\MassEffFinal\,\mathrm g=(27.28\pm0.01)\times10^{-3}\,\mathrm{kg}$。
+
+用集成霍尔开关与计数计时仪连续测量 $10$ 个振动周期的时间 $10T$ 共 $10$ 次，结果如表 3 所示。
+\begin{center}\small
+\captionof{table}{弹簧振子十倍周期 $10T$ 与单周期 $T$ 的测量数据}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+\PeriodTableRows
+\bottomrule
+\end{tabular}
+\end{center}
+原始 $10$ 次读数的算术平均值为 $\RawTenTMean\,\mathrm s$，样本标准差为 $\RawTenTSD\,\mathrm s$；因两次大幅偏大读数同时拉大了样本标准差，单轮肖维涅判别范围 $[\RawTenTLower,\RawTenTUpper]\,\mathrm s$（$n=10$，$c=1.96$）未能将其筛出。对比其余 $8$ 次集中在 $7.550\sim7.652\,\mathrm s$ 的稳定读数，第 $2$ 次（$7.913\,\mathrm s$）与第 $10$ 次（$7.928\,\mathrm s$）均偏大近半个周期（约 $0.35\,\mathrm s$），属于霍尔开关漏触发或起止半周期错位引起的异常读数，予以剔除并在表 3 中以星号标记，保留其余 $n=8$ 次有效数据。
+
+\subsection{周期与劲度系数的不确定度计算}
+对保留的 $n=8$ 次数据，十倍周期 $10T$ 的算术平均值、样本标准差与平均值标准差分别为
+\[
+\begin{aligned}
+\overline{10T}&=\frac{1}{8}\sum_{i=1}^{8}(10T)_i=\TenTMean\,\mathrm s,\qquad
+s_{\overline{10T}}=\frac{s_{10T}}{\sqrt{8}}=\TenTSEM\,\mathrm s,\\
+s_{10T}&=\sqrt{\frac{\sum_{i=1}^{8}[(10T)_i-\overline{10T}]^2}{8-1}}=\TenTSD\,\mathrm s.
+\end{aligned}
+\]
+置信概率取 $95\%$ 时，$n=8$ 对应 $t_{0.95}=2.36$；计数计时仪仪器误差为 $0.001\,\mathrm s$，则
+\[
+\begin{aligned}
+\Delta_{A,10T}&=t_{0.95}s_{\overline{10T}}=2.36\times\TenTSEM=\TenTDeltaA\,\mathrm s,\qquad
+\Delta_{B,10T}=0.95\times0.001=\TenTDeltaB\,\mathrm s,\\
+U_{10T}&=\sqrt{\Delta_{A,10T}^2+\Delta_{B,10T}^2}=\TenTU\,\mathrm s,
+\end{aligned}
+\]
+即 $10\bar T=\TenTFinal\,\mathrm s$。除以精确整数 $10$ 得单周期均值 $\bar T=\TMean\,\mathrm s$，平均值标准差 $\sigma_{\bar T}=s_{\bar T}=\TSEM\,\mathrm s$，周期不确定度 $U_T=U_{10T}/10=\TU\,\mathrm s$，即 $\bar T=\TFinal\,\mathrm s$。
+
+由简谐振动周期公式 $T=2\pi\sqrt{(M+PM_0)/K}$（$P=1/3$），计算弹簧劲度系数及其不确定度：
+\[
+\begin{aligned}
+K_2&=\frac{4\pi^2\left(M+\frac{1}{3}M_0\right)}{\bar T^2}
+=\frac{4\pi^2\times27.28\times10^{-3}}{0.75750^2}=\KDyn\,\mathrm{N\,m^{-1}},\\
+U_{K_2}&=K_2\sqrt{\left(\frac{U_{M_{\mathrm{eff}}}}{M_{\mathrm{eff}}}\right)^2+\left(\frac{2U_T}{\bar T}\right)^2}\\
+&=\KDyn\sqrt{\left(\frac{0.01001}{27.28}\right)^2+\left(\frac{2\times0.002688}{0.75750}\right)^2}=\KDynU\,\mathrm{N\,m^{-1}}.
+\end{aligned}
+\]
+因此，简谐振动周期法测得弹簧劲度系数为 $K_2=\KDynFinal\,\mathrm{N\,m^{-1}}$，相对不确定度为 \KDynRelU。与焦利秤静态法结果比较，两种方法测值之差及其不确定度为
+\[
+\Delta K=K_2-K_1=\KDiff\,\mathrm{N\,m^{-1}},\qquad
+U_{\Delta K}=\sqrt{U_{K_1}^2+U_{K_2}^2}=\KDiffU\,\mathrm{N\,m^{-1}},
+\]
+即 $\Delta K=\KDiffFinal\,\mathrm{N\,m^{-1}}$（相对差异为 \KRelDiff），动态法结果大于静态法，且差值超出两方法的合成测量不确定度范围。
+
+\section{实验结论}
+1. 在 $0\sim9\,\mathrm g$ 外加砝码范围内，弹簧伸长量 $\Delta y$ 与外力 $F$ 呈良好的正比线性关系（加砝码 $R^2=\RTwoInc$，减砝码 $R^2=\RTwoDec$），验证了胡克定律。由新型焦利秤静态伸长法测得弹簧劲度系数为
+\[
+\boxed{K_1=\KStatFinal\,\mathrm{N\,m^{-1}},}
+\]
+相对不确定度为 \KStatRelU（置信概率 $95\%$）。
+
+2. 悬挂质量 $M=\MassFinalM\,\mathrm g$、弹簧质量 $M_0=\MassFinalMZero\,\mathrm g$ 时，测得弹簧振子单周期 $\bar T=\TFinal\,\mathrm s$，由简谐振动周期公式求得弹簧劲度系数为
+\[
+\boxed{K_2=\KDynFinal\,\mathrm{N\,m^{-1}},}
+\]
+相对不确定度为 \KDynRelU（置信概率 $95\%$）。两种方法结果之差为 $K_2-K_1=\KDiffFinal\,\mathrm{N\,m^{-1}}$（相对差异 \KRelDiff），动态法测值明显偏高，主要受弹簧实际有效质量系数及动态触发条件等系统因素影响。
+
+\section{误差分析}
+1. 弹簧有效质量系数假设引入的系统偏差：周期公式取理论值 $P=1/3$ 的前提是弹簧质量沿轴向均匀分布且各圈形变均匀。实际弹簧两端带有挂钩及部分紧密并拢或形变较小的端部圈，上端挂钩与近端圈几乎不随砝码上下运动，使得实际参与振动的有效质量系数 $P_{\text{实}}<1/3$。将偏大的假定质量 $M+\frac{1}{3}M_0$ 代入 $K_2=4\pi^2(M+PM_0)/\bar T^2$ 会直接使算得的 $K_2$ 系统性偏大。若改变悬挂质量 $M$ 测量多组周期并作 $T^2$–$M$ 线性拟合，由斜率 $4\pi^2/K$ 求劲度系数，即可消去 $PM_0$ 未知带来的系统偏差。
+
+2. 霍尔开关触发稳定性与振动姿态影响：动态法不确定度预算中，周期项 $(2U_T/\bar T)^2$ 占 $U_{K_2}^2$ 的 $99.7\%$，是随机不确定度的绝对主导来源。小磁钢与霍尔传感器正对间距及高度调节敏感：若振幅随阻尼衰减或振动中伴随微小横向摆动导致某次经过时磁感应强度未达到导通阈值 $B_{\mathrm{op}}$，便会发生漏触发使计时跳增（如第 2、10 次偏大近 $0.35\,\mathrm s$）；反之，若传感器位置偏离最低点且释放与停止触发处于不同运动方向，或下拉释放时混入轻微圆锥摆耦合，测得的表观周期偏小，也会使算得的 $K_2$ 偏大。操作时应确保竖直无初速释放，并将霍尔开关严格对准磁钢平衡轨迹正前方适当高度。
+
+3. 焦利秤三线合一视差与静摩擦滞后：静态法中回归残差（约 $0.48\sim0.71\,\mathrm{mN}$，折合伸长量约 $0.28\sim0.42\,\mathrm{mm}$）明显大于游标尺分度值 $0.02\,\mathrm{mm}$，说明主要随机误差来自每次对准“指针、镜面标线、指针像”三线合一时的判断差异与弹簧微幅晃动。此外，减砝码回到 $m=0$ 时读数（$275.70\,\mathrm{mm}$）高于加砝码初值（$275.30\,\mathrm{mm}$），反映了指针与镜尺间的轻微接触摩擦或弹性滞后；分别对加、卸载过程作带截距线性拟合再取斜率均值，能够有效削弱初始零点偏移与单向摩擦滞后的影响。
+
+\section{思考题}
+\noindent\textbf{1. 如何用本套设备测量本地区的重力加速度？}
+
+\noindent\textbf{答：}静态伸长法平衡条件 $mg=K\Delta y$ 同时包含 $g$ 与 $K$，而动态振动周期仅由惯性质量与劲度系数决定，与重力加速度 $g$ 无关，联立两者即可消去未知的 $K$ 测出当地重力加速度 $g$：
+
+（1）静态测量 $\Delta y$–$m$ 斜率：在新型焦利秤上逐次增减质量已知的砝码 $m$，三线合一读出对应的伸长量 $\Delta y$，作 $\Delta y$ 对 $m$ 的最小二乘线性拟合 $\Delta y=b_1 m+a_1$，其斜率为 $b_1=g/K$。
+
+（2）动态测量劲度系数 $K$：取下托盘，换挂经电子天平称准质量的铁砝码（含小磁钢）$M$ 及弹簧 $M_0$，用霍尔开关与计数计时仪测出简谐振动周期 $T$。若仅用单个砝码，取 $P\approx1/3$ 得 $K=4\pi^2(M+M_0/3)/T^2$，联立得
+\[
+g=Kb_1=\frac{4\pi^2\left(M+\frac{1}{3}M_0\right)b_1}{T^2}.
+\]
+为进一步消除有效质量系数 $P$ 的近似误差，可改变悬挂砝码质量 $M$ 测量多组周期 $T$，作 $T^2$–$M$ 线性拟合 $T^2=b_2 M+a_2$，其斜率 $b_2=4\pi^2/K$ 与 $PM_0$ 无关，联立两拟合斜率即得更准确的重力加速度 $g=4\pi^2 b_1/b_2$。
+
+\medskip
+\noindent\textbf{2. 弹簧的上下运动与单摆的左右摆动两者间有什么相同点和不同点？两者的运动轨迹是否相同？两者的波动方程是否相同？}
+
+\noindent\textbf{答：}（1）\textbf{相同点与不同点：}在理想条件下（弹簧处于线性弹性限度内且忽略阻尼，单摆满足小摆角条件 $\theta\ll1\,\mathrm{rad}$ 且忽略阻尼），两者均围绕稳定平衡位置作周期性简谐振动，回复力均与偏离平衡位置的位移大小成正比、方向指向平衡位置，系统机械能均在动能与势能之间周期性相互转化。不同点在于：一是回复力来源与等时性条件不同：竖直弹簧振子的回复力由弹力与重力的合力提供，在线性弹性限度内满足 $F_{\text{回}}=-Ky$，固有周期与振幅无关；单摆的切向回复力由重力切向分量 $-mg\sin\theta$ 提供，仅在小摆角近似 $\sin\theta\approx\theta$ 下才满足简谐条件，大摆角下周期随振幅增大而变长。二是周期决定因素与势能构成不同：弹簧振子周期 $T=2\pi\sqrt{(M+PM_0)/K}$ 取决于振动体系有效质量与弹簧劲度系数，与当地重力加速度 $g$ 无关，势能由弹性势能与重力势能共同构成；单摆小角周期 $T=2\pi\sqrt{L/g}$ 取决于摆长 $L$ 与重力加速度 $g$，与摆球质量无关，势能纯为重力势能。
+
+（2）\textbf{运动轨迹不相同：}竖直弹簧振子沿铅垂方向上下往复运动，其运动轨迹为一段\textbf{竖直直线段}；单摆在铅垂面内绕固定悬点摆动，其运动轨迹是以摆长 $L$ 为半径的一段\textbf{圆弧}。
+
+（3）\textbf{运动微分方程（简谐振动方程）的异同：}一般情形下两者严格方程不同，但在各自理想简谐近似下数学形式相同。弹簧振子以静平衡位置为原点、竖直向下为 $y$ 轴，在线性弹性范围内严格满足二阶常系数齐次线性微分方程；单摆严格满足非线性方程 $\dfrac{\mathrm d^2\theta}{\mathrm dt^2}+\dfrac{g}{L}\sin\theta=0$，仅在小摆角（$\sin\theta\approx\theta$）近似下才化为同形的简谐振动方程：
+\[
+\frac{\mathrm d^2 y}{\mathrm dt^2}+\omega_1^2 y=0\;\left(\omega_1=\sqrt{\frac{K}{M+PM_0}}\right),\qquad
+\frac{\mathrm d^2\theta}{\mathrm dt^2}+\omega_2^2\theta=0\;\left(\omega_2=\sqrt{\frac{g}{L}}\right).
+\]
+此时两者的解均具有余弦简谐形式 $q(t)=A\cos(\omega t+\varphi_0)$，但广义坐标的物理含义与固有角频率 $\omega$ 的表达式不同。
+\end{document}
