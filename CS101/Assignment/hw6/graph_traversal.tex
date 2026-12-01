@@ -1,0 +1,60 @@
+% !TEX root = main.tex
+\titledquestion{Graph traversal}
+Consider the following directed graph starting with A.
+
+{\centering
+\begin{tikzpicture}[
+    vertex/.style={circle, draw, minimum size=8mm, inner sep=0pt},
+    edge/.style={->, >=stealth, line width=0.7pt}
+]
+    \node[vertex] (A) at (-3, 0) {A};
+    \node[vertex] (B) at (0, 1.1) {B};
+    \node[vertex] (C) at (3, 0) {C};
+    \node[vertex] (D) at (-1.5, 0) {D};
+    \node[vertex] (E) at (0, 0) {E};
+    \node[vertex] (F) at (0, -1.1) {F};
+
+    % Outer directed cycle.
+    \draw[edge] (A) -- (B);
+    \draw[edge] (B) -- (C);
+    \draw[edge] (C) -- (F);
+    \draw[edge] (F) -- (A);
+
+    % Internal branches.
+    \draw[edge] (B) -- (D);
+    \draw[edge] (B) -- (E);
+    \draw[edge] (D) -- (E);
+    \draw[edge] (E) -- (F);
+\end{tikzpicture}
+\par}
+
+\begin{parts}
+
+\part[3]  Give the adjacency list for the graph. List the outgoing neighbours of each vertex in alphabetical order. (Leave it blank if the node has no neighbour)
+
+\begin{align*}
+    adj(A) =& [\underline{\ B\ }],\\
+    adj(B) =& [\underline{\ C, D, E\ }],\\
+    adj(C) =& [\underline{\ F\ }],\\
+    adj(D) =& [\underline{\ E\ }],\\
+    adj(E) =& [\underline{\ F\ }],\\
+    adj(F) =& [\underline{\ A\ }],
+\end{align*}
+
+\begin{solution}
+
+    $adj(A) = [B]$, $adj(B) = [C, D, E]$, $adj(C) = [F]$, $adj(D) = [E]$, $adj(E) = [F]$, $adj(F) = [A]$.
+\end{solution}
+
+
+\part[3] Give the visited node order using the above adjacency list for Breadth First Search.
+\begin{solution}
+    $A, B, C, D, E, F$
+\end{solution}
+
+\part[3] Give the visited node order using the above adjacency list for Depth First Search.
+\begin{solution}
+    $A, B, C, F, D, E$
+\end{solution}
+
+\end{parts}

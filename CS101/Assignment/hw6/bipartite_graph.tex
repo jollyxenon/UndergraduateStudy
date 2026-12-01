@@ -1,0 +1,67 @@
+% !TEX root = main.tex
+\titledquestion{Bipartite Graph Practice}
+\raggedright
+Consider the following undirected graph $G$.
+
+\begin{center}
+    \begin{tikzpicture}[every node/.style={circle, draw, minimum size=8mm}]
+        \node (A) at (112.5:1.9cm) {A};
+        \node (B) at (67.5:1.9cm) {B};
+        \node (C) at (22.5:1.9cm) {C};
+        \node (D) at (337.5:1.9cm) {D};
+        \node (E) at (157.5:1.9cm) {E};
+        \node (F) at (202.5:1.9cm) {F};
+        \node (G) at (247.5:1.9cm) {G};
+        \node (H) at (292.5:1.9cm) {H};
+
+        % Outer cycle.
+        \draw (A) -- (B);
+        \draw (B) -- (C);
+        \draw (C) -- (D);
+        \draw (D) -- (H);
+        \draw (H) -- (G);
+        \draw (G) -- (F);
+        \draw (F) -- (E);
+        \draw (E) -- (A);
+
+        % Internal edges.
+        \draw (B) -- (F);
+        \draw (C) -- (G);
+    \end{tikzpicture}
+\end{center}
+
+In (a), start BFS from A (red), inspect neighbours alphabetically, and colour vertices when first enqueued. Stop if an edge joins two vertices of the same colour.
+
+\begin{parts}
+
+    \part[4] Run BFS on $G$ and fill in the blanks. List each colour class in alphabetical order.
+
+    \begin{tabular}{@{}ll@{}}
+        BFS dequeue order: & \underline{\,$A, B, E, C, F, D, G, H$\,} \\[3pt]
+        $V_{\mathrm{red}}$: & $\{\underline{\,A, C, F, H\,}\}$ \\[3pt]
+        $V_{\mathrm{blue}}$: & $\{\underline{\,B, D, E, G\,}\}$ \\[3pt]
+        $G$ is bipartite (Yes/No): & \underline{\,Yes\,}
+    \end{tabular}
+
+    \part[4] Which edges below can be added to $G$ individually while keeping it bipartite? Select all that apply.
+
+    \begin{oneparchoices}
+        \CorrectChoice $\{A, D\}$
+        \choice $\{A, H\}$
+        \CorrectChoice $\{C, E\}$
+        \choice $\{B, E\}$
+    \end{oneparchoices}
+
+    \begin{solution}
+        Choose A and C.
+    \end{solution}
+    
+    \part[2] How many new edges, at most, can be added to the \textbf{original graph $G$} while keeping it bipartite? Self-loops and parallel edges are not allowed. \underline{\,6\,}.
+
+    \begin{solution}
+        $6$.
+        
+        Since $G$ is connected, its bipartition $(V_{\mathrm{red}}, V_{\mathrm{blue}})$ with $|V_{\mathrm{red}}| = |V_{\mathrm{blue}}| = 4$ is unique, so a bipartite supergraph of $G$ can have at most $4 \times 4 = 16$ edges. Since $G$ already has $10$ edges, at most $16 - 10 = 6$ new edges can be added.
+    \end{solution}
+
+\end{parts}

@@ -1,0 +1,53 @@
+% !TEX root = main.tex
+\titledquestion{Emergency Network Under Road Closures}[10]
+\raggedright
+
+A city is represented by an undirected graph $G=(V,E)$, where $V=\{1,\ldots,n\}$ is the set of regions and the roads are indexed $e_1,\ldots,e_m$. Each road $e_j=(u_j,v_j)$ joins two distinct regions. All roads are initially open, and $G$ need not be connected.
+
+The set $S\subseteq V$ gives the locations of the emergency stations. A region is \emph{safe} if it can reach a region in $S$ using only open roads. In particular, every region in $S$ is safe.
+
+You are given the entire closure sequence in advance as $q$ distinct indices $c_1,\ldots,c_q$ in $\{1,\ldots,m\}$. At step $i$, road $e_{c_i}$ is permanently closed. Define the following quantities for closure $i$:
+
+\begin{itemize}
+    \item \textbf{Disconnected pairs ($P_i$):} The number of unordered pairs of distinct regions that are connected immediately before the closure but disconnected immediately after it.
+    \item \textbf{Newly unsafe regions ($U_i$):} The number of regions that are safe immediately before the closure but unsafe immediately after it.
+\end{itemize}
+
+\textbf{Your task is to design an algorithm that reports $(P_1,U_1),\ldots,(P_q,U_q)$ in the order of the closures.}
+
+Your algorithm must run in $O((n+m+q)\alpha(n))$ time, where $\alpha$ is the inverse Ackermann function. A description of your algorithm is sufficient.
+
+\textbf{Example.} Let $n=7$ and $S=\{1,7\}$. The roads are indexed as follows:
+\[
+\begin{array}{c|cccccccc}
+j & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\
+\hline
+e_j & (1,2) & (1,3) & (2,3) & (3,4) & (4,5) & (4,6) & (5,6) & (6,7)
+\end{array}
+\]
+For the closure sequence $(3,4,8,7)$, the output is:
+
+\begin{center}
+\begin{tabular}{c|c|r|r}
+$i$ & Road closed & $P_i$ & $U_i$ \\
+\hline
+1 & $(2,3)$ & 0 & 0 \\
+2 & $(3,4)$ & 12 & 0 \\
+3 & $(6,7)$ & 3 & 3 \\
+4 & $(5,6)$ & 0 & 0
+\end{tabular}
+\end{center}
+
+\begingroup
+\small
+\setlength{\parskip}{0.25\baselineskip}
+\begin{solution}
+
+    Construct the final graph after all closures, and connect them with disjoint set.
+
+    Then, we can connect the roads in the reverse order of closure.
+    Firstly, we find the roots of two regions $u$ and $v$.
+    When $r_u = r_v$, we have $P_i = 0$, $U_i = 0$.
+    Otherwise, we only need to maintain the size of each component and whether it contains an emergency station. The size can be used to calculate $P_i$, and the emergency station information can be used to calculate $U_i$.
+\end{solution}
+\endgroup

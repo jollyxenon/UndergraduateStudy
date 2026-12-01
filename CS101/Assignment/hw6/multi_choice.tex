@@ -1,0 +1,75 @@
+% !TEX root = main.tex
+\titledquestion{Multiple Choices}
+
+Each question has \textbf{one or more} correct answer(s). Select all the correct answer(s). For each question, you will get 0 points if you select one or more wrong answers, but you will get half points if you select a non-empty subset of the correct answers.
+
+Write your answers in the following table.
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Note: The `LaTeX' way to answer a multiple-choices question is to replace `\choice'
+% with `\CorrectChoice', as what you did in the first question. However, there are still
+% many students who would like to handwrite their homework. To make TA's work easier,
+% you have to fill your selected choices in the table below, no matter whether you use 
+% LaTeX or not.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+        \hline 
+        (a) & (b) & (c) & (d) & (e) \\
+        \hline
+        % YOUR ANSWER HERE.
+        ABC & C & AC & BD & AC  \\
+        \hline
+    \end{tabular} 
+\end{table}
+
+\begin{parts}
+
+    \part[3] A union tree, used in a disjoint set with only union-by-rank optimization, has height 8. The number of nodes contained in that tree \textbf{can not} be:
+    \begin{choices}
+        \choice 127
+        \choice 128
+        \choice 255
+        \choice 256
+    \end{choices}
+
+
+    \part[3] Which of the following statement(s) is(are) true about disjoint sets?
+    \begin{choices}
+        \choice When merging two trees of different sizes using union-by-rank, the tree with fewer nodes is attached to the tree with more nodes.
+        \choice After \texttt{find(x)} with full path compression, every node in the set containing $x$ points directly to the root.
+        \choice If \texttt{find(x)} is called twice in a row with full path compression, the second call takes $\Theta(1)$ time.
+        \choice For $n$ elements, using both union-by-rank and path compression guarantees $O(\alpha(n))$ worst-case time for every \texttt{find} call.
+    \end{choices}
+
+    \part[3]  Which of the following statement(s) is(are) true for graph properties?
+    \begin{choices}
+        \choice In an undirected graph with $n$ vertices, the degree of every vertex is at most $n-1$.
+        \choice An undirected graph with $n$ vertices and $n-1$ edges must be a tree.
+        \choice Between any two distinct vertices of a tree, there is exactly one simple path.
+        \choice Removing an edge that belongs to a cycle in a connected undirected graph will make the graph disconnected.
+    \end{choices}
+
+    \part[3] Which of the following statement(s) is(are) true for graph properties?
+    \begin{choices}
+        \choice An undirected graph is bipartite if and only if it contains no cycle of even length.
+        \choice Let $u$ and $v$ be two vertices in a connected bipartite graph. Either all simple paths from $u$ to $v$ have an even number of edges, or all have an odd number of edges.
+        \choice If a directed graph is weakly connected and every vertex lies on a directed cycle, then the graph is strongly connected.
+        \choice In any directed graph, the sum of the in-degrees of all vertices equals the sum of the out-degrees of all vertices.
+    \end{choices}
+
+    \part[3] Which of the following statement(s) is(are) true for graph traversal?
+    \begin{choices}
+    
+        \choice When implemented using adjacency lists to traverse all vertices of a graph, both BFS and DFS take \(\Theta(|V|+|E|)\) time.
+        \choice In DFS, all vertices are visited in the order of their distance from the start vertex.
+        \choice In BFS, let $d(v)$ be the minimum number of edges between a vertex $v$ and the start vertex. For any two vertices $u$ and $v$ in the queue, $|d(u) - d(v)|$ is always less than $2$.
+
+        \choice In BFS, marking a vertex as visited only when it is removed from the queue still guarantees that the vertex is added to the queue at most once.
+
+    \end{choices}
+
+\end{parts}
