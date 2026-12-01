@@ -1,0 +1,79 @@
+\titledquestion{Cover All Points}
+Given a set of $n$ points on the real axis $A=\{ A_1,\ldots,A_n\}$ ($A_i\in\mathbb{R}$). Please design
+a greedy algorithm to find \textbf{the minimum number of unit-intervals to cover all the given points}. That is to say, each point is covered by at least one interval.
+
+\begin{itemize}
+    \item A \textbf{unit-interval} is a closed interval $[l,r]$ where $r-l=1$.
+    \item A point $x$ is \textbf{covered} by an interval $[l,r]$ if and only if $l \leq x \leq r$.
+\end{itemize}
+
+\textbf{Example:}
+Given $A = \{ 1.01, 10.1, 3.14, 2.33\}$. Then the minimum number of unit-intervals needed is $3$ and $[1.0, 2.0] \cup  [2.3, 3.3] \cup [9.5, 10.5]$ are $3$ possible unit-intervals covering all points in $A$.
+
+\textbf{Note:}
+Your solution should include the following three parts:
+\begin{parts}
+  \part[5] Describe your algorithm in \textbf{pseudocode} or \textbf{natural language}.
+  \part[5] Proof of correctness of your algorithm using \textbf{exchange argument}.
+\end{parts}
+
+\begin{solution}
+\begin{enumerate}
+    \item[(a)]
+    
+    Sort the points in ascending order.
+    Then traverse the sorted points from left to right.
+
+    Pick the leftmost point $A_i$ that is not covered by any interval,
+    and add a unit-interval $[A_i, A_i + 1]$ to the solution.
+
+    Repeat the above step until all points are covered.
+
+    \item[(b)]
+    
+    Let the sorted points be $x_1 < x_2 < \ldots < x_n$.
+
+    Assume $G = \{I_1, I_2, \ldots, I_k\}$ is the set of unit-intervals produced by the greedy algorithm,
+    ascendingly sorted by their left endpoints.
+    $I_j = [l_j, l_j + 1]$. $l_1 = x_1$.
+
+    Let one of the optimal solutions be $O = \{O_1, O_2, \ldots, O_m\}$,
+    ascendingly sorted by their left endpoints.
+    $O_j = [l'_j, l'_j + 1]$.
+
+    Let $O^{(0)} = \{O_1, O_2, \ldots, O_m\}$.
+    $x_1$ is the leftmost point, so it must be covered by $O_1$.
+    
+    Replace $O_1$ with $I_1$ in $O^{(0)}$, and denote the new set as $O^{(1)}$.
+    $O^{(1)}$ is still a valid solution,
+    because there's no more points in the left of $x_1$.
+
+    As a result, $O^{(1)}$ is still an optimal solution.
+
+    Assuming for some $j \geq 1$,
+    we have $O^{(j)} = \{I_1, I_2, \ldots, I_j, O_{j+1}, O_{j+2}, \ldots, O_m\}$
+    is an optimal solution.
+
+    After placing $I_j$, the greedy algorithm do not stop,
+    so there must be at least one point $x_{i_j}$ that is not covered by any interval in $O^{(j)}$.
+    As a result, $m \ge j + 1$.
+
+    Let $x_p$ be the leftmost point that is not covered by any interval in $\{I_1, I_2, \ldots, I_j\}$.
+    
+    The greedy algorithm will place $I_{j+1} = [x_p, x_p + 1]$ to cover $x_p$.
+
+    In optimal solution $O^{(j)}$,
+    there must be an interval $O_{j+1} = [l'_{j+1}, l'_{j+1} + 1]$ that covers $x_p$.
+    So $l'_{j+1} \le x_p < l'_{j+1} + 1$.
+
+    Replace $O_{j+1}$ with $I_{j+1}$ in $O^{(j)}$, and denote the new set as $O^{(j+1)}$.
+
+    $O^{(j+1)}$ is still a valid solution,
+    because $I_{j+1}$ covers $x_p$ and all points in the interval $[x_p, x_p + 1]$.
+    As a result, $O^{(j+1)}$ is still an optimal solution.
+
+    According to the principle of mathematical induction,
+    we can conclude that after the greedy algorithm finishes,
+    we have $O^{(k)} = \{I_1, I_2, \ldots, I_k\}$ is an optimal solution.
+\end{enumerate}
+\end{solution}

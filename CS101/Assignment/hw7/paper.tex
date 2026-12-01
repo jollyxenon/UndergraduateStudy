@@ -1,0 +1,91 @@
+\titledquestion{Test Paper Arrangement Task}
+
+Midterm week is finally over! Now the CS101 course staff is filing the test papers. Suppose there are $t$ test papers waited to be filed, and the course staff was assigned $n$ file cabinets with various capacities. Mark the capacity of the file cabinet as $c_i$ ($i = 1, 2, \cdots, n$). It's guaranteed that $\sum_{i = 1}^n c_i \geq t$.\\
+
+
+
+\begin{parts}
+
+\part[5] Given the number of test papers $t$ and the capacities of each of the $n$ cabinets $c_1, c_2, \cdots, c_n$, come up with a greedy algorithm that can file the papers in cabinets such that the least number of cabinets is used. You should give out the steps of your algorithm \textbf{(as efficient as possible)} and the time complexity (tight).
+
+\begin{solution}
+    \begin{enumerate}
+        \item Sort the cabinets in descending order of their capacities.
+        \item Traverse the sorted cabinets and put as many test papers as possible into each cabinet until all test papers are filed.
+        \item Return the counter for the number of cabinets used.
+    \end{enumerate}
+
+    Using merge sort to sort the cabinets takes $O(n\log n)$ time.
+    Then traverse the sorted cabinets, which takes $O(n)$ time.
+    
+    Therefore, the overall time complexity is $O(n\log n)$.
+\end{solution}
+
+\part[5] Prove the optimality of your algorithm using \textbf{Exchange Arguments} (any optimal solution can be iteratively exchanged to your greedy solution without making it worse). Answer the questions in step 4.5. to give your sufficient proof.\\
+\textbf{Proof:}
+\begin{enumerate}
+    \item Assume $c_1>c_2>\cdots>c_n$ after sorted. Denote a solution $X=(x_1,x_2,\cdots,x_n)$ where we put $x_i$ test papers in the cabinet of capacity $c_i$. And the measurement $m(X)$ is counting how many cabinets have at least one test paper.
+    \item Assume the optimal solution is $X^*$, and the greedy solution is $X$.
+    \item Consider the first point of discrepancy between $X^*$ and $X$ at index $i$ (i.e. $x^*_i\ne x_i$).
+    \item How to perform changes to make $x^*_i=x_i$? You should ensure that such changes is always valid in all possible scenarios of $X^*$.
+    \begin{solution}
+    
+        From Step 3:
+
+        Since $x_j^* = x_j$ for $j < i$, $\sum_{j=i}^n x_j^* = \sum_{j=i}^n x_j$.
+        Thus $x_i^* \le \min(c_i, \sum_{j=i}^n x_j^*) = x_i$.
+        Since $x_i^* \neq x_i$, $x_i^* < x_i$.
+
+        Step 4. Exchange ($X^* \to X'$):
+
+        Let $\Delta = x_i - x_i^* > 0$.
+        Since $\sum_{j=i+1}^n x_j^* = \sum_{j=i}^n x_j^* - x_i^* \ge x_i - x_i^* = \Delta$,
+        move $\Delta$ papers from cabinets $j > i$ into cabinet $i$ by emptying cabinets sequentially ($j = i+1, \dots, n$):
+        
+        \begin{enumerate}
+            \item $x_j' = x_j^*$ ($j < i$)
+            \item $x_i' = x_i^* + \Delta = x_i$ ($j = i$)
+            \item $x_j' = x_j^* - \delta_j$ ($j > i$),
+            where $\delta_j = \min\!\left(x_j^*, \Delta - \sum_{k=i+1}^{j-1} \delta_k\right)$
+        \end{enumerate}
+
+        Validity: $\sum_{j=1}^n x_j' = \sum_{j=1}^n x_j^* + \Delta - \Delta = t$;
+        $0 \le x_i' = x_i \le c_i$; $0 \le x_j' \le x_j^* \le c_j$ ($j \neq i$).
+        
+        
+    \end{solution}
+    \item Why such changes doesn't make $X^*$ worse? You should consider all possible scenarios of $X^*$.
+    \begin{solution}
+    
+        Step 5. Optimality ($m(X') \le m(X^*)$):
+        
+        \begin{enumerate}
+            \item $x_i^* > 0$:
+            
+            Cabinet $i$ stays non-empty, and cabinets $j > i$ only lose papers.
+            Thus $m(X') \le m(X^*)$.
+        
+            \item $x_i^* = 0$:
+            
+            Cabinet $i$ becomes non-empty,
+            with $\Delta = x_i$:If $x_i = c_i$:
+            
+            \begin{enumerate}
+                \item $\forall j > i,\ x_j^* \le c_j < c_i = \Delta$,
+                so the first non-empty cabinet $j > i$ is completely emptied.
+
+                \item If $x_i < c_i$: $\sum_{j=i+1}^n x_j^* = x_i = \Delta$,
+                so all non-empty cabinets $j > i$ are emptied.
+
+                Thus $m(X') \le m(X^*) + 1 - 1 = m(X^*)$.
+            \end{enumerate}
+        \end{enumerate}
+
+        Repeating at most $n$ times transforms $X^*$ into $X$ with $m(X) \le m(X^*)$, proving optimality.
+    
+    \end{solution}
+    \item Continue Applying steps 3.4.5. until $X^*=X$. Finally we prove that $X$ is an equally optimal solution.
+\end{enumerate}
+
+\end{parts}
+\newpage

@@ -1,0 +1,99 @@
+\titledquestion{Huffman Coding}
+
+Let \(A\) be a set of \(n\geq 2\) characters. Each character
+\(a\in A\) has a frequency \(f_a > 0\).
+
+A binary prefix-code tree \(T\) is a binary tree whose leaves are exactly the characters in \(A\). Let \(d_T(a)\) denote the depth of character \(a\) in \(T\). The cost of \(T\) is
+\[
+    \text{cost}(T)
+    =
+    \sum_{a\in A} f_a d_T(a).
+\]
+
+A binary prefix-code tree is \textbf{optimal} if it has minimum cost among all binary prefix-code trees for the same character set.
+
+Huffman's algorithm repeatedly selects two characters or subtrees with the smallest frequencies, merges them into a new subtree whose frequency is the sum of their frequencies, and continues until only
+one tree remains.
+
+\textbf{Below is a proof sketch:}
+
+Firstly, we have the following fact: Every optimal binary prefix-code tree is a full binary tree. That is, every internal node has exactly two children. Therefore, there exists a pair of sibling leaves at maximum depth.
+
+Then we introduce \textbf{Lemma $1$}: Let \(x\) and \(y\) be two characters with the smallest frequencies in \(A\). There exists an optimal binary prefix-code tree \(T\) in which \(x\) and \(y\) are sibling leaves at maximum depth.
+
+Next, replace the subtree consisting of the sibling leaves \(x, y\) and their parent by a single leaf \(z\). Let \(T'\) be the new full binary tree. Equivalently, we merge \(x\) and \(y\) into a new character \(z\) with frequency
+\[
+f_z=f_x+f_y.
+\]
+The reduced character set is
+\[
+A'=(A\setminus\{x,y\})\cup\{z\}.
+\]
+
+For the new tree \(T'\) and new character set \(A'\), we have
+\[
+\text{cost}(T)
+=
+\text{cost}(T')+\underline{\hspace{3cm}}.
+\]
+
+Now we introduce \textbf{Lemma $2$}: If \(T\) is an optimal tree in which \(x\) and \(y\) are siblings, then  \(T'\) is an optimal tree for the character set \(A'\).
+
+The correctness of Huffman's algorithm now follows by induction on
+the number of characters.
+
+The base case \(n=2\) is immediate. Both characters must be children
+of the root, so both have depth \(1\). Therefore, every valid tree
+has the same cost and Huffman's algorithm is optimal.
+
+For the inductive step, assume that Huffman's algorithm produces an
+optimal tree for every set of \(n-1\) characters. Given a set \(A\)
+of \(n\) characters, Huffman's algorithm first merges the two least
+frequent characters \(x\) and \(y\) into \(z\), producing the reduced set \(A'\). By the induction hypothesis, Huffman's algorithm produces an optimal tree for \(A'\).
+
+Finally, expand the leaf \(z\) into the sibling leaves \(x\) and
+\(y\). By Lemmas 1 and 2, the expanded tree is therefore optimal for \(A\).
+
+\begin{parts}
+
+    \part [6] Prove \textbf{Lemma 1}. You may assume $f_x \le f_y$.
+
+    \begin{solution}
+
+    Let $T_0$ be an optimal tree.
+    Since $T_0$ is full,
+    pick two sibling leaves $a, b$ at max depth with $f_a \le f_b$.
+    Since $x, y$ have the smallest frequencies,
+    $f_x \le f_a$ and $f_y \le f_b$.
+    
+    First swap $x$ and $a$ to get $T_1$.
+    Because $f_x \le f_a$ and $d_{T_0}(x) \le d_{T_0}(a)$,
+    moving $x$ deeper does not increase cost
+    (change is $(f_a - f_x)(d_{T_0}(x) - d_{T_0}(a)) \le 0$),
+    so $T_1$ is still optimal.
+    
+    Next, let $c$ be $x$'s sibling at max depth ($c = b$ if $x \ne b$, else $c = a$;
+    either way $f_y \le f_c$).
+    Swap $y$ and $c$ to get $T$.
+    By the same logic,
+    $\text{cost}(T) \le \text{cost}(T_1)$,
+    so $T$ is optimal and $x, y$ are siblings at max depth.
+
+    \end{solution}
+
+    \part [2] Fill in the blank in the cost relation. $\text{cost}(T)=\text{cost}(T')+$ \fillin[ $f(x) + f(y)$ ].
+
+    \part [6] Prove \textbf{Lemma} $2$.
+
+    \begin{solution}
+
+    Suppose for contradiction that $T'$ is not optimal for $A'$.
+    Then there is another tree $S'$ for $A'$ with $\text{cost}(S') < \text{cost}(T')$.
+    Expand leaf $z$ in $S'$ into sibling leaves $x$ and $y$ to get a tree $S$ for $A$.
+    Using the relation from (b), $\text{cost}(S) = \text{cost}(S') + f_x + f_y < \text{cost}(T') + f_x + f_y = \text{cost}(T)$,
+    which contradicts that $T$ is optimal for $A$.
+    Thus $T'$ must be optimal.
+    
+    \end{solution}
+
+\end{parts}
