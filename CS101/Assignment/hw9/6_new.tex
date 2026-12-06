@@ -1,0 +1,88 @@
+\titledquestion{Shortest Path Verification}
+
+Given a weighted directed graph $G=(V,E)$ with no
+cycles with negative weight, let $T$ be a directed
+spanning tree of $G$ rooted at source vertex $s$.
+Every vertex in $T$ is reachable from $s$.
+
+A shortest path tree is a tree in which the path
+from the source vertex to every other vertex is
+a shortest path in the original graph.
+
+Assume that both $G$ and $T$ are represented using
+adjacency lists. Let $w(u,v)$ denote the weight
+of edge $(u,v)$.
+We want to verify whether $T$ is a shortest path tree
+of $G$ in linear time.
+
+\begin{parts}
+
+\part[4]
+Complete the following pseudocode.
+
+\begin{verbatim}
+VerifyShortestPathTree(G, T, s):
+    dis[s] = 0
+    For each vertex u in BFS order of T starting from s:
+        For each outgoing edge (u, v) in T:
+            dis[v] = dis[u] + w(u, v)
+    For each edge (u, v) in G:
+        If dis[u] + w(u, v) < dis[v]:
+            Return False
+    Return True
+\end{verbatim}
+
+\part[4]
+Prove the correctness of the algorithm in part (a).
+
+\begin{solutionorbox}[7.4cm]
+
+Let $\delta(s,v)$ be the shortest-path distance from $s$ to $v$ in $G$.
+
+Since $T$ is a spanning tree rooted at $s$,
+BFS visits parents before children.
+By induction on depth, after the first loop,
+$dis[v]$ equals the $s$-$v$ path weight in $T$,
+so $dis[v] \ge \delta(s,v)$ for all $v \in V$.
+
+$\Rightarrow$:
+If the algorithm returns True,
+then $dis[u] + w(u,v) \ge dis[v]$ for all $(u,v) \in E$.
+For any $v \in V$,
+let $P = (v_0, v_1, \dots, v_k)$ be a shortest path
+from $v_0 = s$ to $v_k = v$ in $G$
+(which exists since $G$ has no negative cycles).
+Summing along $P$ gives $\delta(s,v) = dis[s] + \sum_{i=1}^k w(v_{i-1}, v_i) \ge dis[v]$.
+Combined with $dis[v] \ge \delta(s,v)$,
+we get $dis[v] = \delta(s,v)$ for all $v \in V$,
+so $T$ is a shortest path tree.
+
+$\Leftarrow$: 
+If $T$ is a shortest path tree,
+then $dis[v] = \delta(s,v)$ for all $v \in V$.
+By the triangle inequality,
+$\delta(s,v) \le \delta(s,u) + w(u,v)$ for all $(u,v) \in E$.
+Hence $dis[u] + w(u,v) < dis[v]$ never holds,
+and the algorithm returns True.
+
+\end{solutionorbox}
+
+\part[2]
+Analyze the time complexity of the algorithm in
+part (a) in terms of $|V|$ and $|E|$.
+
+\begin{solutionorbox}[2.8cm]
+
+$T$ has $|V|$ vertices and $|V|-1$ edges.
+Using adjacency lists,
+the BFS loop visits each vertex and tree edge once in $O(|V|)$ time.
+
+The second loop traverses the adjacency list of $G$
+and checks each edge $(u,v) \in E$ in $O(1)$ time,
+taking $O(|V| + |E|)$ time.
+
+Total time complexity: $O(|V| + |E|)$.
+
+\end{solutionorbox}
+
+\end{parts}

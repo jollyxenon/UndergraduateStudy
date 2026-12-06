@@ -1,0 +1,161 @@
+\titledquestion{Even and Odd Paths}
+
+Given a weighted directed graph $G=(V,E)$ with
+non-negative integer edge weights, let $s$ and $t$
+be two distinct vertices in $G$.
+
+We want to find the shortest path from $s$ to $t$
+that contains an even number of edges.
+Repeated vertices and edges are allowed.
+
+We construct a new directed graph $H$ by making two
+copies of each vertex in $G$.
+
+Let $n=|V|$. Each vertex $v$ in $G$ corresponds to
+two vertices $v$ and $v+n$ in $H$.
+
+For each directed edge $(u,v)$ with weight $w$ in $G$,
+we add two directed edges $(u,v+n)$ and $(u+n,v)$
+to $H$, both with weight $w$.
+
+A path from $s$ to $t$ in $H$ corresponds to a path
+from $s$ to $t$ in $G$ containing an even number
+of edges.
+
+The following example illustrates how an edge
+$(u,v)$ with weight $w$ is represented in $H$.
+
+\begin{center}
+    \begin{tikzpicture}[thick, scale=0.9]
+
+        \node at (-3,2) {$G$};
+
+        \node[circle, draw] (u) at (-4,0) {$u$};
+        \node[circle, draw] (v) at (-2,0) {$v$};
+
+        \draw[->] (u) to node[above]{$w$} (v);
+
+        \draw[->, line width=1pt]
+            (-0.8,0) -- (0.8,0);
+
+        \node at (3.5,2) {$H$};
+
+        \node[circle, draw] (u0) at (2,1) {$u$};
+        \node[circle, draw] (v0) at (5,1) {$v$};
+
+        \node[circle, draw] (u1) at (2,-1) {$u+n$};
+        \node[circle, draw] (v1) at (5,-1) {$v+n$};
+
+        \draw[->] (u0) to node[pos=0.25,above]{$w$} (v1);
+        \draw[->] (u1) to node[pos=0.75,above]{$w$} (v0);
+
+        \node[left] at (1.5,1) {\small Even};
+        \node[left] at (1.5,-1) {\small Odd};
+
+    \end{tikzpicture}
+\end{center}
+
+Assume that the graphs are represented using
+adjacency lists in C++:
+
+\begin{verbatim}
+using Graph = vector<vector<pair<int, int>>>;
+\end{verbatim}
+
+Each pair in \texttt{G[u]} contains the destination
+vertex and the edge weight, respectively.
+
+The following function is already implemented:
+
+\begin{verbatim}
+vector<long long> dijkstra(const Graph& G, int s);
+\end{verbatim}
+
+It returns the shortest distances from $s$ to all
+vertices in $G$. If a vertex is unreachable, its
+distance is \texttt{INF}, which represents positive
+infinity and is larger than every finite shortest
+distance considered in this problem.
+
+Assume that Dijkstra's algorithm is implemented
+using a binary heap.
+
+\begin{parts}
+
+\part[2]
+Express the number of vertices and edges in $H$
+in terms of $|V|$ and $|E|$.
+
+\[
+    |V_H|= 2 |V|
+    \qquad
+    |E_H|= 2 |E|
+\]
+
+\newpage
+
+\part[3]
+Complete the following function that constructs
+the graph $H$ from $G$. Use your result from part (a).
+
+\begin{verbatim}
+Graph buildGraph(const Graph& G) {
+    int n = G.size();
+    Graph H(2 * n);
+    for (int u = 0; u < n; ++u) {
+        for (const auto& e : G[u]) {
+            int v = e.first;
+            int w = e.second;
+            H[u].push_back({v + n, w});
+            H[u + n].push_back({v, w});
+        }
+    }
+    return H;
+}
+\end{verbatim}
+
+\part[2]
+Complete the following function that returns the
+shortest distance from $s$ to $t$ among all paths
+containing an even number of edges.
+Return \texttt{INF} if no such path exists.
+
+\begin{verbatim}
+long long shortestEvenDistance(const Graph& G, int s, int t) {
+    Graph H = buildGraph(G);
+    vector<long long> dis = dijkstra(H, s);
+    return dis[t];
+}
+\end{verbatim}
+
+\part[2]
+Complete the following function that determines
+whether at least one shortest path from $s$ to $t$
+in the original graph $G$ contains an even number
+of edges.
+Return \texttt{false} if $t$ is unreachable from $s$.
+
+\begin{verbatim}
+bool shortestPathEven(const Graph& G, int s, int t) {
+    int n = G.size();
+    Graph H = buildGraph(G);
+    vector<long long> dis = dijkstra(H, s);
+    long long evenDist = dis[t];
+    long long oddDist = dis[t + n];
+    if (evenDist == INF && oddDist == INF)
+        return false;
+    return evenDist <= oddDist;
+}
+\end{verbatim}
+
+\part[1]
+Give the worst-case time complexity of
+\texttt{shortestEvenDistance} in terms of
+$|V|$ and $|E|$.
+
+\begin{solutionorbox}[1cm]
+
+    $O((|V| + |E|) \log |V|)$
+\end{solutionorbox}
+
+\end{parts}

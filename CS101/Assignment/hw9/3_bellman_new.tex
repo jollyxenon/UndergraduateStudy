@@ -1,0 +1,91 @@
+\titledquestion{Bellman-Ford Algorithm}
+
+Given the following weighted directed graph, run the
+Bellman-Ford algorithm with $F$ as the source vertex.
+The graph contains no cycles with negative weight.
+
+\begin{center}
+    \begin{tikzpicture}
+    [thick, scale=0.9, every node/.style={scale=1}]
+
+    \node[circle, draw] (a) at (0,0) {A};
+    \node[circle, draw] (b) at (3,0) {B};
+    \node[circle, draw] (c) at (6,0) {C};
+    \node[circle, draw] (d) at (6,3) {D};
+    \node[circle, draw] (e) at (3,3) {E};
+    \node[circle, draw] (f) at (0,3) {F};
+
+    \draw[->] (a) to[bend right=30] node[below]{$3$} (c);
+    \draw[->] (b) to node[above]{$2$} (a);
+    \draw[->] (c) to node[above]{$-4$} (b);
+    \draw[->] (d) to node[right]{$3$} (c);
+    \draw[->] (e) to node[right]{$3$} (b);
+    \draw[->] (e) to node[above]{$-2$} (d);
+    \draw[->] (f) to node[left]{$12$} (a);
+    \draw[->] (f) to node[above right]{$9$} (b);
+    \draw[->] (f) to node[above]{$4$} (e);
+
+    \end{tikzpicture}
+\end{center}
+
+\begin{parts}
+
+\part[6]
+In each iteration, examine the edges in the following order:
+
+\[
+(A,C),\ (B,A),\ (C,B),\ (D,C),\ (E,B),\ (E,D),\ (F,A),\ (F,B),\ (F,E).
+\]
+
+Apply the update rule immediately when examining each
+edge. Fill in the distance array \texttt{dis[i]} after
+each iteration.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.6}
+    \begin{tabular}{|l|c|c|c|c|c|c|}
+        \hline
+        & \texttt{dis[A]}
+        & \texttt{dis[B]}
+        & \texttt{dis[C]}
+        & \texttt{dis[D]}
+        & \texttt{dis[E]}
+        & \texttt{dis[F]} \\ \hline
+
+        Initial
+        & $\infty$ & $\infty$ & $\infty$
+        & $\infty$ & $\infty$ & $0$ \\ \hline
+
+        Iteration 1 & $12$ & $9$ & $\infty$ & $\infty$ & $4$ & $0$ \\ \hline
+        Iteration 2 & $11$ & $7$ & $15$ & $2$ & $4$ & $0$ \\ \hline
+        Iteration 3 & $9$ & $7$ & $5$ & $2$ & $4$ & $0$ \\ \hline
+        Iteration 4 & $9$ & $1$ & $5$ & $2$ & $4$ & $0$ \\ \hline
+        Iteration 5 & $3$ & $1$ & $5$ & $2$ & $4$ & $0$ \\ \hline
+
+    \end{tabular}
+\end{center}
+
+\part[4]
+If the edges are examined in a different order, it is
+possible to obtain the correct shortest distances
+after only one iteration of Bellman-Ford.
+
+Give such an ordering of all edges and briefly
+explain why it works.
+
+\begin{solutionorbox}[4.2cm]
+
+$$
+(F,E),\ (E,D),\ (D,C),\ (C,B),\ (B,A),\ (F,A),\ (F,B),\ (E,B),\ (A,C).
+$$
+
+From source $F$,
+the shortest path to every reachable vertex follows the chain
+$F \to E \to D \to C \to B \to A$. Because updates are applied immediately,
+placing the edges of this shortest-path tree in topological order
+allows the optimal distances to propagate sequentially
+through all vertices in a single iteration.
+
+\end{solutionorbox}
+
+\end{parts}

@@ -1,0 +1,158 @@
+\titledquestion{Negative Cycle Detection}
+
+Consider the following weighted directed graph
+$G=(V,E)$.
+
+\begin{center}
+    \begin{tikzpicture}
+    [thick, scale=0.85, every node/.style={scale=1}]
+
+    \node[circle, draw] (s) at (0,0) {$S$};
+    \node[circle, draw] (p) at (3,0) {$P$};
+
+    \node[circle, draw] (a) at (1,2.5) {$A$};
+    \node[circle, draw] (b) at (5,2.5) {$B$};
+
+    \node[circle, draw] (c) at (1,-2.5) {$C$};
+    \node[circle, draw] (d) at (5,-2.5) {$D$};
+
+    \node[circle, draw] (t) at (8,1.6) {$T$};
+    \node[circle, draw] (u) at (8,-1.6) {$U$};
+
+    \node[circle, draw] (e) at (10,2.5) {$E$};
+    \node[circle, draw] (f) at (10,-1.6) {$F$};
+
+    \draw[->] (s) to node[above left]{$100$} (a);
+    \draw[->] (s) to node[below left]{$100$} (c);
+    \draw[->] (s) to node[above]{$4$} (p);
+
+    \draw[->] (a) to[bend left=20]
+        node[above]{$2$} (b);
+    \draw[->] (b) to[bend left=20]
+        node[below]{$-5$} (a);
+
+    \draw[->] (c) to[bend left=20]
+        node[above]{$1$} (d);
+    \draw[->] (d) to[bend left=20]
+        node[below]{$-3$} (c);
+
+    \draw[->] (e) to[bend left=25]
+        node[right]{$2$} (f);
+    \draw[->] (f) to[bend left=25]
+        node[left]{$-4$} (e);
+
+    \draw[->] (p) to node[above]{$5$} (t);
+    \draw[->] (p) to node[below]{$2$} (u);
+    \draw[->] (b) to node[above]{$4$} (t);
+    \draw[->] (d) to node[below]{$4$} (u);
+    \draw[->] (f) to node[below]{$1$} (u);
+    \draw[->] (u) to node[right]{$4$} (t);
+
+    \end{tikzpicture}
+\end{center}
+
+The graph contains three cycles with negative weight:
+
+\[
+    C_1: A \to B \to A,\qquad
+    C_2: C \to D \to C,\qquad
+    C_3: E \to F \to E.
+\]
+
+Each subquestion is independent and refers to the
+original graph unless otherwise specified.
+Only final answers are required.
+
+\begin{parts}
+
+\part[2]
+List all cycles with negative weight that are reachable
+from each of the following source vertices.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{|c|p{5cm}|}
+        \hline
+        Source vertex & Reachable negative cycles \\ \hline
+        $S$ & $C_1, C_2$\\ \hline
+        $E$ & $C_3$ \\ \hline
+    \end{tabular}
+\end{center}
+
+\part[2]
+Suppose we keep exactly one of the three negative cycles
+unchanged and set the negative edge weight of each of
+the other two cycles to zero.
+
+For each of the following shortest distances, list all
+cycles that can be kept unchanged while ensuring that
+the shortest distance is well-defined.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{|c|p{5cm}|}
+        \hline
+        Shortest distance & Negative cycles that can be kept
+        \\ \hline
+        From $S$ to $T$ & $C_3$ \\ \hline
+        From $S$ to $U$ & $C_1, C_3$ \\ \hline
+    \end{tabular}
+\end{center}
+
+\newpage
+
+\part[2]
+Fill in the shortest distances from $S$ to the
+following vertices.
+
+Write $\infty$ if the vertex is unreachable from $S$.
+Write \texttt{undefined} if the path length can be
+decreased without bound.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.65}
+    \begin{tabular}{|l|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|}
+        \hline
+        Vertex & $B$ & $E$ & $P$ & $T$ \\ \hline
+        Shortest distance & undefined & $\infty$ & $4$ & undefined \\ \hline
+    \end{tabular}
+\end{center}
+
+\part[2]
+Suppose the weights of edges $(B,A)$ and $(D,C)$
+are changed to $x$ and $y$, respectively.
+
+Find the ranges of $x$ and $y$ such that the shortest
+distance from $S$ to $U$ is well-defined, but the
+shortest distance from $S$ to $T$ is not well-defined.
+
+\[
+    x:\ x < -2
+    \qquad
+    y:\ y \ge -1
+\]
+
+\part[2]
+Run Bellman-Ford on the original graph with $S$
+as the source vertex for exactly $|V|$ iterations.
+
+In each iteration, examine every edge exactly once
+in any order and apply the update rule immediately.
+Do not stop early or report negative cycles during
+these iterations.
+
+Answer the following questions after the $|V|$-th
+iteration.
+
+\begin{enumerate}
+    \item[(i)] Can any entry in the distance array
+    be negative?
+
+    Answer: No
+
+    \item[(ii)] What is the value of $\texttt{dis}[T]$?
+
+    Answer: $9$
+\end{enumerate}
+
+\end{parts}

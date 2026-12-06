@@ -1,0 +1,176 @@
+\titledquestion{Multiple Choices}
+
+Each question has \textbf{one or more} correct answer(s).
+Select all the correct answer(s). For each question, you
+will receive 2 points if you select all the correct answers
+and no incorrect answers, 1 point if you select a non-empty
+proper subset of the correct answers, and 0 points otherwise.
+
+Write your answers in the following table.
+
+\begin{center}
+    \renewcommand{\arraystretch}{1.75}
+    \begin{tabular}{|p{1.8cm}|p{1.8cm}|p{1.8cm}|
+                     p{1.8cm}|p{1.8cm}|p{1.8cm}|}
+        \hline
+        (a) & (b) & (c) & (d) & (e) & (f) \\
+        \hline
+        AC & AB & AC & AC & AC & AD \\
+        \hline
+    \end{tabular}
+\end{center}
+
+\begin{parts}
+
+\part[2]
+Which of the following statements about BFS and
+Dijkstra's algorithm are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    BFS can find shortest paths in a graph if all edge
+    weights have the same positive value.
+
+    \choice
+    BFS can find shortest paths in any weighted graph
+    by ignoring edge weights.
+
+    \choice
+    Dijkstra's algorithm solves the single-source shortest
+    path problem when all edge weights are positive.
+
+    \choice
+    Dijkstra's algorithm works on any graph without
+    cycles.
+\end{choices}
+
+\part[2]
+Which of the following statements about
+Dijkstra's algorithm are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    For graphs with positive edge weights, Dijkstra's
+    algorithm works on both directed and undirected
+    graphs without changing the algorithm.
+
+    \choice
+    If all unvisited vertices have a distance of $\infty$,
+    the shortest paths from the source vertex to all
+    reachable vertices have been found.
+
+    \choice
+    In a directed graph with a cycle, Dijkstra's algorithm
+    may examine the same edge more than once when updating
+    the known shortest distances.
+
+    \choice
+    To find the shortest path from $v_j$ to $v_k$,
+    we can stop as soon as $v_k$ first receives a
+    finite known distance.
+\end{choices}
+
+\part[2]
+Which of the following statements about the previous
+pointers in Dijkstra's algorithm are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    If the known shortest distance to an unvisited
+    adjacent vertex $w$ is updated through vertex $v$,
+    we record $v$ as the previous pointer of $w$.
+
+    \choice
+    The previous pointer array stores the entire shortest
+    path from the source to each vertex.
+
+    \choice
+    After Dijkstra's algorithm finishes, the previous
+    pointers can be used to find a shortest path
+    from $s$ to $t$, if $t$ is reachable from $s$.
+
+    \choice
+    The path constructed from the previous pointers is
+    guaranteed to have the fewest number of edges among
+    all shortest paths from $s$ to $t$.
+\end{choices}
+
+\newpage
+
+\part[2]
+Which of the following statements about the running time
+of Dijkstra's algorithm are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    With an adjacency matrix and no priority queue,
+    the running time of Dijkstra's algorithm is
+    $O(|V|^2)$.
+
+    \choice
+    With an adjacency list and no priority queue,
+    the running time is $O(|V|+|E|)$.
+
+    \choice
+    With an adjacency list and a binary heap,
+    the running time of Dijkstra's algorithm is
+    $O((|V|+|E|)\ln |V|)$.
+
+    \choice
+    If $|E| = \Theta(|V|^2)$, Dijkstra's algorithm
+    with an adjacency list and a Fibonacci heap
+    runs in $O(|V|\ln |V|)$ time in the worst case.
+\end{choices}
+
+\part[2]
+Assume that the graph contains at least one edge and
+no cycles with negative weight. Let $s$ be the source
+vertex. Which of the following statements about the
+Bellman-Ford algorithm are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    After iteration $i$, all vertices with shortest paths
+    from $s$ containing $i$ edges or fewer have correct
+    distances.
+
+    \choice
+    The update rule can increase the known shortest
+    distance to a vertex.
+
+    \choice
+    The running time of Bellman-Ford is
+    $O(|V||E|)$.
+
+    \choice
+    In each iteration, Bellman-Ford only examines edges
+    adjacent to the source vertex.
+\end{choices}
+
+\part[2]
+Consider a weighted directed graph $G=(V,E)$ with
+source vertex $s$.
+Which of the following statements are \textbf{TRUE}?
+
+\begin{choices}
+    \choice
+    Bellman-Ford can find the minimum distance when
+    some edges have negative weight, provided there
+    are no cycles with negative weight.
+
+    \choice
+    Adding the same positive constant to every edge weight
+    preserves the shortest paths in the graph.
+
+    \choice
+    If the known distance to a vertex $v$ can still be
+    decreased after $|V|-1$ iterations of Bellman-Ford,
+    then $v$ must be on a cycle with negative weight.
+
+    \choice
+    If no distance is updated during an entire iteration
+    of Bellman-Ford, the algorithm can stop without
+    performing the remaining iterations.
+\end{choices}
+
+\end{parts}
