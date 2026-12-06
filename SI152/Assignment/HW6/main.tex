@@ -1,0 +1,923 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,xcolor}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.96,0.96,0.96}
+
+\lstset{
+    language=Python,
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    numbersep=5pt,
+    frame=single,
+    showstringspaces=false
+}
+
+\setlength{\parindent}{0pt}
+\newcommand{\solution}{\par\medskip
+    \textcolor{blue}{\textbf{Solution:}}\par\smallskip}
+\DeclareMathOperator{\proj}{Proj}
+
+\begin{document}
+\begin{center}
+    {\Large\bfseries SI152 --- Fall 2026 --- Homework 6}\\[0.6em]
+    \textbf{Due: Thursday, 2026/12/10, 23:59}
+\end{center}
+
+
+\section*{Problem 1 (KKT Conditions)}
+
+Consider the optimization problem
+$$
+\begin{aligned}
+    \min_{x\in\mathbb R^2}\quad & f(x)=x_1^2+x_2^2-2x_1-4x_2\\
+    \text{s.t.}\quad & g_1(x)=x_1+x_2-3\le 0,\\
+                     & g_2(x)=-x_1\le 0,\\
+                     & g_3(x)=-x_2\le 0.
+\end{aligned}
+$$
+\begin{enumerate}
+    \item Write down stationarity, primal feasibility, dual feasibility,
+    and complementary slackness explicitly in terms of $x_1,x_2$ and
+    the multipliers $\lambda_1,\lambda_2,\lambda_3$. \textbf{(8 points)}
+
+    \item Consider $\bar x=(1,2)$. \textbf{(7 points)}
+    \begin{enumerate}
+        \item Determine whether $\bar x$ is primal feasible.
+        \item Find multipliers such that $(\bar x,\lambda)$ satisfies
+        all KKT conditions, or show that no such multipliers exist.
+    \end{enumerate}
+
+    \item State the linear independence constraint qualification (LICQ)
+    and verify that it holds at every feasible point of this problem.
+    Deduce that KKT multipliers exist at every local minimizer.
+    \textbf{(5 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+
+    $$
+    f(x)
+    =
+    x^\top
+    \begin{pmatrix}
+    1 & 0\\
+    0 & 1
+    \end{pmatrix}
+    x
+    +
+    \begin{pmatrix}
+    -2\\
+    -4
+    \end{pmatrix}^\top
+    x
+    $$
+
+    $$
+    \mathcal{L}(x, \lambda)
+    = f(x) + \sum_{i=1}^3 \lambda_i g_i(x)
+    $$
+
+    $$
+    \nabla_x \mathcal{L}(x, \lambda)
+    =
+    2
+    \begin{pmatrix}
+    1 & 0\\
+    0 & 1
+    \end{pmatrix}
+    x
+    +
+    \begin{pmatrix}
+    -2\\
+    -4
+    \end{pmatrix}
+    +
+    \lambda_1
+    \begin{pmatrix}
+    1\\
+    1
+    \end{pmatrix}
+    +
+    \lambda_2
+    \begin{pmatrix}
+    -1\\
+    0
+    \end{pmatrix}
+    +
+    \lambda_3
+    \begin{pmatrix}
+    0\\
+    -1
+    \end{pmatrix}
+    =
+    \begin{pmatrix}
+    2x_1 - 2 + \lambda_1 - \lambda_2\\
+    2x_2 - 4 + \lambda_1 - \lambda_3
+    \end{pmatrix}
+    =
+    0
+    $$
+
+    $$
+    \begin{cases}
+    x_1 + x_2 - 3 &\le 0 \\
+    -x_1 &\le 0 \\
+    -x_2 &\le 0
+    \end{cases}
+    $$
+
+    $$
+    \lambda_1 \ge 0
+    ,\quad
+    \lambda_2 \ge 0
+    ,\quad
+    \lambda_3 \ge 0
+    $$
+
+    $$
+    \begin{cases}
+    \lambda_1 (x_1 + x_2 - 3) = 0\\
+    \lambda_2 (-x_1) = 0 \\
+    \lambda_3 (-x_2) = 0
+    \end{cases}
+    $$
+
+    Therefore, the KKT conditions are:
+
+    $$
+    \begin{cases}
+    2x_1 - 2 + \lambda_1 - \lambda_2 = 0\\
+    2x_2 - 4 + \lambda_1 - \lambda_3 = 0\\
+    x_1 + x_2 - 3 \le 0\\
+    -x_1 \le 0\\
+    -x_2 \le 0\\
+    \lambda_1 \ge 0\\
+    \lambda_2 \ge 0\\
+    \lambda_3 \ge 0\\
+    \lambda_1 (x_1 + x_2 - 3) = 0\\
+    \lambda_2 (-x_1) = 0\\
+    \lambda_3 (-x_2) = 0
+    \end{cases}
+    $$
+
+    \item[2. ]
+    
+    \begin{enumerate}
+
+        \item[(a)]
+        $$
+        \begin{cases}
+            g_1(\bar x) = 1 + 2 - 3 = 0 \le 0 \\
+            g_2(\bar x) = -1 < 0 \\
+            g_3(\bar x) = -2 < 0
+        \end{cases}
+        $$
+
+        $\bar x$ is primal feasible.
+
+        \item[(b)]
+        
+        $$
+        \begin{cases}
+            \lambda_1 (x_1 + x_2 - 3) = \lambda_1 (0) = 0 &\implies \lambda_1 \ge 0 \\
+            \lambda_2 (-x_1) = \lambda_2 (-1) = 0 &\implies  \lambda_2 = 0 \\
+            \lambda_3 (-x_2) = \lambda_3 (-2) = 0 &\implies  \lambda_3 = 0
+        \end{cases}
+        $$
+
+        Substitude 
+        $
+        \begin{cases}
+            x_1 = 1 \\
+            x_2 = 2 \\
+            \lambda_2 = 0 \\
+            \lambda_3 = 0
+        \end{cases}
+        $
+        into the stationarity conditions,
+        and we get $\lambda_1 = 0$.
+
+        So the only possible multipliers are
+        $\lambda_1 = 0, \lambda_2 = 0, \lambda_3 = 0$.
+    \end{enumerate}
+
+    \item[3. ]
+    
+    LICQ states that the gradients of the active constraints at a feasible point are linearly independent.
+
+    Trivially, when there exists zero or one active constraints,
+    the gradients of the active constraints are linearly independent.
+    And when there are three active constraints,
+    the equations are infeasible.
+
+    Now let's consider the case when there are two active constraints:
+
+    \begin{enumerate}
+        \item[(a)]
+
+        When $g_1$ and $g_2$ are active (corresponding to $(0, 3)$), we have
+
+        $$
+        \det
+        \begin{pmatrix}
+        1 & -1 \\
+        1 & 0
+        \end{pmatrix}
+        = 1 \neq 0
+        $$
+
+        \item[(b)]
+
+        When $g_1$ and $g_3$ are active (corresponding to $(3, 0)$), we have
+
+        $$
+        \det
+        \begin{pmatrix}
+        1 & 0 \\
+        1 & -1
+        \end{pmatrix}
+        = -1 \neq 0
+        $$
+
+        \item[(c)]
+
+        When $g_2$ and $g_3$ are active (corresponding to $(0, 0)$), we have
+
+        $$
+        \det
+        \begin{pmatrix}
+        -1 & 0 \\
+        0 & -1
+        \end{pmatrix}
+        = 1 \neq 0
+        $$
+    \end{enumerate}
+
+    Therefore, the LICQ holds at every feasible point of this problem.
+
+    $f$ and $g1, g2, g3$ are continuously differentiable on $\mathbb{R}^2 $($C ^ 1 $).
+    If $x^\star$ is any local minimum point of the problem,
+    then $x^\star$ must be a feasible point,
+    so $x^\star$ satisfies LICQ.
+    
+    According to the KKT first-order necessary condition theorem of nonlinear programming,
+    in continuous differentiable optimization problems,
+    if LICQ is satisfied at the local minimum point,
+    then there must exist a corresponding Lagrange multiplier vector
+    $\lambda^\star
+    =
+    (\lambda_1^\star, \lambda_2^\star, \lambda_3^\star) $,
+    such that $(x^\star, \lambda^\star)$ satisfies all KKT conditions.
+\end{enumerate}
+
+\newpage
+
+
+
+\section*{Problem 2 (Projection and Variational Inequalities)}
+
+Let $C\subseteq\mathbb R^n$ be nonempty, closed, and convex. For
+$y\in\mathbb R^n$, define its Euclidean projection by
+$$
+    \proj_C(y):=\operatorname*{arg\,min}_{x\in C}\tfrac12\Vert x-y\Vert ^2.
+$$
+\begin{enumerate}
+    \item Prove that $\proj_C(y)$ exists and is unique. \textbf{(6 points)}
+
+    \item Prove the projection inequality
+    $$
+        \langle y-\proj_C(y),x-\proj_C(y)\rangle\le 0
+        \qquad\text{for all }x\in C.
+    $$
+    Then prove that $\Vert \proj_C(y)-\proj_C(z)\Vert \le\Vert y-z\Vert $ for all
+    $y,z\in\mathbb R^n$. \textbf{(8 points)}
+
+    \item Let $A\in\mathbb R^{m\times n}$ have full row rank and let
+    $b\in\mathbb R^m$. For $C=\{x\in\mathbb R^n:Ax=b\}$, derive a
+    closed-form expression for $\proj_C(y)$. You may use Lagrange
+    multipliers. Show all steps and verify that your formula satisfies
+    the projection inequality. \textbf{(8 points)}
+
+    \item For a nonempty closed convex set $C$, a continuous mapping
+    $F:\mathbb R^n\to\mathbb R^n$, and a fixed $\alpha>0$, consider
+    $$
+        x^{k+1}=\proj_C\bigl(x^k-\alpha F(x^k)\bigr).
+    $$
+    Assume $x^k\to x^\star$. Prove that $x^\star\in C$ and that
+    $\langle F(x^\star),x-x^\star\rangle\ge 0$ for all $x\in C$.
+    \textbf{(8 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    Construct $f(x)=\frac{1}{2} \Vert x-y \Vert ^2$.
+
+    $C$ is nonempty, so there exists $x^\star\in C$ such that $\inf_{x\in C} f(x)$ exists.
+
+    $C$ is closed, so $\inf_{x\in C} f(x) = \min_{x\in C} f(x)$.
+
+    As a result, there exists $x^\star\in C$ such that $f(x^\star) = \min_{x\in C} f(x)$.
+
+    If there exists two points $x_1, x_2 \in C$ such that $f(x_1) = f(x_2) = \min_{x\in C} f(x)$,
+    then
+    $f(\frac{x_1+x_2}{2}) = \frac{1}{2} \Vert \frac{x_1+x_2}{2}-y \Vert ^2
+    < \frac{1}{2} \Vert x_1-y \Vert ^2 = f(x_1)$,
+    which contradicts the assumption that $f(x_1) = f(x_2) = \min_{x\in C} f(x)$.
+
+    Therefore, $\proj_C(y)$ exists and is unique.
+
+    \item[2. ]
+    
+    If there exists $x \in C$ satisfyingthat $x \neq \proj_C(y)$ and not at the margin
+    such that
+    $\langle y-\proj_C(y),x-\proj_C(y)\rangle > 0$, then let
+    $x' = x + t(x - \proj_C(y))$, where $t > 0$ is small.
+
+    $$
+    \Vert x' - y \Vert ^2
+    = \Vert x + t(x - \proj_C(y)) - y \Vert ^2
+    = \Vert x - y \Vert ^2 + 2t\langle x - y, x - \proj_C(y) \rangle + t^2\Vert x - \proj_C(y) \Vert ^2
+    < \Vert x - y \Vert ^2
+    $$
+
+    This contradicts the uniqueness of $\proj_C(y)$.
+    So $\forall x\in C$,
+    we have $\langle y-\proj_C(y),x-\proj_C(y)\rangle\le 0$.
+
+    Let $p_y = \proj_C(y)$ and $p_z = \proj_C(z)$.
+    Since $p_y, p_z \in C$, applying the projection inequality
+    to $y$ with $x = p_z$ and to $z$ with $x = p_y$:
+    
+    $$
+    \begin{aligned}
+    \langle y - p_y, p_z - p_y \rangle &\le 0 \\
+    \langle z - p_z, p_y - p_z \rangle &\le 0
+    \end{aligned}
+    $$
+
+    Rewriting the second inequality as $\langle p_z - z, p_z - p_y \rangle \le 0$ and adding the two inequalities together gives
+    
+    $$
+    \langle (p_z - p_y) - (z - y), p_z - p_y \rangle \le 0
+    $$
+
+    $$
+    \Vert p_z - p_y \Vert ^2
+    \le \langle z - y, p_z - p_y \rangle
+    \le \Vert y - z \Vert  \, \Vert p_y - p_z \Vert
+    $$
+
+    If $\Vert p_y - p_z\Vert  = 0$, the inequality $\Vert \proj_C(y) - \proj_C(z) \Vert  \le \Vert y - z\Vert $ holds trivially. If $\Vert p_y - p_z\Vert  > 0$, dividing both sides by $\Vert p_y - p_z\Vert $ yields
+    
+    $$
+    \Vert \proj_C(y) - \proj_C(z) \Vert  \le \Vert y - z\Vert
+    $$
+
+    \item[3. ]
+    
+    When $A y = b$, $\proj_C(y) = y$.
+
+    When $A y \neq b$:
+
+    Construct the Lagrangian function
+
+    $$
+    \mathcal{L}(x, \lambda)
+    =
+    \frac{1}{2} \Vert x - y \Vert ^2 + \lambda^\top (Ax - b)
+    $$
+
+    $$
+    \nabla_x \mathcal{L}(x, \lambda)
+    = x - y + A^\top \lambda
+    = 0
+    $$
+
+    $$
+    \nabla_\lambda \mathcal{L}(x, \lambda)
+    = Ax - b
+    = 0
+    $$
+
+    Therefore, we have
+
+    $$
+    A (y - A^\top \lambda) = b
+    $$
+
+    $$
+    \lambda = (A A^\top)^{-1} (A y - b)
+    $$
+
+    $$
+    \proj_C(y) = y - A^\top (A A^\top)^{-1} (A y - b)
+    $$
+
+    It also holds when $A y = b$, so overall we have
+
+    $$
+    \proj_C(y) = y - A^\top (A A^\top)^{-1} (A y - b)
+    $$
+
+    $$
+    A(y - A^\top (A A^\top)^{-1} (A y - b))
+    = A y - A A^\top (A A^\top)^{-1} (A y - b)
+    = A y - (A y - b)
+    = b
+    $$
+
+    $$
+    \langle y - p, x - p \rangle
+    = \left(A^\top (AA^\top)^{-1}(Ay - b)\right)^\top (x - p)
+    = (Ay - b)^\top (AA^\top)^{-1} A(x - p)
+    = 0
+    \le 0
+    $$
+
+    \item[4. ]
+    
+    $\forall k \ge 0$, we have $\proj_C(x^k - \alpha F(x^k)) \in C$.
+    
+    When $k \to \infty$,
+    $x^k \to x^\star$,
+    so $x^\star \in C$.
+
+    $\Vert \proj_C(u) - \proj_C(v) \Vert \le \Vert u - v \Vert$,
+    so $\proj_C$ is a continuous function.
+
+    Therefore, $T(z) := \proj_C(z - \alpha F(z))$ is a continuous function.
+
+    $$
+    x^\star
+    = \lim_{k \to \infty} x^{k+1}
+    = \lim_{k \to \infty} T(x^k)
+    = T\left(\lim_{k \to \infty} x^k\right)
+    = \proj_C\big(x^\star - \alpha F(x^\star)\big)
+    $$
+
+    Let $y^\star = x^\star - \alpha F(x^\star)$,
+    so $x^\star = \proj_C(y^\star)$.
+
+    $$
+    \forall x \in C, \quad
+    \langle y^\star - \proj_C(y^\star), x - \proj_C(y^\star) \rangle \le 0
+    $$
+
+    $$
+    \forall x \in C ,\quad \langle F(x^\star), x - x^\star \rangle \ge 0
+    $$
+\end{enumerate}
+
+
+\newpage
+
+
+
+\section*{Problem 3 (The Frank--Wolfe Gap)}
+
+Let $C\subseteq\mathbb R^n$ be a nonempty compact convex set and let
+$f:\mathbb R^n\to\mathbb R$ be convex and differentiable. To solve
+$\min_{x\in C}f(x)$, choose $x^0\in C$ and a tolerance $\varepsilon\ge 0$.
+For $k=0,1,2,\ldots$, perform the following steps:
+\begin{enumerate}
+    \item Compute $s^k\in\operatorname*{arg\,min}_{s\in C}
+    \langle\nabla f(x^k),s\rangle$ and set $d^k=s^k-x^k$.
+    \item If $\langle\nabla f(x^k),d^k\rangle\ge-\varepsilon$, stop.
+    \item Choose $\gamma_k\in[0,1]$ and set $x^{k+1}=x^k+\gamma_k d^k$.
+\end{enumerate}
+Prove that every iterate $x^k$ belongs to $C$ and that the Frank--Wolfe gap
+$$
+    G(x^k):=\max_{s\in C}\langle\nabla f(x^k),x^k-s\rangle
+$$
+is nonnegative and equals $-\langle\nabla f(x^k),d^k\rangle$.
+\textbf{(10 points)}
+
+\solution
+
+
+
+Base step: Since $x^0 \in C$, the base case is satisfied.
+
+Inductive step: Assume $x^k \in C$ for some $k \ge 0$.
+
+$f$ is differentiable
+and $\nabla f(x^k) \in \mathbb{R}^n$ is a constant vector,
+so $s \mapsto \langle \nabla f(x^k), s \rangle$ is continuous.
+
+$C$ is a nonempry compact set,
+so the continuous function $s \mapsto \langle \nabla f(x^k), s \rangle$
+attains its minimum on $C$.
+
+As a result, $s^k \in C$ exists.
+
+$$
+x^{k+1} = x^k + \gamma_k d^k = x^k + \gamma_k (s^k - x^k) = (1 - \gamma_k)x^k + \gamma_k s^k
+$$
+
+So $x^{k+1}$ is a convex combination of points in $C$,
+and hence $x^{k+1} \in C$.
+
+$$
+\begin{aligned}
+    G(x^k)
+    &= \max_{s \in C} \langle \nabla f(x^k), x^k - s \rangle \\
+    &= \max_{s \in C} \left( \langle \nabla f(x^k), x^k \rangle - \langle \nabla f(x^k), s \rangle \right) \\
+    &= \langle \nabla f(x^k), x^k \rangle + \max_{s \in C} \left( -\langle \nabla f(x^k), s \rangle \right) \\
+    &= \langle \nabla f(x^k), x^k \rangle - \min_{s \in C} \langle \nabla f(x^k), s \rangle
+\end{aligned}
+$$
+
+$s^k \in \arg\min_{s \in C} \langle \nabla f(x^k), s \rangle$,
+so $\min_{s \in C} \langle \nabla f(x^k), s \rangle = \langle \nabla f(x^k), s^k \rangle$.
+
+$$
+\begin{aligned}
+    G(x^k)
+    &= \langle \nabla f(x^k), x^k \rangle - \langle \nabla f(x^k), s^k \rangle \\
+    &= \langle \nabla f(x^k), x^k - s^k \rangle \\
+    &= -\langle \nabla f(x^k), s^k - x^k \rangle \\
+    &= -\langle \nabla f(x^k), d^k \rangle
+\end{aligned}
+$$
+
+$G(x^k) = \max_{s \in C} \langle \nabla f(x^k), x^k - s \rangle$,
+so $G(x^k) \ge \langle \nabla f(x^k), x^k - x^k \rangle = 0$.
+
+\newpage
+
+
+
+\section*{Problem 4 (Quadratic Minimization over the Simplex)}
+
+Given $b\in\mathbb{R}^n$, consider
+$$
+    \min_{x\in\Delta_n} f(x), \qquad
+    f(x)=\frac12\Vert x-b\Vert ^2, \qquad
+    \Delta_n=\left\{x\in\mathbb{R}^n:
+        x\geq 0,\ \sum_{i=1}^n x_i=1\right\}.
+$$
+
+\begin{enumerate}
+    \item Write down the KKT conditions. Show that $x^\star$ is optimal
+    if and only if there exists $\mu\in\mathbb{R}$ such that
+    $$
+        x_i^\star=\max\{b_i-\mu,0\}, \quad i=1,\ldots,n,
+        \qquad
+        \sum_{i=1}^n \max\{b_i-\mu,0\}=1.
+    $$
+    \textbf{(7 points)}
+
+    \item For $x\in\Delta_n$, find an explicit solution to the
+    Frank--Wolfe linear subproblem
+    $$
+        \min_{s\in\Delta_n}\langle x-b,s\rangle.
+    $$
+    Justify your answer. \textbf{(7 points)}
+
+    \item Use the KKT conditions to prove that the Frank--Wolfe gap
+    defined in Problem~3 satisfies $G(x^\star)=0$ at the optimal
+    solution $x^\star$. \textbf{(6 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    $$
+    \min_{x\in\mathbb{R}^n} f(x) = \frac{1}{2} \Vert x - b \Vert ^2
+    ,\qquad
+    \text{s.t. }
+    g_1(x) = -x \le 0
+    ,\quad
+    g_2(x) = \mathbf{1}^\top (x - \mathbf{1}) = 0
+    $$
+
+    $$
+    \mathcal{L}(x, \lambda, \mu)
+    = f(x) + \lambda^\top g_1(x) + \mu^\top g_2(x)
+    = \frac{1}{2} \Vert x - b \Vert ^2
+    + \lambda^\top (-x)
+    + \mu^\top (\mathbf{1}^\top x - 1)
+    $$
+
+    $$
+    \nabla_x \mathcal{L}(x^\star, \lambda^\star, \mu^\star)
+    = x^\star - b - \lambda^\star + \mu^\star \mathbf{1}
+    = 0
+    $$
+
+    $$
+    x^\star \ge 0
+    ,\quad
+    \mathbf{1}^\top x^\star = 1
+    $$
+
+    $$
+    \lambda^\star \ge 0
+    $$
+
+    $$
+    {\lambda^\star}^\top x^\star = 0
+    $$
+
+    The KKT conditions is equivalent to the optimality condition,
+    so we only need to prove that the KKT conditions is equivalent to
+    the given equations below.
+
+    $\Rightarrow$:
+
+    When $x^\star_i = 0$,
+    $\lambda^\star_i \ge 0$.
+    And $\mu^\star = b_i + \lambda^\star_i$.
+    So in this case,
+    $b_i - \mu^\star = b_i - (b_i + \lambda^\star_i) = -\lambda^\star_i \leq 0$.
+
+    When $x^\star_i > 0$,
+    $\lambda^\star_i = 0$.
+    And $\mu^\star = b_i + \lambda^\star_i - x^\star_i = b_i - x^\star_i$.
+    So in this case,
+    $b_i - \mu^\star = b_i - (b_i - x^\star_i) = x^\star_i > 0$.
+
+    As a result, we have
+
+    $$
+    x^\star_i = \max\{b_i - \mu^\star, 0\}, \quad i=1,\ldots,n
+    $$
+
+    And since $\mathbf{1}^\top x^\star = 1$,
+    we have
+
+    $$
+    \sum_{i=1}^n \max\{b_i - \mu^\star, 0\} = 1
+    $$
+
+    $\Leftarrow$:
+
+    When $b_i - \mu \le 0$, we have $x_i = 0$.
+
+    When $b_i - \mu \ge 0$, we have $x_i = b_i - \mu \ge 0$.
+
+    So in both cases, we have $x_i \ge 0$.
+
+    $\sum_{i=1}^n x_i = \sum_{i=1}^n \max\{b_i - \mu, 0\} = 1$.
+    
+    Let $\lambda^\star_i = x^\star_i - b_i + \mu^\star$.
+
+    When $x^\star_i = 0$,
+    $\lambda^\star_i = 0 - b_i + \mu^\star = \mu^\star - b_i \ge 0$.
+    And $\lambda^\star_i x^\star_i = 0$.
+
+    When $x^\star_i > 0$,
+    $\lambda^\star_i
+    = x^\star_i - b_i + \mu^\star
+    = x^\star_i - b_i + (b_i - x^\star_i)
+    = 0$.
+    And $\lambda^\star_i x^\star_i = 0$.
+
+    So in both cases,
+    we have $\lambda^\star_i \ge 0$ and $\lambda^\star_i x^\star_i = 0$.
+    
+    \item[2. ]
+    
+    Let $i^\star = \arg\min_{i=1,\ldots,n} (x_i - b_i)$.
+
+    One of the explicit solution is
+    $e_{i^\star}$.
+
+    Let $c_{\min} = \min_{1 \le i \le n} (x_i - b_i) = x_{i^\star} - b_{i^\star}$.
+
+    $$
+    \langle x - b, s \rangle
+    = \sum_{i=1}^n (x_i - b_i) s_i
+    \ge \sum_{i=1}^n c_{\min} s_i
+    = c_{\min} \sum_{i=1}^n s_i
+    = c_{\min} \cdot 1
+    = x_{i^\star} - b_{i^\star}
+    = \langle x - b, e_{i^\star} \rangle
+    $$
+
+    \item[3. ]
+    
+    $$
+    G(x^\star) = \max_{s \in \Delta_n} \langle x^\star - b, x^\star - s \rangle
+    $$
+
+    $\exists \lambda^\star \ge 0$ and $\mu \in \mathbb{R}$ such that
+    $x^\star - b = \lambda^\star - \mu \mathbf{1}$.
+
+    $$
+    \langle x^\star - b, x^\star - s \rangle
+    = \langle \lambda^\star - \mu \mathbf{1}, x^\star - s \rangle
+    = \langle \lambda^\star, x^\star \rangle - \langle \lambda^\star, s \rangle - \mu \langle \mathbf{1}, x^\star - s \rangle
+    $$
+
+    $$
+    \langle \lambda^\star, x^\star \rangle = 0
+    $$
+
+    $x^\star \in \Delta_n$ and $s \in \Delta_n$,
+    so $\langle \mathbf{1}, x^\star - s \rangle = 0$.
+
+    $\lambda^\star \ge 0$ and $s \ge 0$,
+    so $\langle \lambda^\star, s \rangle \ge 0$.
+
+    As a result,
+    $\forall s \in \Delta_n$,
+    we have
+
+    $$
+    \langle x^\star - b, x^\star - s \rangle \le 0
+    $$
+
+    So $G(x^\star) \le 0$.
+
+    And $G(x^\star) \ge \langle x^\star - b, x^\star - x^\star \rangle = 0$,
+    so $G(x^\star) = 0$.
+\end{enumerate}
+
+\newpage
+
+
+
+\section*{Problem 5 (Programming: The Frank--Wolfe Method)}
+
+Consider the problem in Problem~4 with $n=100$ and $b_i=i/100$
+for $i=1,\ldots,100$.
+
+\begin{enumerate}
+    \item \textbf{Code.} Include one complete, runnable program in
+    your homework PDF. Your program should contain the following:
+    \begin{itemize}
+        \item A function that computes a solution $s(x)$ to the
+        Frank--Wolfe linear subproblem and returns both $s(x)$ and
+        $G(x)=\langle x-b,x-s(x)\rangle$. Break ties by choosing
+        the smallest index.
+        
+        \item A Frank--Wolfe solver that calls this function.
+        Start from $x^0=(1/n,\ldots,1/n)$, use $\gamma_k=2/(k+2)$,
+        and stop at the first $k\geq 0$ such that $G(x^k)\leq 10^{-6}$.
+        
+        \item A bisection solver that finds $\mu$ satisfying
+        $$
+            \left|\sum_{i=1}^n \max\{b_i-\mu,0\}-1\right|\leq 10^{-10}
+        $$
+        and returns $\hat{x}$ with $\hat{x}_i=\max\{b_i-\mu,0\}$.
+        
+        \item Test code that constructs $b$, runs both solvers, and
+        prints all quantities requested in part~2.
+    \end{itemize}
+    \textbf{(12 points)}
+
+    \item \textbf{Results and interpretation.} Report the number of
+    Frank--Wolfe updates $k$, the final objective value $f(x^k)$,
+    the final gap $G(x^k)$, and the distance $\Vert x^k-\hat{x}\Vert _2$.
+    Briefly explain what the gap and the distance each tell you
+    about the final iterate. \textbf{(8 points)}
+\end{enumerate}
+
+\solution
+
+\begin{enumerate}
+    \item[1. ]
+    
+    \begin{lstlisting}[]
+    import numpy as np
+
+
+    def fw_subproblem(
+    x: np.ndarray, b: np.ndarray
+    ) -> tuple[np.ndarray, float]:
+        grad = x - b
+        min_idx = int(np.argmin(grad))
+        s = np.zeros_like(x)
+        s[min_idx] = 1.0
+        gap = float(np.dot(grad, x - s))
+        return s, gap
+
+
+    def frank_wolfe_solver(
+        b: np.ndarray, tol: float = 1e-6
+    ) -> tuple[np.ndarray, int, float, float]:
+        n = len(b)
+        x = np.full(n, 1.0 / n, dtype=np.float64)
+        k = 0
+
+        while True:
+            s, gap = fw_subproblem(x, b)
+            if gap <= tol:
+                break
+            gamma = 2.0 / (k + 2)
+            x = (1.0 - gamma) * x + gamma * s
+            k += 1
+
+        obj_val = 0.5 * float(np.dot(x - b, x - b))
+        return x, k, obj_val, gap
+
+
+    def bisection_projection(
+        b: np.ndarray, tol: float = 1e-10
+    ) -> tuple[np.ndarray, float]:
+        low = float(np.min(b)) - 1.0
+        high = float(np.max(b))
+
+        while True:
+            mu = 0.5 * (low + high)
+            x_hat = np.maximum(b - mu, 0.0)
+            residual = float(np.sum(x_hat)) - 1.0
+            if abs(residual) <= tol:
+                break
+            if residual > 0.0:
+                low = mu
+            else:
+                high = mu
+
+        return x_hat, mu
+
+
+    def main() -> None:
+        n = 100
+        b = np.arange(1, n + 1, dtype=np.float64) / n
+
+        x_k, k, f_k, gap_k = frank_wolfe_solver(b, tol=1e-6)
+        x_hat, mu = bisection_projection(b, tol=1e-10)
+
+        dist = float(np.linalg.norm(x_k - x_hat, ord=2))
+
+        print(f"Bisection multiplier mu      : {mu:.12f}")
+        print(f"Frank-Wolfe updates (k)      : {k}")
+        print(f"Final objective value f(x^k) : {f_k:.12f}")
+        print(f"Final FW gap G(x^k)          : {gap_k:.6e}")
+        print(f"Distance ||x^k - x_hat||_2   : {dist:.6e}")
+
+
+    if __name__ == "__main__":
+        main()
+    \end{lstlisting}
+    
+    \item[2. ]
+
+    \begin{lstlisting}[]
+        Bisection multiplier mu      : 0.863571428570
+        Frank-Wolfe updates (k)      : 383500
+        Final objective value f(x^k) : 16.006839285728
+        Final FW gap G(x^k)          : 9.970430e-07
+        Distance ||x^k - x_hat||_2   : 5.232609e-06
+    \end{lstlisting}
+
+    $$
+    f(x^\star)
+    \ge f(x^k) + \langle \nabla f(x^k), x^\star - x^k \rangle
+    \ge f(x^k) + \min_{s \in \Delta_n} \langle \nabla f(x^k), s - x^k \rangle
+    = f(x^k) - G(x^k)
+    $$
+
+    So $0 \le f(x^k) - f(x^\star) \le G(x^k)$,
+    which means that the Frank--Wolfe gap $G(x^k)$ is an upper bound
+    on the suboptimality of the final iterate $x^k$.
+
+    What's more, $G(x^k)$ being small means that
+    $x^k$ is close to the optimal solution $x^\star$.
+
+    $\frac{1}{2} \Vert x^k - x^\star \Vert _2$ is a 
+    1-strongly convex function, so
+
+    $$
+    \frac{1}{2}\Vert x^k - x^\star \Vert _2^2
+    \le f(x^k) - f(x^\star) \le G(x^k)
+    $$
+
+    $$
+    \Vert x^k - x^\star \Vert 2
+    \le \sqrt{2 G(x^k)}
+    $$
+
+    The value of $\Vert x^k - \hat{x} \Vert _2$ is much smaller than
+    the theoretical worst-case upper bound,
+    which is
+    $\sqrt{2 \times 10^{-6}} \approx 1.414 \times 10^{-3}$.
+    This indicates that the Frank-Wolfe algorithm
+    not only converges sufficiently on the target value,
+    but also its iterative points themselves
+    have precisely converged to the unique global optimal solution vector.
+\end{enumerate}
+
+\end{document}
