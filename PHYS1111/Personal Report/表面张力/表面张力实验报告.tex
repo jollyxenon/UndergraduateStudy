@@ -1,0 +1,207 @@
+% !TEX program = xelatex
+\documentclass[12pt,a4paper,fontset=fandol]{ctexart}
+\usepackage{amsmath,amssymb,geometry,booktabs,array,fancyhdr,caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\geometry{left=2.2cm,right=2.2cm,top=2.15cm,bottom=2.05cm,headheight=16pt}
+\linespread{1.03}
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{1.15}
+\captionsetup{font=small,labelfont=bf,skip=5pt}
+\ctexset{
+  section={format=\large\bfseries,number=\chinese{section},aftername=、,beforeskip=1.5ex,afterskip=0.8ex},
+  subsection={format=\normalsize\bfseries,beforeskip=1.1ex,afterskip=0.5ex}
+}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[C]{\small 普通物理 I 实验——数据处理}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\pgfplotsset{labplot/.style={
+  width=0.76\linewidth,height=4.8cm,
+  axis line style={black},tick style={black},
+  tick label style={font=\small},label style={font=\small},
+  grid=major,grid style={gray!22},
+}}
+\input{results.tex}
+
+\begin{document}
+\begin{center}
+{\zihao{4}\bfseries 液体表面张力系数的测定}\\[6pt]
+姓名：姚鉴轩\qquad 学号：2025521024
+\end{center}
+
+\section{圆环外径 $D_1$ 与内径 $D_2$ 的测定}
+游标卡尺零差为 $0.00\,\mathrm{mm}$，在不同方向测量铝合金吊环的外径 $D_1$ 与内径 $D_2$ 各 5 次，原始测量数据见表 1。
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{圆环外径 $D_1$ 与内径 $D_2$ 测量数据（单位：$10^{-3}\,\mathrm m$）}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+次数 & 1 & 2 & 3 & 4 & 5\\\midrule
+$D_1/(10^{-3}\,\mathrm m)$ & 35.02 & 35.04 & 35.00 & 35.02 & 35.02\\
+$D_2/(10^{-3}\,\mathrm m)$ & 32.96 & 33.00 & 32.92 & 32.94 & 32.96\\\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+以外径 $D_1$ 为例，计算算术平均值、样本标准差与平均值标准偏差：
+\[
+\begin{aligned}
+\bar D_1&=\frac{1}{n}\sum_{i=1}^n D_{1i}=\DOneMean\,\mathrm{mm},\qquad
+s_{D_1}=\sqrt{\frac{\sum_{i=1}^n(D_{1i}-\bar D_1)^2}{n-1}}=\DOneSD\,\mathrm{mm},\\
+\sigma_{\bar D_1}&=\frac{s_{D_1}}{\sqrt n}=\DOneSem\,\mathrm{mm}.
+\end{aligned}
+\]
+由肖维涅准则，$n=5$ 时系数 $c=1.65$，判别范围为 $\bar D_1\pm1.65s_{D_1}=[\DOneLo,\ \DOneHi]\,\mathrm{mm}$，5 次读数均在判别范围内，全部保留。
+
+取置信概率 $P=0.95$，$n=5$ 时 $t_{0.95}=2.78$，50 分度游标卡尺仪器误差为 $\Delta_{\text{仪}}=0.02\,\mathrm{mm}$，则
+\[
+\begin{aligned}
+\Delta_{A,D_1}&=t_{0.95}\sigma_{\bar D_1}=\DOneDeltaA\,\mathrm{mm},\qquad
+\Delta_{B,D_1}=0.95\Delta_{\text{仪}}=\DOneDeltaB\,\mathrm{mm},\\
+U_{D_1}&=\sqrt{\Delta_{A,D_1}^2+\Delta_{B,D_1}^2}=\DOneU\,\mathrm{mm}.
+\end{aligned}
+\]
+因此圆环外径为
+\[
+D_1=\DOneFinal\times10^{-3}\,\mathrm m \qquad (P=0.95,\quad U_{D_1}/\bar D_1=\DOneRelU).
+\]
+同理计算内径 $D_2$：$\bar D_2=\DTwoMean\,\mathrm{mm}$，$s_{D_2}=\DTwoSD\,\mathrm{mm}$，$\sigma_{\bar D_2}=\DTwoSem\,\mathrm{mm}$；肖维涅判别范围为 $[\DTwoLo,\ \DTwoHi]\,\mathrm{mm}$，5 次读数全部保留。进一步得 $\Delta_{A,D_2}=\DTwoDeltaA\,\mathrm{mm}$，$\Delta_{B,D_2}=\DTwoDeltaB\,\mathrm{mm}$，$U_{D_2}=\DTwoU\,\mathrm{mm}$，故圆环内径为
+\[
+D_2=\DTwoFinal\times10^{-3}\,\mathrm m \qquad (P=0.95,\quad U_{D_2}/\bar D_2=\DTwoRelU).
+\]
+由此得内外径之和 $\bar D_1+\bar D_2=\DSumVal\times10^{-3}\,\mathrm m$，其不确定度为 $U_{D_1+D_2}=\sqrt{U_{D_1}^2+U_{D_2}^2}=\DSumU\times10^{-3}\,\mathrm m$（相对不确定度 $\DSumRelU$）。
+
+\clearpage
+\section{力敏传感器定标}
+挂上砝码托盘并调零后，逐次添加 $0.500\,\mathrm g$ 砝码片至 $3.500\,\mathrm g$，记录数字电压表输出电压 $U$。取上海地区重力加速度 $g=9.794\,\mathrm{N/kg}$，由 $f=mg$ 换算拉力，数据及最小二乘拟合结果列于表 2。
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\setlength{\tabcolsep}{4.5pt}
+\captionof{table}{力敏传感器定标测量数据与线性拟合残差}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+质量 $m/(10^{-3}\,\mathrm{kg})$ & 拉力 $f/(10^{-3}\,\mathrm N)$ & 实测 $U/(10^{-3}\,\mathrm V)$ & 拟合 $\hat U/(10^{-3}\,\mathrm V)$ & 残差 $e/(10^{-3}\,\mathrm V)$\\\midrule
+\CalTableRows
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+对 $U$ 与 $f$ 作最小二乘线性拟合 $U=Bf+a$（点数 $m=7$，自由度 $\nu=m-2=5$），相关求和项为
+\[
+\begin{aligned}
+\sum f_i&=\CalSumF\,\mathrm{mN},\qquad
+\sum U_i=\CalSumU\,\mathrm{mV},\\
+\sum f_i^2&=\CalSumFF\,\mathrm{mN}^2,\qquad
+\sum f_iU_i=\CalSumFU\,\mathrm{mN\cdot mV}.
+\end{aligned}
+\]
+由最小二乘公式解得斜率（灵敏度）$B$、截距 $a$ 及残差标准差 $s_e$：
+\[
+\begin{aligned}
+B&=\frac{m\sum f_iU_i-\sum f_i\sum U_i}{m\sum f_i^2-(\sum f_i)^2}=\FitB\,\mathrm{V/N},\\
+a&=\bar U-B\bar f=\FitA\,\mathrm{mV},\qquad
+s_e=\sqrt{\frac{\sum(U_i-Bf_i-a)^2}{m-2}}=\FitSe\,\mathrm{mV}.
+\end{aligned}
+\]
+拟合相关系数 $r=\FitR$，决定系数 $R^2=\FitRTwo$，各点残差在 $\pm\FitMaxRes\,\mathrm{mV}$ 内正负交替分布，线性关系良好。绘出 $U$–$f$ 定标关系如图 1 所示。
+\begin{center}\begin{minipage}{\linewidth}\centering
+\begin{tikzpicture}
+  \begin{axis}[
+    labplot,
+    xlabel={拉力 $f\;/\;(10^{-3}\,\mathrm N)$},
+    ylabel={电压 $U\;/\;(10^{-3}\,\mathrm V)$},
+    xmin=0, xmax=38,
+    ymin=0, ymax=112,
+    xtick={0,5,10,15,20,25,30,35},
+    ytick={0,20,40,60,80,100},
+    legend pos=north west,
+    legend style={font=\small,draw=none,fill=white,fill opacity=0.85,text opacity=1},
+  ]
+    \addplot[only marks, mark=o, mark size=2.1pt, black, thick] coordinates {\CalPlotCoords};
+    \addlegendentry{实测数据点}
+    \addplot[black, thick, domain=2.5:36.0, samples=2] {\FitAExact + \FitBExact*x};
+    \addlegendentry{最小二乘拟合直线}
+    \node[anchor=south east, font=\footnotesize, align=left, fill=white, inner sep=2.5pt] at (axis cs:36.8,8)
+      {$U=\FitBShort\,f+\FitAShort$\\$R^2=\FitRTwo,\;s_e=\FitSeShort\,\mathrm{mV}$};
+  \end{axis}
+\end{tikzpicture}
+\captionof{figure}{硅压阻力敏传感器 $U$–$f$ 定标曲线（$f$ 单位 $10^{-3}\,\mathrm N$，$U$ 单位 $10^{-3}\,\mathrm V$）}
+\end{minipage}\end{center}
+斜率与截距的标准偏差分别为
+\[
+s_B=\frac{s_e}{\sqrt{\sum(f_i-\bar f)^2}}=\FitSB\,\mathrm{V/N},\qquad
+s_a=s_e\sqrt{\frac{1}{m}+\frac{\bar f^2}{\sum(f_i-\bar f)^2}}=\FitSA\,\mathrm{mV}.
+\]
+取置信概率 $P=0.95$，自由度 $\nu=5$ 时 $t_{0.95}=2.57$，故 $U_B=t_{0.95}s_B=\FitUB\,\mathrm{V/N}$，$U_a=t_{0.95}s_a=\FitUA\,\mathrm{mV}$，即
+\[
+B=\FitBFinal\,\mathrm{V/N}\qquad (P=0.95,\quad U_B/B=\FitBRelU),\qquad
+a=\FitAFinal\,\mathrm{mV}.
+\]
+后续仅取液膜拉断前后的电压差 $\Delta U=U_1-U_2$，微小常零漂在差值中自然抵消。
+
+\section{电压差 $\Delta U$ 与表面张力系数 $\alpha$ 的测定}
+换上铝合金吊环后，将圆环下沿浸入纯水中，缓慢下调升降台直至水柱拉断，重复 6 次记录拉断前瞬间电压 $U_1$、拉断后瞬间电压 $U_2$ 及电压差 $\Delta U=U_1-U_2$，见表 3。
+\begin{center}\begin{minipage}{\linewidth}\centering\small
+\captionof{table}{拉断液膜前后电压读数与电压差 $\Delta U$（单位：$10^{-3}\,\mathrm V$）}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+测量次数 & $U_1/(10^{-3}\,\mathrm V)$ & $U_2/(10^{-3}\,\mathrm V)$ & $\Delta U/(10^{-3}\,\mathrm V)$\\\midrule
+\DUTableRows
+\bottomrule
+\end{tabular}
+\end{minipage}\end{center}
+计算 $\Delta U$ 的统计量：
+\[
+\overline{\Delta U}=\frac{1}{6}\sum_{i=1}^6\Delta U_i=\DUMean\,\mathrm{mV},\qquad
+s_{\Delta U}=\DUSD\,\mathrm{mV},\qquad
+\sigma_{\overline{\Delta U}}=\frac{s_{\Delta U}}{\sqrt 6}=\DUSem\,\mathrm{mV}.
+\]
+由肖维涅准则，$n=6$ 时 $c=1.75$，判别范围为 $[\DULo,\ \DUHi]\,\mathrm{mV}$，全部 6 组读数均在范围内，无粗差，全部保留。
+
+取置信概率 $P=0.95$，$n=6$ 时 $t_{0.95}=2.57$，则 $\Delta_{A,\Delta U}=t_{0.95}\sigma_{\overline{\Delta U}}=\DUDeltaA\,\mathrm{mV}$。$200\,\mathrm{mV}$ 三位半数字电压表不能向下估读，最小分度及仪器误差为 $0.1\,\mathrm{mV}$；因 $\Delta U=U_1-U_2$ 为两次读数之差，其 B 类不确定度为 $\Delta_{B,\Delta U}=0.95\times\sqrt{2}\times0.1=\DUDeltaB\,\mathrm{mV}$。合成得 $U_{\Delta U}=\sqrt{\Delta_{A,\Delta U}^2+\Delta_{B,\Delta U}^2}=\DUU\,\mathrm{mV}$，即
+\[
+\Delta U=\DUFinal\times10^{-3}\,\mathrm V \qquad (P=0.95,\quad U_{\Delta U}/\overline{\Delta U}=\DURelU).
+\]
+
+拉断瞬间液膜对圆环的表面张力及其不确定度为
+\[
+f=\frac{\overline{\Delta U}}{B}=\frac{\DUMean\times10^{-3}}{\FitB}=\ForceVal\times10^{-3}\,\mathrm N,\qquad
+\frac{U_f}{f}=\sqrt{\left(\frac{U_{\Delta U}}{\overline{\Delta U}}\right)^2+\left(\frac{U_B}{B}\right)^2}=\ForceRelU,
+\]
+故 $f=\ForceFinal\times10^{-3}\,\mathrm N$。由拉脱法理论公式 $\alpha=\dfrac{f}{\pi(\bar D_1+\bar D_2)}=\dfrac{\overline{\Delta U}}{B\pi(\bar D_1+\bar D_2)}$ 得
+\[
+\alpha=\frac{\DUMean\times10^{-3}}{\FitB\times\pi\times(\DOneMean+\DTwoMean)\times10^{-3}}=\AlphaVal\,\mathrm{N/m}.
+\]
+对 $\alpha=\overline{\Delta U}/[B\pi(\bar D_1+\bar D_2)]$ 传播不确定度，得相对不确定度
+\[
+\begin{aligned}
+\frac{U_\alpha}{\alpha}&=\sqrt{\left(\frac{U_{\Delta U}}{\overline{\Delta U}}\right)^2+\left(\frac{U_B}{B}\right)^2+\frac{U_{D_1}^2+U_{D_2}^2}{(\bar D_1+\bar D_2)^2}}\\
+&=\sqrt{\left(\frac{\DUU}{\DUMean}\right)^2+\left(\frac{\FitUB}{\FitB}\right)^2+\left(\frac{\DSumU}{\DSumVal}\right)^2}=\AlphaRelUPrecise,
+\end{aligned}
+\]
+合成不确定度 $U_\alpha=\alpha\cdot(U_\alpha/\alpha)=\AlphaU\,\mathrm{N/m}$。最终测得纯水表面张力系数为
+\[
+\alpha=\AlphaFinal\,\mathrm{N/m} \qquad (P=0.95,\quad U_\alpha/\alpha=\AlphaRelU).
+\]
+与 $20\,^\circ\mathrm C$ 纯水参考值 $\alpha_0=\AlphaRef\,\mathrm{N/m}$ 相比，有符号偏差 $\delta=\alpha-\alpha_0=\AlphaBias\,\mathrm{N/m}$，相对偏差 $\delta/\alpha_0=\AlphaRelBias$。
+
+\section{实验结论}
+在置信概率 $P=0.95$ 下，本次拉脱法实验测得：
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+  \item 圆环外径 $D_1=\DOneFinal\times10^{-3}\,\mathrm m$，内径 $D_2=\DTwoFinal\times10^{-3}\,\mathrm m$；
+  \item 硅压阻力敏传感器在 $0\sim3.5\,\mathrm g$ 定标范围内线性关系良好（$R^2=\FitRTwo$），灵敏度为 $B=\FitBFinal\,\mathrm{V/N}$；
+  \item 纯水液膜拉断前后电压差 $\Delta U=\DUFinal\times10^{-3}\,\mathrm V$，对应拉断瞬间表面张力 $f=\ForceFinal\times10^{-3}\,\mathrm N$，测得纯水表面张力系数为
+  \[
+    \alpha=\AlphaFinal\,\mathrm{N/m} \qquad (U_\alpha/\alpha=\AlphaRelU).
+  \]
+\end{itemize}
+与 $20\,^\circ\mathrm C$ 纯水参考值 $\alpha_0=\AlphaRef\,\mathrm{N/m}$ 相比，实测值偏低 $0.0050\,\mathrm{N/m}$（相对偏差 $\AlphaRelBias$），该差值大于测量不确定度 $0.0012\,\mathrm{N/m}$，表明实验中除随机波动外，还存在使测量结果偏小的系统因素。
+
+\section{误差分析}
+1. \textbf{电压差测量波动（随机不确定度主导项）：}在表面张力系数 $\alpha$ 的合成方差中，$\Delta U$ 项占比达 $\ShareDU$（其中 A 类统计分量占 $U_{\Delta U}^2$ 的 $\ShareDUA$），定标灵敏度 $B$ 项占 $\ShareB$，圆环直径和 $D_1+D_2$ 仅占 $\ShareD$。拉起圆环至水膜即将断裂时，电压表示数经历上升、短暂停顿、跃降的变化，人工读取或从刷新率有限的三位半数字电压表捕捉峰值 $U_1$ 时容易产生波动，且一旦错失最高峰值，读得的 $U_1$ 偏小，直接使 $\alpha$ 偏低。改进方法是在液膜形成后极缓慢且平稳地旋转升降螺帽，避免桌面振动，并用高速录像逐帧读取或接入电压采集模块绘制 $U$–$t$ 曲线以准确锁定拉力峰值。
+
+2. \textbf{圆环水平度与液膜非同步断裂：}理论公式 $f=\pi(D_1+D_2)\alpha$ 要求圆环下沿严格水平、整圈液膜同时达到最大拉力并拉断。若悬挂圆环略有倾斜，提拉过程中高处液膜会先于低处破裂，使得传感器记录到的最大拉力小于整周同时受力，从而导致测得的 $\alpha$ 系统偏小。实验前应调平底座与升降台，并微调挂钩使圆环下沿与液面保持平行。
+
+3. \textbf{表面洁净度、润湿角与水温影响：}拉脱公式默认液体对铝合金圆环完全润湿（接触角 $\theta=0$）；实际竖直分力含 $\cos\theta$ 因子。若玻璃器皿或圆环下沿残留微量油脂、灰尘或表面活性杂质，既会降低水的表面张力，又会增大接触角使 $\cos\theta<1$，两者均会使实测 $\alpha$ 偏小。此外，纯水表面张力随温度升高而减小（$20\,^\circ\mathrm C$ 附近约 $-0.00015\,\mathrm{N/(m\cdot{}^\circ\mathrm C)}$），若实验时实际水温高于 $20\,^\circ\mathrm C$，真实表面张力也会低于 $0.0728\,\mathrm{N/m}$。实验前应彻底清洗并晾干器皿和吊环、避免手指直接触碰环底，并在实验时同步测量水温以与同温度参考值对比。
+
+4. \textbf{力敏传感器定标与零点漂移：}定标斜率 $B$ 的回归不确定度贡献了总方差的 $\ShareB$，且拟合存在微小截距 $a=\FitAFinal\,\mathrm{mV}$。虽然恒定零偏在 $\Delta U=U_1-U_2$ 中抵消，但若预热不充分导致温漂或加卸载存在滞后，仍会引入偏差。应确保仪器预热 $15\,\mathrm{min}$ 以上，并可增加定标点数或采用加、减砝码双向定标以进一步减小 $U_B$。
+
+\section{思考题}
+本次实验介绍未列独立思考题。
+\end{document}
