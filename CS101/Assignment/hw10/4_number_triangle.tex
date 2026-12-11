@@ -1,0 +1,75 @@
+\titledquestion{Number Triangle with Optional Doubling}
+
+Consider a number triangle with $n\geq 1$ rows. Row $i$ contains $i$ arbitrary real numbers, denoted by $a_{i,1},\ldots,a_{i,i}$. A path starts at $(1,1)$ and ends in row $n$. From position $(i,j)$ in a row $i<n$, the path can move to $(i+1,j)$ or $(i+1,j+1)$.
+
+The score of a path is the sum of its entries. You may count \textbf{at most one} entry on the path twice. Design a \textbf{dynamic programming} algorithm that returns the maximum possible score.
+
+For example, in the triangle below, the path $2\to 1\to 7$ achieves the maximum score of $2+1+2\cdot 7=17$ by doubling the final entry.
+\[
+    \begin{array}{ccccc}
+        & & 2 & & \\
+        & 5 & & 1 & \\
+        4 & & 2 & & 7
+    \end{array}
+\]
+
+\begin{parts}
+\part[2] How will you define the subproblems?
+\begin{solution}
+
+    For $1 \le i \le n$, $1 \le j \le i$,
+    and $k \in \{0, 1\}$,
+    let $OPT(i, j, k)$ be the maximum score of a valid path
+    starting at $(1, 1)$ and ending at $(i, j)$ in which
+    exactly $k$ entries on the path are counted twice.
+
+\end{solution}
+
+\part[1] What is the answer to this question in terms of your subproblems?
+\begin{solution}
+    
+    $$
+    \max_{1 \le j \le n,\, k \in \{0, 1\}} OPT(n, j, k)
+    $$
+
+\end{solution}
+
+\part[4] Give your Bellman equation to solve the subproblems.
+\begin{solution}
+    
+    $$
+    OPT(1, 1, 0) = a_{1,1}, \qquad OPT(1, 1, 1) = 2a_{1,1}
+    $$
+
+    $$
+    OPT(i, j, 0)
+    =
+    \begin{cases}
+        OPT(i-1, 1, 0) + a_{i,1} & \text{if } j = 1 \\
+        OPT(i-1, i-1, 0) + a_{i,i} & \text{if } j = i \\
+        \max\{OPT(i-1, j-1, 0),\, OPT(i-1, j, 0)\} + a_{i,j} & \text{if } 1 < j < i
+    \end{cases}
+    $$
+
+    $$
+    OPT(i, j, 1)
+    =
+    \begin{cases}
+        \max\{OPT(i-1, 1, 1) + a_{i,1},\; OPT(i-1, 1, 0) + 2a_{i,1}\}
+        & \text{if } j = 1 \\
+        \max\{OPT(i-1, i-1, 1) + a_{i,i},\; OPT(i-1, i-1, 0) + 2a_{i,i}\}
+        & \text{if } j = i \\
+        \max\big\{\max\{OPT(i-1, j-1, 1),\, OPT(i-1, j, 1)\} + a_{i,j},\\
+        \qquad \quad \max\{OPT(i-1, j-1, 0),\, OPT(i-1, j, 0)\} + 2a_{i,j}\big\}
+        & \text{if } 1 < j < i
+    \end{cases}
+    $$
+\end{solution}
+
+\part[1] What is the runtime complexity of your algorithm? (Answer in $\Theta(\cdot)$.)
+\begin{solution}
+    $$
+    \Theta(n^2)
+    $$
+\end{solution}
+\end{parts}

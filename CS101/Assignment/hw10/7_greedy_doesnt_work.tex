@@ -1,0 +1,110 @@
+\titledquestion{Greedy doesn't work}
+Tom and Jerry are playing an interesting game, where there are $n$ cards in a line. All cards are faced-up and the number on every card is between 2-9. Tom and Jerry take turns. In anyone's turn, they can take one card from either the right end or the left end of the line. The goal for each player is to maximize the sum of the cards they have collected.
+
+\begin{parts}
+\part[3] Tom decides to use a greedy strategy: ``On my turn, I will take the larger of the two cards available to me." Show a small counterexample ($n\leq 5$) that Tom will lose if he plays this greedy strategy. Assuming Tom goes first and Jerry plays optimally. Tom could have won if he also played optimally.
+
+\begin{solution}
+    Assume the cards are $[3, 2, 6, 4]$.
+
+    If Tom plays greedily, he will take $4$ first.
+    Then Jerry will take $6$.
+    Then Tom will take $3$,
+    and Jerry will take $2$.
+
+    The final scores are:
+    Tom: $4 + 3 = 7$,
+    Jerry: $6 + 2 = 8$.
+    So Tom loses.
+
+    If Tom plays optimally, he will take $3$ first.
+    Then Jerry will take $4$ (or $2$).
+    Then Tom will take $6$,
+    and Jerry will take $2$ (or $4$).
+
+    The final scores are:
+    Tom: $3 + 6 = 9$,
+    Jerry: $4 + 2 = 6$.
+    So Tom wins.
+\end{solution}
+
+\part[7] Jerry decides to use dynamic programming to find an algorithm to maximize his score, assuming he is playing against Tom and Tom is using the greedy strategy from part (a). Help Jerry to develop the dynamic programming solution. The solution you proposed should not worse than $O(n^2)$ in time complexity.
+
+\begin{solution}
+
+    Let the array be $A[1...n]$.
+
+    Define $OPT(i, j)$ as the maximum score Jerry can achieve
+    from the subarray $[i, j]$.
+
+    $$
+    OPT(i, i) = A[i]
+    $$
+
+    $$
+    OPT(j, i) = 0 \quad \text{for } j > i
+    $$
+
+    For $i < j$,
+
+    $$
+    \begin{aligned}
+        OPT(i, j)
+        =
+        \max
+        \{&A[i] + \text{score\_after\_Tom\_plays}(i+1, j), \\
+        &A[j] + \text{score\_after\_Tom\_plays}(i, j-1)\}
+    \end{aligned}
+    $$
+
+    $$
+    \text{score\_after\_Tom\_plays}(i, j)
+    =
+    \begin{cases}
+        0 & \text{if } i \ge j \\
+        OPT(i+1, j) & \text{if } i < j \text{ and } A[i] \ge A[j] \\
+        OPT(i, j-1) & \text{if } i < j \text{ and } A[i] < A[j]
+    \end{cases} 
+    $$
+
+    Proof of Correctness:
+
+    The base cases holds trivially.
+
+    Assume that for all $i, j$ such that $j - i < k$,
+    $OPT(i, j)$ is correct.
+    Now consider $i, j$ such that $j - i = k$.
+
+    When Jerry take $A[i]$,
+    the remaining subarray is $[i+1, j]$.
+    Tom will take the larger of $A[i+1]$ and $A[j]$.
+    If $A[i+1] \ge A[j]$,
+    then Tom will take $A[i+1]$ and the remaining subarray is $[i+2, j]$.
+    If $A[i+1] < A[j]$,
+    then Tom will take $A[j]$ and the remaining subarray is $[i+1, j-1]$.
+
+    When Jerry take $A[j]$,
+    the remaining subarray is $[i, j-1]$.
+    Tom will take the larger of $A[i]$ and $A[j-1]$.
+    If $A[i] \ge A[j-1]$,
+    then Tom will take $A[i]$ and the remaining subarray is $[i+1, j-1]$.
+    If $A[i] < A[j-1]$,
+    then Tom will take $A[j-1]$ and the remaining subarray is $[i, j-2]$.
+
+    $score\_after\_Tom\_plays(i, j)$ is correct by the inductive hypothesis,
+    so it represents the maximum score Jerry can achieve after Tom plays.
+
+    Jerry will choose the option that maximizes his score,
+    so $OPT(i, j)$ is correct.
+
+    Run=time Analysis:
+
+    $$
+    \sum_{L=1}^{n} (n - L + 1) = \frac{n(n+1)}{2} = \Theta(n^2)
+    $$
+
+    The total number of subproblems is $\Theta(n^2)$,
+    and each subproblem takes $\Theta(1)$ time to compute,
+    so the total running time is $\Theta(n^2)$.
+\end{solution}
+\end{parts}

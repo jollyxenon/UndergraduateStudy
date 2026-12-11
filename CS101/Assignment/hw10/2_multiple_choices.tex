@@ -1,0 +1,59 @@
+\titledquestion{Multiple Choices}
+
+Each question has \textbf{one or more} correct answer(s). Select all the correct answer(s). For each question, you will get 0 points if you select one or more wrong answers, but you will get 1 point if you select a non-empty subset of the correct answers.
+
+Write your answers in the following table.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{|p{2cm}|p{2cm}|p{2cm}|p{2cm}|}
+        \hline
+        (a) & (b) & (c) & (d) \\
+        \hline
+        AC & CD & ABD & ABD \\
+        \hline
+    \end{tabular}
+\end{table}
+
+\begin{parts}
+
+\part[3] Which of the following is/are \textbf{TRUE}?
+\begin{choices}
+    \choice Dijkstra algorithm can be viewed as a special case of the A* Graph Search algorithm where the heuristic function from any vertex $u$ to the terminal $z$ is $h(u, z)=0$.
+    \choice Floyd-Warshall algorithm can always give the correct shortest distance between any two vertices in directed graphs with negative weights.
+    \choice In A* graph search algorithm with a consistent heuristic function, if vertex $u$ is marked visited before $v$, then $d(u)+h(u)\leq d(v)+h(v)$, where $d(u)$ is the distance from the start vertex to $u$.
+    \choice Bellman-Ford algorithm can work correctly on any graphs with negative edges.
+\end{choices}
+
+\part[3] We run the Floyd-Warshall algorithm on a simple directed graph with $3n$ vertices $v_1, \ldots, v_{3n}$ ($n\geq 2$) and no negative cycles. All three loops $(k, i, j)$ iterate from $1$ to $3n$, with $k$ as the outermost loop. After completing the first $3n-2$ iterations of $k$, which of the following shortest distances are guaranteed to have been computed correctly? The shortest distance is $\infty$ if no path exists.
+\begin{choices}
+    \choice The shortest distance from $v_{3n-2}$ to $v_{3n-1}$.
+    \choice The shortest distance from $v_{3n-1}$ to $v_{3n-2}$.
+    \choice The shortest distance from $v_{3n-1}$ to $v_{3n}$.
+    \choice The shortest distance from $v_{3n}$ to $v_{3n-1}$.
+\end{choices}
+
+\newpage
+\part[3] Consider the Floyd--Warshall algorithm on a weighted directed graph with $n\geq 4$ vertices. The standard algorithm uses three nested loops in the order $(k,i,j)$, from outermost to innermost, with the update
+\[
+    d[i][j]\leftarrow\min\{d[i][j],\,d[i][k]+d[k][j]\}.
+\]
+Assume there are no negative-weight cycles, except in statement D. Which of the following statements is/are \textbf{TRUE}?
+\begin{choices}
+    \choice Changing the loop order to $(k,j,i)$ preserves correctness.
+    \choice The algorithm remains correct if the outermost loop $k$ iterates over $1,\ldots,n$ in any order, with each value used exactly once.
+    \choice Changing the loop order to $(i,j,k)$ preserves correctness.
+    \choice Using the standard loop order, the graph contains a negative-weight cycle if and only if $d[v][v]<0$ for some vertex $v$ after the algorithm terminates.
+\end{choices}
+
+\part[3] Which of the following statements about problems related to dynamic programming (DP) is/are true?
+
+\begin{choices}
+    \choice The greedy algorithm that solves the interval scheduling problem fails on the weighted interval scheduling problem.
+    \choice If there are $n$ houses and $m$ colors, the house coloring problem can be solved in $\Theta(nm)$ time complexity.
+    \choice Given an $n\times n$ matrix, maximum rectangle problem can be solved by calling Kadane’s algorithm (solving maximum subarray problem) $\Theta(n)$ times.
+    \choice Memoization can improve the efficiency of recursive algorithms with overlapping subproblems.
+\end{choices}
+
+
+\end{parts}

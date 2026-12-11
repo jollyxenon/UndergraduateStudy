@@ -1,0 +1,140 @@
+\titledquestion{Minimax Path in Network}
+
+A network is represented as a weighted undirected graph $G=(V,E)$, where $V=\{1,\dots,n\}$ and each edge $(u,v)\in E$ has a positive weight $w(u,v)$ representing the cost or distance. The \textbf{minimax path} between two vertices is defined as the path that minimizes the maximum edge weight along the path. The \textbf{minimax distance} between vertices $s$ and $t$, denoted as $d_{\text{minimax}}(s,t)$, is the minimum possible value of the maximum edge weight over all paths from $s$ to $t$.
+
+\begin{parts}
+\part[5] Given $G=(V,E)$ and two vertices $s$ and $t$, design an algorithm to compute the minimax distance $d_{\text{minimax}}(s,t)$ and analyze its time complexity.
+
+\begin{solution}
+
+    Use a modified version of Dijkstra's algorithm
+    to compute the minimax distance.
+    Instead of maintaining the shortest distance,
+    maintain the maximum edge weight encountered along the path.
+
+    Main idea:
+
+    Maintain $d$ as a distance array
+    where $d[v]$ is the minimax distance from $s$ to $v$.
+
+    Initialize $d[s]=0$ and $d[v]=\infty$ for all $v\neq s$.
+
+    Maintain a priority queue $Q$ of vertices,
+    where the priority is the minimax distance,
+    and a visited set $S$ to track processed vertices.
+
+    Pop the vertex $u$ with the smallest minimax distance from $Q$,
+    and add $u$ to the visited set.
+
+    Traverse all neighbors $v$ of $u$,
+    and slack the minimax distance:
+
+    $$
+    d[v] = \min(d[v], \max(d[u], w(u,v)))
+    $$
+
+    When $t$ is popped or $Q$ is empty,
+    return $d[t]$ as the minimax distance.
+
+    Proof of correctness:
+
+    1. For all vertices $x$ in the visited set,
+    $d[x] = d_{\text{minimax}}(s,x)$.
+
+    2. For all vertices $y$ not in the visited set,
+    $d[y]$ is the minimax distance where all interval vertices are in the visited set.
+
+    When initialization, the above conditions hold.
+
+    Suppose $u \notin S$ is popped with minimum $d[u]$.
+
+    If $d[u] > d_{\text{minimax}}(s, u)$,
+    let $P$ be an optimal $s$-$u$ path
+    and $(x, y)$ be the first edge on $P$ leaving
+    $S$ ($x \in S, y \notin S$).
+    
+    Since edge weights are positive,
+    $d[y] \le \max_{e \in P_{s \to y}} w(e) \le \max_{e \in P} w(e) < d[u]$,
+    contradicting the choice of $u$.
+    Thus $d[u] = d_{\text{minimax}}(s, u)$,
+    keeping 1.
+
+    Relaxing edges from $u$ updates all paths whose last intermediate vertex is $u$,
+    keeping 2.
+    
+    When $t$ enters $S$ (or $Q$ becomes empty),
+    1. gives $d[t] = d_{\text{minimax}}(s, t)$ or $\infty$ if unreachable,
+    so the algorithm terminates.
+
+    Run-time analysis:
+
+    Building the min-heap takes $\Theta(|V|)$ time.
+    
+    Each vertex is popped at most once ($\Theta(|V|\log |V|)$ total),
+    and each edge is relaxed $\Theta(|E|\log |V|)$ total.
+    
+    Thus, the total running time is $\Theta((|V| + |E|)\log |V|)$.
+\end{solution}
+
+\newpage
+\part[7] Given $G=(V,E)$, design an algorithm to compute the minimax distance between \textbf{all pairs} of vertices and analyze its time complexity.
+
+\begin{solution}
+    
+    Use a modified version of the Floyd-Warshall algorithm.
+
+    Main Idea:
+
+    Let $d^{(k)}[i][j]$ be the min-max distance from $i$ to $j$
+    using only intermediate vertices in $\{1, \dots, k\}$.
+
+    Base case ($k = 0$):
+    $d^{(0)}[i][i] = 0$,
+    $d^{(0)}[i][j] = w(i, j)$ if $(i, j) \in E$,
+    and $\infty$ otherwise.
+    
+    Bellman equation ($1 \le k \le n$):
+
+    $$
+    d^{(k)}[i][j] 
+    =
+    \min\big\{d^{(k-1)}[i][j],\;
+    \max\{d^{(k-1)}[i][k],\, d^{(k-1)}[k][j]\}\big\}
+    $$
+
+    We run three nested loops $(k, i, j)$ from $1$ to $n$
+    and return $d^{(n)}[i][j]$ for all pairs $(i, j)$.
+
+    Proof of Correctness:
+
+    Since edge weights are positive,
+    removing cycles never increases the max edge weight on a path,
+    so an optimal simple path always exists.
+    
+    We prove $d^{(k)}[i][j]$ is correct by induction on $k$:
+
+    Base case ($k = 0$):
+    No intermediate vertices are allowed,
+    so simple paths have at most one edge,
+    matching $d^{(0)}[i][j]$.
+    
+    Inductive step ($k \ge 1$):
+    Any simple $i$-$j$ path using intermediate vertices in $\{1, \dots, k\}$
+    either avoids $k$ (optimal cost $d^{(k-1)}[i][j]$ by IH)
+    or visits $k$ once,
+    splitting into two simple paths with intermediate vertices in $\{1, \dots, k-1\}$.
+    Taking the minimum gives $d^{(k)}[i][j]$.
+
+    When $k = n$,
+    all vertices in $V$ are allowed,
+    so $d^{(n)}[i][j] = d_{\text{minimax}}(i, j)$.
+
+    Run-time Analysis:
+
+    Initializing the $n \times n$ matrix takes $\Theta(n^2)$ time.
+    The three nested loops perform $n^3$ iterations,
+    and each iteration takes $\Theta(1)$ time.
+    
+    Thus, the total running time is $\Theta(n^3)$.
+\end{solution}
+\end{parts}

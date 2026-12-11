@@ -1,0 +1,88 @@
+\titledquestion{Floyd--Warshall Simulation}
+
+Consider the weighted directed graph below. Each arrow represents a directed edge, and its label is the edge weight. Let $d[i][j]$ denote the current distance estimate from $v_i$ to $v_j$.
+
+\begin{center}
+\begin{tikzpicture}[
+    >=stealth,
+    fwvertex/.style={circle, draw, minimum size=9mm, inner sep=0pt},
+    fwedge/.style={->, line width=0.7pt},
+    fwlabel/.style={fill=white, inner sep=2pt}
+]
+    \node[fwvertex] (v1) at (-3,0) {$v_1$};
+    \node[fwvertex] (v2) at (0,1.8) {$v_2$};
+    \node[fwvertex] (v3) at (0,-1.8) {$v_3$};
+    \node[fwvertex] (v4) at (3,0) {$v_4$};
+
+    \path[fwedge]
+        (v1) edge node[auto,fwlabel] {$3$} (v2)
+        (v1) edge[bend left=15] node[auto,fwlabel] {$8$} (v3)
+        (v3) edge[bend left=15] node[auto,fwlabel] {$4$} (v1)
+        (v2) edge[bend left=15] node[auto,fwlabel] {$-2$} (v3)
+        (v3) edge[bend left=15] node[auto,fwlabel] {$9$} (v2)
+        (v2) edge[bend left=15] node[auto,fwlabel] {$7$} (v4)
+        (v4) edge[bend left=15] node[auto,fwlabel] {$1$} (v2)
+        (v3) edge node[auto,swap,fwlabel] {$2$} (v4);
+\end{tikzpicture}
+\end{center}
+
+Run the Floyd--Warshall algorithm with loop order $(k,i,j)$, from outermost to innermost. Each index runs from $1$ to $4$, and the update is
+\[
+    d[i][j]\leftarrow\min\{d[i][j],\,d[i][k]+d[k][j]\}.
+\]
+\begin{parts}
+
+\part[2] Fill in the four blanks in the initial distance matrix. Rows and columns correspond to $v_1,v_2,v_3,v_4$ in that order.
+\[
+    \renewcommand{\arraystretch}{1.6}
+    d=
+    \begin{pmatrix}
+        0 & 3 & 8 & \infty \\
+        \infty & 0 & -2 & 7 \\
+        4 & 9 & 0 & 2 \\
+        \infty & 1 & \infty & 0
+    \end{pmatrix}.
+\]
+
+\part[3] Fill in the distance values after the indicated iterations.
+\begin{center}
+\renewcommand{\arraystretch}{1.9}
+\begin{tabular}{|c|l|}
+    \hline
+    Completed iteration & Distance values \\
+    \hline
+    $k=1$ & $d[3][2]=7$ \\
+    \hline
+    $k=2$ & $d[1][4]=10,\qquad d[4][3]=-1$ \\
+    \hline
+    $k=3$ & $d[2][1]=2,\qquad d[2][4]=0$ \\
+    \hline
+    $k=4$ & $d[3][2]=3$ \\
+    \hline
+\end{tabular}
+\end{center}
+
+\newpage
+\part[2] Fill in the final distance matrix after the algorithm finishes.
+\[
+    \renewcommand{\arraystretch}{1.6}
+    d=
+    \begin{pmatrix}
+        0 & 3 & 1 & 3 \\
+        2 & 0 & -2 & 0 \\
+        4 & 3 & 0 & 2 \\
+        3 & 1 & -1 & 0
+    \end{pmatrix}.
+\]
+
+\part[2] Which of the following is a shortest path from $v_1$ to $v_4$?
+\begin{choices}
+    \choice $v_1\to v_2\to v_4$.
+    \CorrectChoice $v_1\to v_2\to v_3\to v_4$.
+    \choice $v_1\to v_3\to v_4$.
+    \choice $v_1\to v_3\to v_2\to v_4$.
+\end{choices}
+
+Choose $B$.
+
+\end{parts}

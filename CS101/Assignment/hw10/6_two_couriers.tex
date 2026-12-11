@@ -1,0 +1,84 @@
+\titledquestion{Dispatching Two Couriers}
+
+Two couriers start at position $0$ on a line. The $n\geq 1$ request positions $x_1,\ldots,x_n$ are known in advance and must be served in order. For each request, one courier travels to its position and the other stays put. A move from $a$ to $b$ costs $|a-b|$. Find the minimum total distance traveled by both couriers up to and including the last request.
+Design a dynamic programming algorithm that computes this minimum in $O(n^2)$ time.
+
+\begin{parts}
+\part[2] If the request sequence is $(9,5)$, what is the minimum total distance traveled by the two couriers? What is the minimum total distance for the sequence $(9,5,10)$?
+\begin{solution}
+
+    (9,5):
+
+    One courier goes to 9.
+
+    For position 5, there are two options:
+    1. The courier at 9 goes to 5, costing $|9-5|=4$.
+    2. The courier at 0 goes to 5, costing $|0-5|=5$.
+
+    The minimum total distance is $9+4=13$.
+
+    (9,5,10):
+
+    One courier goes to 9.
+
+    For position 5, there are two options:
+    1. The courier at 9 goes to 5, costing $|9-5|=4$.
+    2. The courier at 0 goes to 5, costing $|0-5|=5$.
+
+    For the position situation (5, 0),
+    which has cost $9+4=13$,
+    the next request is (10, 0) or (5, 10).
+    (10, 0) cost $13+|5-10|=18$ totally.
+    (5, 10) cost $13+|0-10|=23$ totally.
+
+    For the position situation (9, 5),
+    which has cost $9+5=14$,
+    the next request is (10, 5) or (9, 10).
+    (10, 5) cost $14+|9-10|=15$ totally.
+    (9, 10) cost $14+|5-10|=19$ totally.
+
+    The minimum total distance is $15$.
+
+\end{solution}
+
+\part[3] Define the subproblems for a dynamic programming algorithm and use them to express the minimum total distance.
+\begin{solution}
+    Define $OPT(i, j)$
+    as the minimum total distance traveled by both couriers
+    from $x_1$ to $x_i$,
+    with one courier at $x_i$ and the other at $x_j$
+    (where $j < i$).
+
+    The answer is $\min_{j < n} OPT(n, j)$.
+\end{solution}
+
+\part[5] Give the Bellman equation for your subproblems and state the running time of your algorithm in $\Theta(\cdot)$ notation.
+\begin{solution}
+    $$
+    OPT(1, 0) = \vert x_1 - x_0 \vert = \vert x_1 \vert
+    $$
+
+    $$
+    OPT(i, j)
+    =
+    \begin{cases}
+        OPT(i-1, j) + \vert x_j - x_i \vert, & j < i-1 \\
+        \min\limits_{k < i} \{OPT(i-1, k) + \vert x_k - x_i \vert\}, & j = i-1
+    \end{cases}
+    $$
+
+    The running time is $\Theta(n^2)$.
+
+    For layer $i$,
+    there are $i$ situations to consider,
+    each taking $\Theta(i)$ time to compute,
+
+    $$
+    \sum_{i=1}^{n} \Theta(i) = \Theta(n^2)
+    $$
+
+    The last layer cost $\Theta(n)$ to find the minimum value.
+
+    Therefore, the total running time is $\Theta(n^2)$.
+\end{solution}
+\end{parts}
